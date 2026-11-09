@@ -2,12 +2,21 @@
 
 이 저장소에서 작업하는 모든 팀원과 AI 어시스턴트(Claude Code, Codex, Cursor 등)에게 적용됩니다.
 
+## 브랜치 규칙
+
+- 작업은 **자기 개인 브랜치에서만** 한다. 개인 브랜치는 README 팀원 표를 따른다 (`kwonyeonghun`, `zobbo0408`, `sean237333`, `gnoesj`).
+- **main에 직접 커밋하지 않는다.** 다른 팀원의 개인 브랜치에도 커밋하거나 push하지 않는다.
+- **main에 합치는(merge) 것은 통합 담당자(권영훈)만 한다.** AI 어시스턴트는 지시 없이 다른 브랜치를 main에 merge하지 않는다.
+- 새 파일은 이름 앞에 본인 아이디를 붙인다 (예: `scripts/zobbo0408_ease.py`, `notebooks/sean237333_eda.ipynb`). 노트북은 각자 따로 쓴다.
+- `src/` 공용 코드를 고칠 때는 팀에 미리 알린다.
+- main의 최신 내용은 `git fetch origin` 후 `git merge origin/main`으로 개인 브랜치에 받는다. 이미 push한 브랜치는 rebase하지 않는다.
+
 ## Git push 규칙
 
 - 각자의 환경에서 작성·수정한 코드는 **바로 push하지 않는다.**
 - **push하라는 지시가 떨어졌을 때만 push한다.** AI 어시스턴트는 사용자가 push를 명시적으로 지시한 경우에만 push한다. 작업 완료나 커밋 완료는 push 지시가 아니다.
 - 작업이 끝나면 무엇을 바꿨는지 보고하고 push 지시를 기다린다.
-- push 지시를 받으면 `git pull --rebase origin main`으로 최신 상태를 받은 뒤 push한다. 충돌이 나면 임의로 해결하지 말고 사용자에게 알린다.
+- push 지시를 받으면 먼저 `git pull`로 원격의 최신 상태를 받은 뒤 push한다. 충돌이 나면 임의로 해결하지 말고 사용자에게 알린다.
 - force push(`--force`)는 하지 않는다.
 
 ## 대회 규칙상 금지 (위반 시 팀 0점 또는 실격)

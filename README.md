@@ -80,10 +80,72 @@ python scripts/baseline_popularity.py
 
 ## 협업 규칙
 
-- **push:** 각자의 환경에서 만든 코드는 **바로 push하지 않습니다. push하라는 지시가 떨어졌을 때만 push합니다.** AI 어시스턴트도 같은 규칙을 따릅니다 ([AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md)).
-- **브랜치:** 각자 **개인 브랜치**(아래 팀원 표)에서 작업합니다. 처음 한 번 `git fetch` 후 `git switch <내 브랜치>`로 이동하세요. main에 반영할 때는 `git switch main` → `git pull --rebase` → `git merge <내 브랜치>` 순서로 합치고, push 지시가 있을 때 push합니다. PR은 쓰지 않습니다. `src/` 공용 코드를 바꾸면 단톡방에 알려 주세요.
+AI 어시스턴트도 같은 규칙을 따릅니다 ([AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md)). 명령어는 아래 [브랜치 작업 가이드](#브랜치-작업-가이드)를 참고하세요.
+
+- **브랜치:** 작업은 **자기 개인 브랜치에서만** 합니다 (아래 팀원 표). main에 직접 커밋하지 않고, 다른 사람 브랜치도 건드리지 않습니다.
+- **main 합치기:** main에 merge하는 건 **통합 담당자(권영훈)만** 합니다. PR은 쓰지 않습니다.
+- **push:** 각자의 환경에서 만든 코드는 **바로 push하지 않습니다. push하라는 지시가 떨어졌을 때만** push합니다.
+- **파일 이름:** 새 파일은 앞에 본인 아이디를 붙입니다 (예: `scripts/zobbo0408_ease.py`, `notebooks/sean237333_eda.ipynb`). 노트북은 각자 따로 씁니다.
+- **공용 코드:** `src/`를 고칠 때는 단톡방에 먼저 알리고, 한 번에 한 명만 고칩니다.
 - **제출:** 5회는 팀 공용입니다. 제출하기 전에 단톡방에 알리고, 제출한 뒤에는 `EXPERIMENTS.md`에 기록합니다.
 - **노트북:** 큰 출력(그림·대용량 표)은 지우고 커밋합니다.
+
+## 브랜치 작업 가이드
+
+**처음 한 번**
+
+```bash
+git fetch
+git switch <내 브랜치>
+```
+
+**평소 작업 (내 브랜치에서)**
+
+```bash
+git switch <내 브랜치>
+git fetch origin
+git merge origin/main             # 작업 시작 전에 main 최신 내용 받기
+# ... 코드 작성 ...
+git add -A
+git commit -m "무엇을 했는지 (local R@20 0.0xxx)"
+git push                          # push 지시가 있을 때만
+```
+
+"no upstream branch" 오류가 나면 처음 한 번만 `git push -u origin <내 브랜치>`로 올립니다.
+
+**main에 합치기 (통합 담당자만)**
+
+```bash
+git switch main
+git pull
+git fetch origin
+git merge origin/zobbo0408
+git merge origin/sean237333
+git merge origin/gnoesj
+git merge kwonyeonghun                  # 담당자 본인 브랜치
+python scripts/baseline_popularity.py   # 합친 뒤 정상 동작 확인
+git push
+```
+
+합친 뒤에는 모두 "평소 작업"의 `git fetch origin` → `git merge origin/main`으로 내 브랜치에 받습니다.
+
+**충돌이 났을 때**
+
+두 사람이 같은 파일의 같은 줄을 고치면 merge가 멈추고, 파일에 아래 표시가 생깁니다.
+
+```
+<<<<<<< HEAD
+지금 브랜치 쪽 내용
+=======
+합치려는 쪽 내용
+>>>>>>> origin/zobbo0408
+```
+
+1. 남길 내용만 남기고 `<<<<<<<`, `=======`, `>>>>>>>` 표시 줄을 지웁니다.
+2. `git add <파일>` → `git commit`으로 merge를 끝냅니다.
+3. 해결이 어려우면 `git merge --abort`로 합치기 전 상태로 되돌립니다.
+
+`EXPERIMENTS.md`처럼 여러 명이 표 끝에 줄을 추가해서 생긴 충돌은 양쪽 줄을 모두 남기면 됩니다.
 
 ## 팀원
 
