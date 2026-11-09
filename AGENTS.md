@@ -4,9 +4,9 @@
 
 ## 브랜치 규칙
 
-- 작업은 **자기 개인 브랜치에서만** 한다. 개인 브랜치는 README 팀원 표를 따른다 (`kwonyeonghun`, `zobbo0408`, `sean237333`, `gnoesj`).
-- **main에 직접 커밋하지 않는다.** 다른 팀원의 개인 브랜치에도 커밋하거나 push하지 않는다.
-- **main에 합치는(merge) 것은 통합 담당자(권영훈)만 한다.** AI 어시스턴트는 지시 없이 다른 브랜치를 main에 merge하지 않는다.
+- 작업은 main이 아닌 **자기 개인 브랜치에서** 한다. 개인 브랜치는 README 팀원 표를 따른다 (`kwonyeonghun`, `zobbo0408`, `sean237333`, `gnoesj`).
+- 작업이 끝나면 **각자 자기 브랜치를 main에 merge해서 올린다.** main에 올리는 것도 아래 push 규칙을 따른다 (지시가 있을 때만).
+- 다른 팀원의 개인 브랜치에는 커밋하거나 push하지 않는다.
 - 새 파일은 이름 앞에 본인 아이디를 붙인다 (예: `scripts/zobbo0408_ease.py`, `notebooks/sean237333_eda.ipynb`). 노트북은 각자 따로 쓴다.
 - `src/` 공용 코드를 고칠 때는 팀에 미리 알린다.
 - main의 최신 내용은 `git fetch origin` 후 `git merge origin/main`으로 개인 브랜치에 받는다. 이미 push한 브랜치는 rebase하지 않는다.
