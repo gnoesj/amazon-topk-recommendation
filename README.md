@@ -51,11 +51,12 @@ python scripts/baseline_popularity.py
 ├── src/                     # 팀 공용 코드 (수정 전 단톡방에 공지)
 │   ├── config.py            # 경로, N_USERS/N_ITEMS, K=20, SEED=42, VAL_RATIO=0.1
 │   ├── data.py              # load_train / load_test_users / load_item_meta / load_reviews / to_csr
-│   ├── split.py             # 유저별 10% 랜덤 홀드아웃 (로컬 검증 세트)
+│   ├── split.py             # 유저별 10% 홀드아웃 (기본 랜덤, mode="temporal"이면 최근 10%)
 │   ├── metrics.py           # 공식 지표 recall_at_k
 │   ├── topk.py              # 점수 행렬 → Top-20 (이미 본 아이템 자동 제외)
 │   └── submission.py        # 제출 파일 형식 검증 + 저장
 ├── scripts/                 # 실행 가능한 모델 스크립트 (baseline_popularity.py를 템플릿으로 사용)
+│   └── sean237333_probe_split.py  # LB 정답이 랜덤/최근 분할 중 어느 쪽인지 판별 (EXPERIMENTS.md 참고)
 ├── notebooks/               # 개인 EDA·실험 노트북 (이름_주제.ipynb)
 ├── submissions/             # 제출 CSV (git 제외)
 ├── outputs/                 # 임베딩·캐시 등 중간 산출물 (git 제외)
