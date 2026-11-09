@@ -1,0 +1,10 @@
+numpy>=2.0
+pandas>=2.2,<3      # Windows Smart App Control이 pandas 3.x DLL을 차단하는 경우가 있어 2.x로 고정
+scipy>=1.13
+scikit-learn>=1.5
+tqdm
+
+# 필요할 때 추가 (각자 설치 후 여기에 기록)
+# torch                  # LightGCN 등 신경망 모델
+# lightgbm               # 2단계 재정렬(reranking)
+# sentence-transformers  # title/review 텍스트 임베딩
