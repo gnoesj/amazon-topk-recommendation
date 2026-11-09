@@ -11,6 +11,10 @@
 | 11/09 | 최상윤 | sean237333 | [진단] ItemKNN, α=0.5 (`scripts/sean237333_probe_split.py`) | 0.03387 (temporal 0.02403) | (미제출) | 분할 방식 판별용 |
 | 11/09 | 최상윤 | sean237333 | [진단] 시점 인기순, 마지막 구매 ±45일 | 0.01883 (temporal 0.02739) | (미제출) | 분할 방식 판별용 |
 | 11/09 | 최상윤 | sean237333 | [진단] 전체 인기순 | 0.02272 (temporal 0.02577) | (미제출) | 판별 기준점 |
+| 11/09 | 최재성 | gnoesj | EASE λ=200 (`scripts/gnoesj_ease.py`) | 0.04766 (temporal λ=1000 0.03709) | (미제출) | λ 50~2000 탐색 |
+| 11/09 | 최재성 | gnoesj | RP3beta α=0.4 β=0.3 (`scripts/gnoesj_rp3b.py`) | 0.04953 (temporal α=.35 β=.2 0.03750) | (미제출) | 단일 모델 최고, 12초 |
+| 11/09 | 최재성 | gnoesj | BPR-MF dim128 reg1e-2 30ep (`scripts/gnoesj_mf.py`) | 0.03743 | (미제출) | PureSVD는 0.0263 |
+| 11/09 | 최재성 | gnoesj | **2단계 랭커 v3**: RP3β∪EASE top150 후보 → LightGBM(binary), feature 55개(CF 점수·BPR·브랜드/카테고리 일치·텍스트 임베딩), 3 fold, 시드 3 평균, CLIP 제외 (`scripts/gnoesj_ranker.py`) | 0.06131 (val 절반 유저) | **0.06546** | 첫 제출. LB ≈ local × 1.07 |
 
 ## 분할 방식 진단 (11/09)
 
