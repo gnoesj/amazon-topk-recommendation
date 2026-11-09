@@ -80,7 +80,7 @@ python scripts/baseline_popularity.py
 
 ## 협업 규칙
 
-- **브랜치:** `이름/실험명` (예: `minsu/ease`) → main으로 PR. `src/` 공용 코드 변경은 리뷰 1명 이상.
+- **브랜치:** PR 없이 main에 바로 push합니다. push 전에 항상 `git pull --rebase`로 최신 상태를 받으세요. 오래 걸리는 실험은 개인 브랜치(`이름/실험명`)에서 하다가 main에 merge해도 됩니다. `src/` 공용 코드를 바꾸면 단톡방에 알려 주세요.
 - **제출:** 5회는 팀 공용입니다. 제출하기 전에 단톡방에 알리고, 제출한 뒤에는 `EXPERIMENTS.md`에 기록합니다.
 - **노트북:** 큰 출력(그림·대용량 표)은 지우고 커밋합니다.
 
@@ -88,7 +88,7 @@ python scripts/baseline_popularity.py
 
 | 이름 | GitHub | 담당 |
 |---|---|---|
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
+| 권영훈 | [KwonYeongHun](https://github.com/KwonYeongHun) |  |
+| 박준영 | [zobbo0408](https://github.com/zobbo0408) |  |
+| 최상윤 | [sean237333](https://github.com/sean237333) |  |
+| 최재성 | [gnoesj](https://github.com/gnoesj) |  |
