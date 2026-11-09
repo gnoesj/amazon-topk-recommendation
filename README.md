@@ -80,7 +80,8 @@ python scripts/baseline_popularity.py
 
 ## 협업 규칙
 
-- **브랜치:** PR 없이 main에 바로 push합니다. push 전에 항상 `git pull --rebase`로 최신 상태를 받으세요. 오래 걸리는 실험은 개인 브랜치(`이름/실험명`)에서 하다가 main에 merge해도 됩니다. `src/` 공용 코드를 바꾸면 단톡방에 알려 주세요.
+- **push:** 각자의 환경에서 만든 코드는 **바로 push하지 않습니다. push하라는 지시가 떨어졌을 때만 push합니다.** AI 어시스턴트도 같은 규칙을 따릅니다 ([AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md)).
+- **브랜치:** PR 없이 main을 씁니다. push할 때는 먼저 `git pull --rebase`로 최신 상태를 받으세요. 오래 걸리는 실험은 개인 브랜치(`이름/실험명`)에서 하다가 main에 merge해도 됩니다. `src/` 공용 코드를 바꾸면 단톡방에 알려 주세요.
 - **제출:** 5회는 팀 공용입니다. 제출하기 전에 단톡방에 알리고, 제출한 뒤에는 `EXPERIMENTS.md`에 기록합니다.
 - **노트북:** 큰 출력(그림·대용량 표)은 지우고 커밋합니다.
 
