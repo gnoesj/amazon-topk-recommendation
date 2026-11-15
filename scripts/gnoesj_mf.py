@@ -72,9 +72,52 @@ def fit_bpr(X: sp.csr_matrix, dim=128, epochs=60, lr=5e-3, reg=1e-5, batch=8192,
     return P.detach().numpy(), Q.detach().numpy(), b.detach().numpy()
 
 
+def _als_half(R: sp.csr_matrix, Y: np.ndarray, alpha, reg, batch):
+    """한쪽 factor 고정 후 다른 쪽 정확해: (YᵀY + α·Y_uᵀY_u + λI) x_u = (1+α)·Y_uᵀ1"""
+    d = Y.shape[1]
+    YtY = Y.T @ Y
+    out = np.zeros((R.shape[0], d), np.float32)
+    eye = reg * np.eye(d, dtype=np.float32)
+    for s in range(0, R.shape[0], batch):
+        sub = R[s:s + batch]
+        if sub.nnz == 0:
+            continue
+        Yi = Y[sub.indices]
+        outer = (Yi[:, :, None] * Yi[:, None, :]).reshape(len(Yi), d * d)
+        seg = sp.csr_matrix((np.ones(sub.nnz, np.float32), np.arange(sub.nnz), sub.indptr),
+                            shape=(sub.shape[0], sub.nnz))
+        A = YtY + alpha * (seg @ outer).reshape(-1, d, d) + eye
+        b = (1 + alpha) * np.asarray(sub @ Y)
+        out[s:s + batch] = np.linalg.solve(A, b[..., None])[..., 0]
+    return out
+
+
+def fit_ials(X: sp.csr_matrix, dim=64, alpha=10.0, reg=1.0, iters=12, seed=SEED, batch=512, eval_fn=None,
+             eval_every=4):
+    """implicit ALS (Hu, Koren, Volinsky 2008; L15 MF의 implicit 버전).
+    본 아이템은 confidence 1+α, 안 본 아이템은 1로 0을 맞추도록 하는 가중 최소제곱. 반환: (P users x dim, Q items x dim)."""
+    rng = np.random.default_rng(seed)
+    X = X.tocsr().astype(np.float32)
+    Xt = X.T.tocsr()
+    P = (rng.standard_normal((X.shape[0], dim)) * 0.01).astype(np.float32)
+    Q = (rng.standard_normal((X.shape[1], dim)) * 0.01).astype(np.float32)
+    for it in range(1, iters + 1):
+        t = time.time()
+        P = _als_half(X, Q, alpha, reg, batch)
+        Q = _als_half(Xt, P, alpha, reg, batch)
+        if eval_fn and (it % eval_every == 0 or it == iters):
+            print(f"  iter {it:>3}  Recall@20={eval_fn(lambda us: P[us] @ Q.T):.5f}  ({time.time() - t:.0f}s/iter)",
+                  flush=True)
+    return P, Q
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("model", choices=["svd", "bpr"])
+    ap.add_argument("model", choices=["svd", "bpr", "ials"])
+    ap.add_argument("--alphas", type=float, nargs="+", default=[5.0, 20.0])
+    ap.add_argument("--regs", type=float, nargs="+", default=[1.0, 10.0])
+    ap.add_argument("--dims", type=int, nargs="+", default=[64])
+    ap.add_argument("--iters", type=int, default=12)
     ap.add_argument("--ks", type=int, nargs="+", default=[64, 128, 256, 512])
     ap.add_argument("--dim", type=int, default=128)
     ap.add_argument("--epochs", type=int, default=60)
@@ -96,9 +139,15 @@ def main():
             V = fit_puresvd(X, k)
             print(f"PureSVD k={k:<4} Recall@20 = {evaluate(puresvd_score_fn(X, V)):.5f}  ({time.time() - t:.0f}s)",
                   flush=True)
-    else:
+    elif args.model == "bpr":
         print(f"BPR-MF dim={args.dim} lr={args.lr} reg={args.reg}")
         fit_bpr(X, args.dim, args.epochs, args.lr, args.reg, eval_fn=evaluate)
+    else:
+        for d in args.dims:
+            for a in args.alphas:
+                for r in args.regs:
+                    print(f"iALS dim={d} alpha={a} reg={r}", flush=True)
+                    fit_ials(X, d, a, r, args.iters, eval_fn=evaluate)
 
 
 if __name__ == "__main__":

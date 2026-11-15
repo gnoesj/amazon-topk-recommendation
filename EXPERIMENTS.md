@@ -15,6 +15,10 @@
 | 11/09 | 최재성 | gnoesj | RP3beta α=0.4 β=0.3 (`scripts/gnoesj_rp3b.py`) | 0.04953 (temporal α=.35 β=.2 0.03750) | (미제출) | 단일 모델 최고, 12초 |
 | 11/09 | 최재성 | gnoesj | BPR-MF dim128 reg1e-2 30ep (`scripts/gnoesj_mf.py`) | 0.03743 | (미제출) | PureSVD는 0.0263 |
 | 11/09 | 최재성 | gnoesj | **2단계 랭커 v3**: RP3β∪EASE top150 후보 → LightGBM(binary), feature 55개(CF 점수·BPR·브랜드/카테고리 일치·텍스트 임베딩), 3 fold, 시드 3 평균, CLIP 제외 (`scripts/gnoesj_ranker.py`) | 0.06131 (val 절반 유저) | **0.06546** | 첫 제출. LB ≈ local × 1.07 |
+| 11/14 | 최재성 | gnoesj | **2단계 랭커 v4**: v3 + Dataset Ordering Artifact(공지 허용) — 파일 순서상 이웃 유저(±1/3/10/30 블록)가 본 아이템 수 feature 5개, 이웃 top30 후보 추가 (`scripts/gnoesj_ranker.py`, 설명 `docs/gnoesj_process.md` 12단계) | 0.07005 (val 절반 유저) | **0.07625** | v3 대비 +16% (LB). 후보 +2.4%, feature +11.5% |
+| 11/15 | 최재성 | gnoesj | **v4 + 새 모델 feature + 정규화 강화**: iALS·EASE λ1000·P3·아이템 전이·최근 5개 메타 일치 feature 13개 추가, LightGBM leaves 31·L2 10·ff 0.9 (`scripts/gnoesj_exp_phase3.py`, 과정 노트 14~16단계) | 0.07151 (시드 3개 평균, paired +1.9%, CI [+0.00003, +0.0025]) | **0.07668** | LB +0.6%. 하나씩 넣으면 효과 없고 정규화와 함께일 때만 개선 |
+| 11/15 | 최재성 | gnoesj | **2단계 랭커 v5**: 위 구성 + BPR·LSA·st 각 top50 후보 추가 → 유저당 후보 219→330, 후보 recall 상한 0.160→0.200 (`scripts/gnoesj_ranker.py --version v5`, 과정 노트 17단계) | 0.07475 (paired vs v4 +0.0047, CI [+0.0030, +0.0063]) | (제출 후 기록) | 후보를 늘린 게 처음으로 확실한 개선 |
+| 11/15 | 최재성 | gnoesj | v5, fold 3→5 (과정 노트 18단계) | 0.07496 (paired vs fold3 +0.0002, CI [−0.0010, +0.0015]) | (미제출) | 노이즈 이내. fold 3개면 충분 |
 
 ## 분할 방식 진단 (11/09)
 

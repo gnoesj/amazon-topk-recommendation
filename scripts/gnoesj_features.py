@@ -94,6 +94,49 @@ def load_st_embeddings(model_name: str = "BAAI/bge-small-en-v1.5"):
     return E
 
 
+def load_block_rank() -> np.ndarray:
+    """[Ordering Artifact] train_reviews.jsonl은 유저 단위 블록으로 저장돼 있고, 블록 순서가 가까운 유저끼리
+    같은 아이템을 산 경우가 많다(교수님 추가공지, 이번 대회에 한해 활용 허용). 반환: rank[user_id] = 블록 순서."""
+    cache = OUTPUT_DIR / "gnoesj_block_rank.npy"
+    if cache.exists():
+        return np.load(cache)
+    import json
+
+    from src.config import DATA_DIR
+
+    order, seen = [], set()
+    with open(DATA_DIR / "train_reviews.jsonl", encoding="utf-8") as f:
+        for line in f:
+            u = json.loads(line)["user_id"]
+            if u not in seen:
+                seen.add(u)
+                order.append(u)
+    rank = np.empty(N_USERS, np.int64)
+    rank[np.array(order)] = np.arange(len(order))
+    OUTPUT_DIR.mkdir(exist_ok=True)
+    np.save(cache, rank)
+    return rank
+
+
+ORD_WINDOWS = (1, 3, 10, 30)
+
+
+def _neighbor_matrix(rank, w, weighted=False):
+    """(users x users) 블록 순서 ±w 이웃 행렬. weighted면 1/거리."""
+    order = np.argsort(rank)
+    rows, cols, vals = [], [], []
+    for off in range(-w, w + 1):
+        if off == 0:
+            continue
+        k = np.arange(N_USERS)
+        ok = (k + off >= 0) & (k + off < N_USERS)
+        rows.append(order[k[ok]])
+        cols.append(order[k[ok] + off])
+        vals.append(np.full(ok.sum(), 1.0 / abs(off) if weighted else 1.0, np.float32))
+    return sp.csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))),
+                         shape=(N_USERS, N_USERS))
+
+
 def _onehot(codes, n_rows=N_ITEMS):
     codes = np.asarray(codes)
     return sp.csr_matrix((np.ones(len(codes), np.float32), (np.arange(n_rows), codes)),
@@ -110,10 +153,31 @@ def _cosine_cooc(Xr):
 
 
 # ───────────────────────── 분할별 모델 (tr 또는 전체 train) ─────────────────────────
+def _last_k(df, k, decay=None):
+    """유저별 최근 k개 아이템 (decay가 있으면 최신 1, 그다음 decay, decay², …). df는 (user, timestamp) 정렬."""
+    pos = df.groupby("user_id").cumcount(ascending=False).to_numpy()
+    d = df[pos < k]
+    w = np.ones(len(d), np.float32) if decay is None else (decay ** pos[pos < k]).astype(np.float32)
+    return sp.csr_matrix((w, (d["user_id"], d["item_id"])), shape=(N_USERS, N_ITEMS))
+
+
+def _transitions(df):
+    """시간순 이력에서 'A 바로 다음 B' 빈도 (행 정규화). df는 (user, timestamp) 정렬."""
+    u, it = df["user_id"].to_numpy(), df["item_id"].to_numpy()
+    same = u[1:] == u[:-1]
+    T = sp.csr_matrix((np.ones(same.sum(), np.float32), (it[:-1][same], it[1:][same])), shape=(N_ITEMS, N_ITEMS))
+    T.setdiag(0)
+    T.eliminate_zeros()
+    return (sp.diags(1 / (np.asarray(T.sum(1)).ravel() + 1)) @ T).tocsr()
+
+
 class FeatureBuilder:
-    def __init__(self, df: pd.DataFrame, M: dict, lam=200, alpha=0.4, beta=0.3):
+    def __init__(self, df: pd.DataFrame, M: dict, lam=200, alpha=0.4, beta=0.3, use_order=True, extra=False):
+        """extra=True (v5): iALS, EASE λ1000, P3, 아이템 전이, 최근 5개 메타 일치 feature 추가 (15단계)."""
         t = time.time()
         self.M = M
+        self.use_order = use_order
+        self.extra = extra
         df = df.sort_values(["user_id", "timestamp"]).reset_index(drop=True)
         self.X = X = to_csr(df)
         u, i, ts = df["user_id"].to_numpy(), df["item_id"].to_numpy(), df["timestamp"].to_numpy()
@@ -132,6 +196,26 @@ class FeatureBuilder:
         from gnoesj_mf import fit_bpr
         self.P, self.Q, self.bq = fit_bpr(X, dim=128, epochs=30, lr=5e-3, reg=1e-2)
         log(f"  BPR-MF 완료 ({time.time() - t:.0f}s)")
+
+        if extra:
+            from gnoesj_mf import fit_ials
+            # iALS (implicit MF): 단독 0.0354 (dim64 α20 λ10). BPR과 다른 손실(가중 최소제곱)
+            self.P_ials, self.Q_ials = fit_ials(X, dim=64, alpha=20.0, reg=10.0, iters=12)
+            self.B1k = fit_ease(X, 1000)  # 강한 정규화 → 인기 아이템 쪽
+            self.W_p3 = RP3b(X).weights(1.0, 0.0)  # P3 (인기도 보정 없음)
+            self.T = _transitions(df)
+            self.Ts = (self.T + self.T.T).tocsr()
+            self.L3 = _last_k(df, 3, decay=0.5)
+            L5 = _last_k(df, 5)
+            self.U_attr_l5 = {k: (L5 @ _onehot(M[k])).tocsr() for k in ["store", "leaf", "cat2"]}
+            log(f"  extra(iALS·EASE1k·P3·전이·최근 메타) 완료 ({time.time() - t:.0f}s)")
+
+        # [Ordering Artifact] 블록 순서 이웃 유저들의 (이 분할의 train) 아이템 카운트
+        if use_order:
+            rank = load_block_rank()
+            self.S_ord = {f"ord_cnt{w}": (_neighbor_matrix(rank, w) @ X).tocsr() for w in ORD_WINDOWS}
+            self.S_ord["ord_w30"] = (_neighbor_matrix(rank, 30, weighted=True) @ X).tocsr()
+            log(f"  Ordering 이웃 행렬 완료 ({time.time() - t:.0f}s)")
 
         # 최근 가중 유저 벡터 (마지막 리뷰 기준 반감기 1년)
         last = df.groupby("user_id")["timestamp"].transform("max").to_numpy()
@@ -174,8 +258,10 @@ class FeatureBuilder:
         b = np.searchsorted(self.key, items.astype(np.int64) * 10 ** 13 + hi.astype(np.int64))
         return (b - a).astype(np.float32)
 
-    def build(self, users, n_cand=150, batch=1024) -> pd.DataFrame:
+    def build(self, users, n_cand=150, n_ord=30, batch=1024, cand_extra=None) -> pd.DataFrame:
+        """cand_extra: {"s_bpr": 50, "s_lsa": 50, ...} → 그 점수 상위 N개도 후보에 추가 (v5, 16단계 B1)."""
         users = np.asarray(users)
+        cand_extra = cand_extra or {}
         parts = []
         M = self.M
         for s in range(0, len(users), batch):
@@ -186,20 +272,36 @@ class FeatureBuilder:
                 "s_rp3": (Xb @ self.W_rp3).toarray(),
                 "s_ease": Xb @ self.B,
             }
+            S["s_bpr"] = self.P[ub] @ self.Q.T + self.bq
+            for k, E in self.emb.items():
+                S[f"s_{k}"] = self.U_emb[k][ub] @ E.T
             cand = np.zeros((len(ub), N_ITEMS), bool)
-            for k in ("s_rp3", "s_ease"):
+            for k, n in [("s_rp3", n_cand), ("s_ease", n_cand)] + list(cand_extra.items()):
                 A = S[k].copy()
                 A[seen_r, seen_c] = -np.inf
-                top = np.argpartition(-A, n_cand, axis=1)[:, :n_cand]
+                top = np.argpartition(-A, n, axis=1)[:, :n]
                 np.put_along_axis(cand, top, True, axis=1)
+            if self.use_order:
+                # Ordering Artifact 후보: 블록 이웃(거리 역가중) 아이템 상위 n_ord개 (점수 > 0인 것만)
+                for k, Sk in self.S_ord.items():
+                    S[k] = Sk[ub].toarray()
+                A = S["ord_w30"].copy()
+                A[seen_r, seen_c] = 0
+                top = np.argpartition(-A, n_ord, axis=1)[:, :n_ord]
+                mask = np.zeros_like(cand)
+                np.put_along_axis(mask, top, True, axis=1)
+                cand |= mask & (A > 0)
             cand[seen_r, seen_c] = False
             r, c = np.nonzero(cand)
             S["s_rp3_rec"] = (self.Xrec[ub] @ self.W_rp3).toarray()
             S["s_knn"] = (Xb @ self.W_knn).toarray()
-            S["s_bpr"] = self.P[ub] @ self.Q.T + self.bq
             S["s_sd"] = (Xb @ self.W_sd).toarray()
-            for k, E in self.emb.items():
-                S[f"s_{k}"] = self.U_emb[k][ub] @ E.T
+            if self.extra:
+                S["s_ials"] = self.P_ials[ub] @ self.Q_ials.T
+                S["s_ease1k"] = Xb @ self.B1k
+                S["s_p3"] = (Xb @ self.W_p3).toarray()
+                S["s_trn"] = (self.L3[ub] @ self.T).toarray()
+                S["s_trs"] = (Xb @ self.Ts).toarray()
             f = {"user_id": ub[r].astype(np.int32), "item_id": c.astype(np.int32)}
             for k, A in S.items():
                 f[k] = A[r, c].astype(np.float32)
@@ -213,6 +315,9 @@ class FeatureBuilder:
                 f[f"mx_{k}"] = mx
             for k, U in self.U_attr.items():
                 f[f"n_{k}"] = U[ub].toarray()[r, M[k][c]].astype(np.float32)
+            if self.extra:
+                for k, U in self.U_attr_l5.items():
+                    f[f"n_{k}_l5"] = U[ub].toarray()[r, M[k][c]].astype(np.float32)
             parts.append(pd.DataFrame(f))
         F = pd.concat(parts, ignore_index=True)
 
@@ -241,7 +346,8 @@ class FeatureBuilder:
 
         # 유저 내 순위 (모델 점수별)
         g = F.groupby("user_id", sort=False)
-        for k in ["s_rp3", "s_ease", "s_rp3_rec", "s_knn", "s_sd", "s_bpr"] + [f"s_{e}" for e in self.emb] + \
+        extra = ["s_ials", "s_ease1k", "s_p3", "s_trn", "s_trs"] if self.extra else []
+        for k in ["s_rp3", "s_ease", "s_rp3_rec", "s_knn", "s_sd", "s_bpr"] + extra + [f"s_{e}" for e in self.emb] + \
                  [f"mx_{e}" for e in self.emb]:
             name = k if k.startswith("mx_") else k[2:]  # s_rp3 → rp3, mx_st → mx_st
             F[f"r_{name}"] = g[k].rank(ascending=False, method="first").astype(np.float32)

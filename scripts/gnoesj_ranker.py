@@ -33,7 +33,11 @@ from src.split import split_per_user  # noqa: E402
 from src.submission import save_submission  # noqa: E402
 
 DROP = {"user_id", "item_id", "y", "pred"}
-VERSION = "v3"  # v2: 텍스트 임베딩 / v3: + BPR-MF, CLIP 이미지 임베딩 (feature가 바뀌면 올려서 캐시 분리)
+# v2: 텍스트 임베딩 / v3: + BPR-MF, CLIP / v4: + Ordering Artifact(ord_*) feature·후보 (feature가 바뀌면 올려서 캐시 분리)
+# v5: + iALS·EASE1k·P3·아이템 전이·최근 메타 feature(15단계), BPR·텍스트 top-N 후보 추가(16단계 B1)
+VERSIONS = {"v4": dict(extra=False, cand_extra=None),
+            "v5": dict(extra=True, cand_extra={"s_bpr": 50, "s_lsa": 50, "s_st": 50})}
+VERSION = "v4"  # --version 으로 바꿈
 CLIP_PATH = OUTPUT_DIR / "gnoesj_item_clip.npy"
 # 목적함수 비교(검증 B 유저): lambdarank 0.0565 / xendcg 0.0548 / binary 0.0577 → binary 사용
 PARAMS = dict(objective="binary", metric="auc", learning_rate=0.03, num_leaves=63, min_child_samples=300,
@@ -64,8 +68,9 @@ def build_fold(train, M, seed, n_cand, only_pos):
         return pd.read_pickle(cache)
     log(f"fold seed={seed}: FeatureBuilder")
     tr, va = split_per_user(train, seed=seed)
-    fb = FeatureBuilder(tr, M)
-    F = label(fb.build(np.sort(va["user_id"].unique()), n_cand=n_cand), va)
+    cfg = VERSIONS[VERSION]
+    fb = FeatureBuilder(tr, M, extra=cfg["extra"])
+    F = label(fb.build(np.sort(va["user_id"].unique()), n_cand=n_cand, cand_extra=cfg["cand_extra"]), va)
     del fb
     if only_pos:
         F = with_pos(F)
@@ -82,7 +87,14 @@ def main():
     ap.add_argument("--drop", nargs="*", default=["clip"],
                     help="이름에 이 토큰이 들어간 feature 제외 (ablation: CLIP은 BPR과 함께일 때 이득 없음 0.0604→0.0613)")
     ap.add_argument("--no-submit", action="store_true")
+    ap.add_argument("--version", default="v4", choices=list(VERSIONS))
+    ap.add_argument("--params", default="{}", help='PARAMS 덮어쓰기 JSON, 예: \'{"num_leaves": 31}\'')
+    ap.add_argument("--compare", default=None, help="이 버전의 B 유저 적중 수와 paired bootstrap 비교 (예: v4)")
     args = ap.parse_args()
+    global VERSION
+    VERSION = args.version
+    import json
+    PARAMS.update(json.loads(args.params))
 
     train = load_train()
     M = load_meta_arrays()
@@ -119,9 +131,26 @@ def main():
     FB = FB.assign(pred=model.predict(FB[feats], num_iteration=best_it))
     res = {name: recall_at_k(top_k(FB, col), gtB) for name, col in
            [("RP3b", "s_rp3"), ("EASE", "s_ease"), ("BPR", "s_bpr"), ("텍스트(st)", "s_st"),
-            ("이미지(clip)", "s_clip"), ("랭커", "pred")] if col in FB}
+            ("이미지(clip)", "s_clip"), ("블록이웃(ord)", "ord_w30"), ("랭커", "pred")] if col in FB}
     log(f"[B 유저 {len(gtB):,}명] Recall@20  " + "  ".join(f"{k}={v:.5f}" for k, v in res.items())
         + f"  (랭커 vs RP3b {res['랭커'] / res['RP3b'] - 1:+.1%})")
+
+    # 유저별 적중 수 저장 → 버전 간 paired bootstrap 비교 (같은 B 유저)
+    recB = top_k(FB, "pred")
+    usB = sorted(gtB)
+    hits = np.array([len(set(recB.get(u, [])) & set(gtB[u])) for u in usB], np.float64)
+    den = np.array([min(len(gtB[u]), K) for u in usB], np.float64)
+    tag = VERSION + ("" if args.params == "{}" else "_p")
+    np.save(OUTPUT_DIR / f"gnoesj_hitsB_{tag}.npy", np.stack([usB, hits, den]))
+    if args.compare and (OUTPUT_DIR / f"gnoesj_hitsB_{args.compare}.npy").exists():
+        u0, h0, _ = np.load(OUTPUT_DIR / f"gnoesj_hitsB_{args.compare}.npy")
+        assert np.array_equal(u0, usB)
+        d = hits - h0
+        idx = np.random.default_rng(0).integers(0, len(d), (2000, len(d)))
+        boots = d[idx].sum(1) / den[idx].sum(1)
+        lo, hi = np.percentile(boots, [2.5, 97.5])
+        log(f"[paired bootstrap] {tag} − {args.compare}: {d.sum() / den.sum():+.5f}  95% CI [{lo:+.5f}, {hi:+.5f}]  "
+            f"P(차이≤0)={(boots <= 0).mean():.3f}")
 
     imp = pd.Series(model.feature_importance("gain"), index=feats).sort_values(ascending=False)
     log("feature 중요도(gain, 상위 25):\n" + (imp / imp.sum()).head(25).round(4).to_string())
@@ -140,8 +169,9 @@ def main():
     del full, dfull
     log("제출용 FeatureBuilder (전체 train)")
     test_users = load_test_users()
-    fb = FeatureBuilder(train, M)
-    Ft = fb.build(test_users, n_cand=args.n_cand)
+    cfg = VERSIONS[VERSION]
+    fb = FeatureBuilder(train, M, extra=cfg["extra"])
+    Ft = fb.build(test_users, n_cand=args.n_cand, cand_extra=cfg["cand_extra"])
     del fb
     Ft["pred"] = np.mean([m.predict(Ft[feats]) for m in models], axis=0)
     pd.to_pickle(Ft[["user_id", "item_id", "pred"]], OUTPUT_DIR / "gnoesj_test_pred.pkl")
