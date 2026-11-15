@@ -11,7 +11,7 @@
 | Recall@20 (B 유저 18,022명, LightGBM) | 0.07383 | **0.07628** |
 
 - paired bootstrap: +0.00245, 95% CI [+0.00081, +0.00410], P(차이≤0)=0.002
-- 제출 파일: `results/1116_0151_kwonyeonghun_ranker_v6_f3.csv` (CPU·LightGBM으로 생성, 리더보드 미제출)
+- 제출 파일: `results/1116_0151_kwonyeonghun_ranker_v6_f3.csv` (CPU·LightGBM으로 생성) → **리더보드 0.07864** (11/16 제출, 팀 최고·3위, LB ≈ local × 1.03)
 - 실행 기록: `results/V1_run.log` (전체 과정), `results/gpu_xgboost_v6.log` (GPU 랭커 비교)
 
 ### 출처별 후보 기여 (v5 후보에 하나씩 더했을 때)
