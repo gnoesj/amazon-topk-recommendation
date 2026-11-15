@@ -1,0 +1,5 @@
+02:10:02 랭커: XGBoost (cuda)
+02:12:26 [v6] 후보 유저당 598개, B 상한 0.2723, feature 84개, 학습 11,768,225행 (정답 23,857개, fold 3개)
+02:14:14 [v6] Recall@20 (B 유저 18,022명) = 0.07567  best_it=610  (250s)
+02:14:14 [v6] 중요도 상위 12: s_gfcf 0.097, ord_cnt3 0.064, s_ease 0.055, z_bpr 0.039, mx_st 0.037, ord_cnt30 0.037, r_bpr 0.033, ord_cnt10 0.032, i_rating_number 0.028, r_mx_st 0.028, i_pop 0.026, z_ials 0.022
+02:14:14 [v6] XGBoost(GPU) − LightGBM(CPU): -0.00061  95% CI [-0.00185, +0.00068]

@@ -1,0 +1,90 @@
+11-16 00:50:37 [run_all] ===== V1 전체 실행 시작 =====
+11-16 00:50:37 [run_all] 시작: features.py --test
+00:50:39   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+00:50:51   EASE 완료 (14s), BPR-MF 학습 중…
+00:51:41   BPR-MF 완료 (64s)
+00:53:27   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (170s)
+00:53:28   Ordering 이웃 행렬 완료 (171s)
+00:53:29   FeatureBuilder 준비 완료 (171s)
+00:53:51   v6 추가 모델(GF-CF·UserKNN) 완료 (22s)
+00:53:55     build   1024/36043  (4s)
+00:54:14     build   6144/36043  (23s)
+00:54:34     build  11264/36043  (43s)
+00:54:53     build  16384/36043  (63s)
+00:55:13     build  21504/36043  (82s)
+00:55:32     build  26624/36043  (101s)
+00:55:51     build  31744/36043  (120s)
+00:56:07     build  36043/36043  (136s)
+00:56:16 저장: kwonyeonghun_F6_test.pkl  21,161,605행 x 53열, 유저당 587개  (338s)
+11-16 00:56:16 [run_all] 종료: features.py (exit=0, 5.7분)
+11-16 00:56:16 [run_all] 시작: ranker.py --configs v5eq --rounds 15 --n-models 1 --lr 0.05
+00:57:08 [v5eq] 후보 유저당 330개, B 상한 0.1988, feature 78개, 학습 1,662,589행 (정답 5,912개, fold 1개)
+00:57:15 [v5eq] Recall@20 (B 유저 18,022명) = 0.07026  best_it=15  (57s)
+00:57:15 [v5eq] 중요도 상위 12: ord_w30 0.149, ord_cnt30 0.129, s_ease 0.105, r_rp3 0.097, s_ials 0.089, z_mx_st 0.046, z_ials 0.039, z_mx_lsa 0.038, mx_st 0.034, z_bpr 0.032, r_bpr 0.029, r_trs 0.022
+00:57:16 제출 구성 = v5eq, 16 rounds, 시드 1개 평균
+저장 완료: C:\Users\dksdi\AppData\Local\Temp\claude\6dd2af83362e96b7\fc5cdc9e-6f31-426d-86f9-cf5b2f9ddd97\scratchpad\gnoesj\submissions\1116_0059_kwonyeonghun_ranker_v5eq_f1.csv
+11-16 00:59:01 [run_all] 종료: ranker.py (exit=0, 2.7분)
+11-16 00:59:01 [run_all] 시작: features.py --seed 1 --only-pos
+00:59:03   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+00:59:16   EASE 완료 (14s), BPR-MF 학습 중…
+00:59:58   BPR-MF 완료 (56s)
+01:01:37   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (155s)
+01:01:38   Ordering 이웃 행렬 완료 (156s)
+01:01:38   FeatureBuilder 준비 완료 (156s)
+01:01:56   v6 추가 모델(GF-CF·UserKNN) 완료 (17s)
+01:01:59     build   1024/36043  (3s)
+01:02:17     build   6144/36043  (21s)
+01:02:35     build  11264/36043  (39s)
+01:02:52     build  16384/36043  (56s)
+01:03:09     build  21504/36043  (73s)
+01:03:27     build  26624/36043  (91s)
+01:03:44     build  31744/36043  (108s)
+01:03:58     build  36043/36043  (122s)
+01:04:08 저장: kwonyeonghun_F6_s1.pkl  7,824,061행 x 54열, 유저당 584개  (306s)
+11-16 01:04:08 [run_all] 종료: features.py (exit=0, 5.1분)
+11-16 01:04:08 [run_all] 시작: features.py --seed 2 --only-pos
+01:04:10   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+01:04:22   EASE 완료 (12s), BPR-MF 학습 중…
+01:05:02   BPR-MF 완료 (53s)
+01:06:40   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (150s)
+01:06:41   Ordering 이웃 행렬 완료 (151s)
+01:06:41   FeatureBuilder 준비 완료 (152s)
+01:06:58   v6 추가 모델(GF-CF·UserKNN) 완료 (17s)
+01:07:01     build   1024/36043  (3s)
+01:07:18     build   6144/36043  (20s)
+01:07:35     build  11264/36043  (37s)
+01:07:52     build  16384/36043  (55s)
+01:08:09     build  21504/36043  (71s)
+01:08:27     build  26624/36043  (89s)
+01:08:43     build  31744/36043  (105s)
+01:08:57     build  36043/36043  (119s)
+01:09:06 저장: kwonyeonghun_F6_s2.pkl  7,932,309행 x 54열, 유저당 584개  (297s)
+11-16 01:09:07 [run_all] 종료: features.py (exit=0, 5.0분)
+11-16 01:09:07 [run_all] 시작: ranker.py --diag
+01:09:11 v5 후보: 유저당 330개, 상한 0.2003  |  전체 출처: 유저당 598개, 상한 0.2730
+01:09:11 v5 후보에 출처 하나를 더했을 때 (새 후보 수/유저, 상한 증가, 새 후보의 정답 비율):
+01:09:11   + bpr_100   새 후보  32.7  상한 +0.0150  정답 비율 0.074%
+01:09:11   + lsa_100   새 후보  44.7  상한 +0.0118  정답 비율 0.043%
+01:09:11   + st_100    새 후보  45.0  상한 +0.0068  정답 비율 0.025%
+01:09:11   + gfcf_50   새 후보  17.7  상한 +0.0088  정답 비율 0.081%
+01:09:11   + gfcf_100  새 후보  48.4  상한 +0.0209  정답 비율 0.070%
+01:09:11   + ials_50   새 후보  22.3  상한 +0.0108  정답 비율 0.079%
+01:09:11   + ials_100  새 후보  55.8  상한 +0.0230  정답 비율 0.067%
+01:09:11   + uknn_50   새 후보  21.2  상한 +0.0049  정답 비율 0.038%
+01:09:11   + sd_50     새 후보  43.5  상한 +0.0063  정답 비율 0.024%
+01:09:11   (참고) v5 후보의 정답 비율 0.099%
+11-16 01:09:12 [run_all] 종료: ranker.py (exit=0, 0.1분)
+11-16 01:09:12 [run_all] 시작: ranker.py --configs v5eq v6 --extra-seeds 1 2 --lr 0.05
+01:10:18 [v5eq] 후보 유저당 330개, B 상한 0.1988, feature 78개, 학습 4,926,959행 (정답 17,480개, fold 3개)
+01:12:34 [v5eq] Recall@20 (B 유저 18,022명) = 0.07383  best_it=326  (200s)
+01:12:34 [v5eq] 중요도 상위 12: ord_w30 0.136, s_ease 0.069, r_rp3 0.064, ord_cnt30 0.057, s_ials 0.056, r_bpr 0.049, z_ials 0.034, r_mx_st 0.034, mx_st 0.026, z_mx_lsa 0.026, z_bpr 0.026, i_rating_number 0.023
+01:15:15 [v6] 후보 유저당 598개, B 상한 0.2723, feature 84개, 학습 11,768,225행 (정답 23,857개, fold 3개)
+01:24:39 [v6] Recall@20 (B 유저 18,022명) = 0.07628  best_it=500  (724s)
+      paired vs v5eq: +0.00245  95% CI [+0.00081, +0.00410]  P(차이≤0)=0.002
+01:24:39 [v6] 중요도 상위 12: ord_w30 0.112, s_gfcf 0.083, s_ease 0.079, mx_st 0.045, r_bpr 0.042, z_bpr 0.042, ord_cnt30 0.029, i_rating_number 0.029, r_gfcf 0.028, i_pop 0.027, mx_lsa 0.022, r_mx_st 0.020
+01:24:39 제출 구성 = v6, 550 rounds, 시드 3개 평균
+저장 완료: C:\Users\dksdi\AppData\Local\Temp\claude\6dd2af83362e96b7\fc5cdc9e-6f31-426d-86f9-cf5b2f9ddd97\scratchpad\gnoesj\submissions\1116_0151_kwonyeonghun_ranker_v6_f3.csv
+11-16 01:52:00 [run_all] 종료: ranker.py (exit=0, 42.8분)
+11-16 01:52:00 [run_all] 제출 파일: 1116_0151_kwonyeonghun_ranker_v6_f3.csv
+11-16 01:52:00 [run_all] 복사 완료 → C:\Users\dksdi\OneDrive\바탕 화면\Kwon\학교관련\datamining_team
+11-16 01:52:00 [run_all] ===== 완료 =====

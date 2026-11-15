@@ -11,6 +11,8 @@
 | 11/09 | 최상윤 | sean237333 | [진단] ItemKNN, α=0.5 (`scripts/sean237333_probe_split.py`) | 0.03387 (temporal 0.02403) | (미제출) | 분할 방식 판별용 |
 | 11/09 | 최상윤 | sean237333 | [진단] 시점 인기순, 마지막 구매 ±45일 | 0.01883 (temporal 0.02739) | (미제출) | 분할 방식 판별용 |
 | 11/09 | 최상윤 | sean237333 | [진단] 전체 인기순 | 0.02272 (temporal 0.02577) | (미제출) | 판별 기준점 |
+| 11/16 | 권영훈 | kwonyeonghun | EASE, λ=300 (`scripts/V1_EASE_RP3b_BPR_iALS_GFCF_UserKNN_TextEmb_Order_LGBMRanker/ease.py`) | 0.04781 | (미제출) | ItemKNN 대비 +41%. 학습 약 25초 |
+| 11/16 | 권영훈 | kwonyeonghun | **V1 (2단계 랭커 v6)**: 최재성 v5 + GF-CF·UserKNN feature, 후보 출처 확대(BPR·LSA·st top100, GF-CF·iALS top100, UserKNN·같은 날 top50) → 유저당 후보 330→598, 후보 상한 0.199→0.272. fold 3, 시드 3 평균, lr 0.05 (`scripts/V1_EASE_RP3b_BPR_iALS_GFCF_UserKNN_TextEmb_Order_LGBMRanker/`) | 0.07628 (B 유저. 같은 환경의 v5 재현 0.07383, paired +0.00245, CI [+0.0008, +0.0041]) | (미제출) | `1116_0151_kwonyeonghun_ranker_v6_f3.csv`. GF-CF 점수가 중요도 2위 |
 
 ## 분할 방식 진단 (11/09)
 
