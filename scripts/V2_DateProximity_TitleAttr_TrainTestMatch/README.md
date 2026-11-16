@@ -23,10 +23,12 @@ V1(리더보드 0.07864, 3위) 위에 안 쓰던 데이터에서 찾은 feature 
 | 강도 | test top-20 중 새 출처 후보 | 리더보드 |
 |---|---|---|
 | 0 (그대로) | 14.2% | 0.07872 |
-| 1 (분위 매핑) | 18.0% | 0.08029 |
-| **1.5** | **22.0%** (검증 조건 22.4%와 같음) | 제출 전 |
-| 2 | 25.4% | 제출 전 |
+| **1 (분위 매핑)** | **18.0%** | **0.08029** |
+| 1.5 | 22.0% (검증 조건 22.4%와 같음) | 0.07984 |
+| 2 | 25.4% | 0.07881 |
 | 2.5 / 3 | 26.5% / 28.8% | 만들기만 함 |
+
+최적은 강도 1 (0, 1, 1.5 세 점의 2차 곡선 정점 0.98). 검증 조건 비율까지 되돌리면(1.5) 과보정이었습니다.
 
 ## 바꾼 것과 근거
 
@@ -65,10 +67,10 @@ V1(리더보드 0.07864, 3위) 위에 안 쓰던 데이터에서 찾은 feature 
 ## 파일
 
 - `features.py` — 후보 생성 + feature (`FeatureBuilderV2`, V1 + 날짜 근접 + 속성 일치)
-- `ranker.py` — `nested`: 불일치 해결 방법 비교 / `final`: 제출 파일 생성 (`--method both`로 그대로·분위 매핑 두 개)
+- `ranker.py` — `nested`: 불일치 해결 방법 비교 / `final`: 제출 파일 생성 (`--strengths`로 보정 강도별 파일)
 - `gpu.py`, `ease.py` — V1과 동일
 - `gnoesj_base/` — 최재성(gnoesj) 기반 코드 사본 (커밋 `30348c3`, 수정 없음)
-- `results/` — 제출 파일 2개와 실행 기록
+- `results/` — 제출 파일 4개와 실행 기록
 
 ## 실행
 
@@ -76,6 +78,6 @@ V1(리더보드 0.07864, 3위) 위에 안 쓰던 데이터에서 찾은 feature 
 V2=scripts/V2_DateProximity_TitleAttr_TrainTestMatch
 for o in 42 1 2; do python $V2/features.py --outer $o; done
 python $V2/features.py --test
-python $V2/ranker.py final --method both --feats raw --rounds 1800 --n-models 3
+python $V2/ranker.py final --feats raw --rounds 1800 --n-models 3 --strengths 1   # 0.08029 파일
 ```
 GPU 사용 시 fold 1개 약 3분, 최종 학습 약 20분. 메모리 최대 약 16GB.
