@@ -1,0 +1,14 @@
+01:22:07 랭커: XGBoost (cuda), lr 0.03
+01:23:52 학습 행렬 준비 완료: fold 3개, feature 95개, 1800 rounds x 시드 3개
+01:46:44 강도 0: test top-20 중 새 출처 후보 14.23%  (검증 조건 22.4%) → kwonyeonghun_V2_s0_raw_f3
+저장 완료: C:\Users\dksdi\dm_work\gnoesj\submissions\1117_0146_kwonyeonghun_V2_s0_raw_f3.csv
+01:46:58 강도 1: test top-20 중 새 출처 후보 18.03%  (검증 조건 22.4%) → kwonyeonghun_V2_s1_raw_f3
+저장 완료: C:\Users\dksdi\dm_work\gnoesj\submissions\1117_0147_kwonyeonghun_V2_s1_raw_f3.csv
+01:47:12 강도 1.5: test top-20 중 새 출처 후보 22.00%  (검증 조건 22.4%) → kwonyeonghun_V2_s1.5_raw_f3
+저장 완료: C:\Users\dksdi\dm_work\gnoesj\submissions\1117_0147_kwonyeonghun_V2_s1.5_raw_f3.csv
+01:47:27 강도 2: test top-20 중 새 출처 후보 25.38%  (검증 조건 22.4%) → kwonyeonghun_V2_s2_raw_f3
+저장 완료: C:\Users\dksdi\dm_work\gnoesj\submissions\1117_0147_kwonyeonghun_V2_s2_raw_f3.csv
+01:47:42 강도 2.5: test top-20 중 새 출처 후보 26.51%  (검증 조건 22.4%) → kwonyeonghun_V2_s2.5_raw_f3
+저장 완료: C:\Users\dksdi\dm_work\gnoesj\submissions\1117_0147_kwonyeonghun_V2_s2.5_raw_f3.csv
+01:47:56 강도 3: test top-20 중 새 출처 후보 28.77%  (검증 조건 22.4%) → kwonyeonghun_V2_s3_raw_f3
+저장 완료: C:\Users\dksdi\dm_work\gnoesj\submissions\1117_0148_kwonyeonghun_V2_s3_raw_f3.csv

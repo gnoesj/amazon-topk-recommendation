@@ -282,41 +282,68 @@ def dmat_stream(paths, feats):
 
 
 def final(args):
-    """모든 fold·모든 유저로 랭커를 학습하고 제출용 feature(전체 train)에 적용. --method qmap이면 분위 매핑 후 적용."""
+    """모든 fold·모든 유저로 랭커를 학습(또는 저장된 모델을 불러옴)하고 제출용 feature(전체 train)에 적용.
+    보정 강도 s마다: 값 = 원래 + s × (분위 매핑 값 − 원래). s=0은 그대로, s=1은 분위 매핑."""
+    import xgboost as xgb
+
+    from features import BIT
+
+    old = BIT["rp3_150"] | BIT["ease_150"] | BIT["ord_30"]  # 최재성 v4 때부터 있던 후보 출처
     train = load_train()
     test_users = load_test_users()
-    users = np.sort(test_users)
-    A = np.random.default_rng(0).choice(users, len(users) // 2, replace=False)  # 파일을 반으로 나누는 기준일 뿐
+    A = np.random.default_rng(0).choice(np.sort(test_users), len(test_users) // 2, replace=False)  # 파일 분할 기준
+    mdir = OUTPUT_DIR / f"V2_models_{args.feats}_r{args.rounds}"
+    paths = [mdir / f"seed{42 + k}.json" for k in range(args.n_models)]
     parts = []
     for o in args.folds:
         for half in halves(o, None, A):
-            load_train_part(half)  # 순위 feature를 붙인 학습용 표를 저장해 둠
+            load_train_part(half)
             parts.append(half.with_name(half.stem + "pos.pkl"))
     feats = feats_of(pd.read_pickle(parts[0]).iloc[:5], args.feats)
-    dtr = dmat_stream(parts, feats)
-    log(f"학습 행렬 준비 완료: fold {len(args.folds)}개, feature {len(feats)}개, {args.rounds} rounds x 시드 {args.n_models}개")
-    models = [fit(dtr, 42 + k, rounds=args.rounds)[0] for k in range(args.n_models)]
-    del dtr
-    methods = ["plain", "qmap"] if args.method == "both" else [args.method]
-    ref = None
-    if "qmap" in methods:  # 기준 분포: 검증 조건(이력 90%)의 후보
-        ref = pd.read_pickle(halves(args.folds[0], None, A)[1]).sample(1_500_000, random_state=0)
-        ref = ref[[c for c in feats if c in ref.columns and not c.startswith(("r_", "z_"))]]
-    out = {m: [] for m in methods}
+    if all(q.exists() for q in paths) and KIND == "xgb":
+        models = []
+        for q in paths:
+            m = xgb.Booster()
+            m.load_model(q)
+            models.append(m)
+        log(f"저장된 모델 {len(models)}개 불러옴: {mdir.name}")
+    else:
+        dtr = dmat_stream(parts, feats)
+        log(f"학습 행렬 준비 완료: fold {len(args.folds)}개, feature {len(feats)}개, {args.rounds} rounds x 시드 {args.n_models}개")
+        models = [fit(dtr, 42 + k, rounds=args.rounds)[0] for k in range(args.n_models)]
+        del dtr
+        if KIND == "xgb":
+            mdir.mkdir(exist_ok=True)
+            for m, q in zip(models, paths):
+                m.save_model(q)
+    ref = pd.read_pickle(halves(args.folds[0], None, A)[1]).sample(1_500_000, random_state=0)
+    cols = [c for c in feats if c in ref.columns and not c.startswith(("r_", "z_"))]
+    ref = ref[cols]
+    out = {st: [] for st in args.strengths}
     for half in halves(None, None, A):
         Ft = load(half)
-        for m in methods:  # plain을 먼저 예측한 뒤, 같은 표를 제자리에서 분위 매핑해 다시 예측
-            if m == "qmap":
-                qmap(Ft, ref, list(ref.columns))
-            pred = np.mean([predict(mdl, Ft, feats, args.rounds) for mdl in models], axis=0)
-            out[m].append(pd.DataFrame({"user_id": Ft["user_id"].to_numpy(), "item_id": Ft["item_id"].to_numpy(), "pred": pred}))
-        del Ft
+        raw = Ft[cols].to_numpy(dtype=np.float32, copy=True)
+        qmap(Ft, ref, cols)
+        delta = Ft[cols].to_numpy(dtype=np.float32) - raw
+        for st in args.strengths:
+            Ft[cols] = raw + np.float32(st) * delta
+            pred = np.mean([predict(m, Ft, feats, args.rounds) for m in models], axis=0)
+            out[st].append(pd.DataFrame({"user_id": Ft["user_id"].to_numpy(), "item_id": Ft["item_id"].to_numpy(),
+                                         "src": Ft["src"].to_numpy(), "pred": pred}))
+        del Ft, raw, delta
     seen = user_item_sets(train)
-    for m in methods:
-        g = pd.concat(out[m], ignore_index=True)
-        nm = f"kwonyeonghun_V2_{m}_{args.feats}_f{len(args.folds)}"
-        pd.to_pickle(g, OUTPUT_DIR / f"{nm}_pred.pkl")
-        save_submission(top_k(g["user_id"].to_numpy(), g["item_id"].to_numpy(), g["pred"].to_numpy()), test_users, nm, seen=seen)
+    for st in args.strengths:
+        g = pd.concat(out[st], ignore_index=True)
+        o = np.lexsort((-g["pred"].to_numpy(), g["user_id"].to_numpy()))
+        uo = g["user_id"].to_numpy()[o]
+        first = np.r_[0, np.flatnonzero(uo[1:] != uo[:-1]) + 1]
+        start = np.repeat(first, np.diff(np.r_[first, len(uo)]))
+        top = o[(np.arange(len(uo)) - start) < K]
+        share = np.mean((g["src"].to_numpy()[top] & old) == 0)
+        nm = f"kwonyeonghun_V2_s{st:g}_{args.feats}_f{len(args.folds)}"
+        log(f"강도 {st:g}: test top-20 중 새 출처 후보 {share * 100:.2f}%  (검증 조건 22.4%) → {nm}")
+        save_submission(top_k(g["user_id"].to_numpy(), g["item_id"].to_numpy(), g["pred"].to_numpy()), test_users, nm,
+                        seen=seen)
 
 
 def main():
@@ -328,7 +355,7 @@ def main():
     ap.add_argument("--inner", type=int, nargs="+", default=[1, 2, 3])
     ap.add_argument("--seeds", type=int, nargs="+", default=[42, 43])
     ap.add_argument("--tta-feats", nargs="*", default=["raw"])
-    ap.add_argument("--method", default="both", choices=["plain", "qmap", "both"])
+    ap.add_argument("--strengths", type=float, nargs="+", default=[0.0, 1.0])
     ap.add_argument("--feats", default="raw", choices=["raw", "sf"])
     ap.add_argument("--folds", type=int, nargs="+", default=[42, 1, 2])
     ap.add_argument("--rounds", type=int, default=900)
