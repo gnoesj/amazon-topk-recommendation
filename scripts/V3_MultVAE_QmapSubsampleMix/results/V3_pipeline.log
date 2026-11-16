@@ -1,0 +1,71 @@
+02:09:32 [pipe] start features.py --outer 42
+02:09:39 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti)
+02:09:40   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+02:09:45   EASE 완료 (6s), BPR-MF 학습 중…
+02:09:53   BPR-MF 완료 (14s)
+02:10:01   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (23s)
+02:10:02   Ordering 이웃 행렬 완료 (24s)
+02:10:03   FeatureBuilder 준비 완료 (24s)
+02:10:28   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (26s)
+02:13:40   V3 Mult-VAE 학습 완료 (192s, 200 epochs)
+02:16:13 저장: kwonyeonghun_F9_o42.pkl  23,316,416행 x 60열, 유저당 647개  (395s)
+02:16:14 [pipe] end exit=0
+02:16:14 [pipe] start features.py --outer 1
+02:16:19 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti)
+02:16:20   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+02:16:25   EASE 완료 (6s), BPR-MF 학습 중…
+02:16:33   BPR-MF 완료 (14s)
+02:16:42   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (22s)
+02:16:43   Ordering 이웃 행렬 완료 (23s)
+02:16:43   FeatureBuilder 준비 완료 (24s)
+02:17:09   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (26s)
+02:20:23   V3 Mult-VAE 학습 완료 (194s, 200 epochs)
+02:22:58 저장: kwonyeonghun_F9_o1.pkl  23,309,259행 x 60열, 유저당 647개  (399s)
+02:22:59 [pipe] end exit=0
+02:22:59 [pipe] start features.py --outer 2
+02:23:04 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti)
+02:23:05   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+02:23:10   EASE 완료 (6s), BPR-MF 학습 중…
+02:23:19   BPR-MF 완료 (14s)
+02:23:27   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (23s)
+02:23:28   Ordering 이웃 행렬 완료 (24s)
+02:23:28   FeatureBuilder 준비 완료 (24s)
+02:23:53   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (25s)
+02:27:05   V3 Mult-VAE 학습 완료 (192s, 200 epochs)
+02:29:39 저장: kwonyeonghun_F9_o2.pkl  23,319,161행 x 60열, 유저당 647개  (395s)
+02:29:40 [pipe] end exit=0
+02:29:40 [pipe] start features.py --test
+02:29:46 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti)
+02:29:47   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+02:29:52   EASE 완료 (6s), BPR-MF 학습 중…
+02:30:01   BPR-MF 완료 (16s)
+02:30:10   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (25s)
+02:30:11   Ordering 이웃 행렬 완료 (26s)
+02:30:12   FeatureBuilder 준비 완료 (26s)
+02:30:38   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (27s)
+02:33:47   V3 Mult-VAE 학습 완료 (189s, 200 epochs)
+02:36:29 저장: kwonyeonghun_F9_test.pkl  22,893,093행 x 59열, 유저당 635개  (403s)
+02:36:30 [pipe] end exit=0
+02:36:30 [pipe] start v3_check.py C:\Users\dksdi\dm_work\gnoesj
+준비 319s | 학습 13,230,663행, feature 98개 | B 후보 상한 0.2838
+  V3 seed 42: Recall@20 0.07724  trees 1485  (162s)
+  VAE feature 중요도: s_vae 0.0044, r_vae 0.0076, z_vae 0.0187
+  V3 seed 43: Recall@20 0.07761  trees 1596  (173s)
+== V3 Recall@20 = 0.07742
+  V2 (같은 방식) = 0.07659
+02:47:27   >> V3 − V2: +0.00083 (+1.09%)  95% CI [-0.00012, +0.00176]  P(차이≤0)=0.050
+02:47:28 [pipe] end exit=0
+02:47:28 [pipe] start ranker.py final --feats raw --rounds 1800 --n-models 3
+02:47:33 랭커: XGBoost (cuda), lr 0.03
+03:06:41   학습·저장: V3_raw_r1800_all (6개 파일, 시드 [42, 43, 44])
+03:11:04 Q (분위 매핑): test top-20 새 출처 18.29%
+03:15:31   학습·저장: V3_raw_r1800_without42 (4개 파일, 시드 [42])
+03:17:58 P_42 (서브샘플, fold 42 제외 랭커): test top-20 새 출처 23.19%
+03:22:29   학습·저장: V3_raw_r1800_without1 (4개 파일, 시드 [42])
+03:24:56 P_1 (서브샘플, fold 1 제외 랭커): test top-20 새 출처 23.59%
+03:29:22   학습·저장: V3_raw_r1800_without2 (4개 파일, 시드 [42])
+03:31:48 P_2 (서브샘플, fold 2 제외 랭커): test top-20 새 출처 23.45%
+03:32:30 mix (Q+P 평균): test top-20 새 출처 16.60%  (검증 조건 약 22%)
+저장 완료: C:\Users\dksdi\dm_work\gnoesj\submissions\1117_0332_kwonyeonghun_V3_qmap_raw_f3.csv
+저장 완료: C:\Users\dksdi\dm_work\gnoesj\submissions\1117_0332_kwonyeonghun_V3_mix_raw_f3.csv
+03:32:52 [pipe] end exit=0

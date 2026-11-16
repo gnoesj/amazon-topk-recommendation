@@ -16,6 +16,7 @@
 | 11/17 | 권영훈 | kwonyeonghun | **V2**: V1 + 리뷰 날짜 근접(d_w1/7/30) + 상품명·소재 속성 일치(a_tag/a_mat), XGBoost lr 0.03, 1800 rounds, 시드 3 (`scripts/V2_DateProximity_TitleAttr_TrainTestMatch/`) — 그대로 적용 | 0.07659 (B 유저, 시드 2 평균. V1 XGB 대비 +0.0009, CI [−0.0004, +0.0023]) | 0.07872 | `1117_0107_kwonyeonghun_V2_plain_raw_f3.csv`. V1 대비 +0.1%: 새 feature의 로컬 이득이 LB에선 거의 안 보임 |
 | 11/17 | 권영훈 | kwonyeonghun | V2 — 제출용 feature를 분위 매핑으로 학습(90%) 분포에 맞춤 | (로컬은 위와 동일) | **0.08029** | 팀 최고, 3위. 같은 모델의 그대로 적용 대비 **+2.0%** — 학습·제출 조건 보정 효과. `1117_0107_kwonyeonghun_V2_qmap_raw_f3.csv`. test top-20 새 출처 비율 15.4% → 17.9% (검증 22.4%) |
 | 11/17 | 권영훈 | kwonyeonghun | V2 — 보정 강도 1.5 / 2 (제출용 값 = 원래 + 강도 × (분위 매핑 − 원래)) | (로컬 동일) | 0.07984 / 0.07881 | 강도 1(0.08029)이 최적. test top-20 새 출처 22.0% / 25.4%는 과보정 |
+| 11/17 | 권영훈 | kwonyeonghun | **V3**: V2 + Mult-VAE(GPU, 200 epochs) 점수·후보(vae_50/100) → 후보 647/유저, 상한 0.284. 제출 2종: 분위 매핑(qmap) / 분위 매핑+교차 적합 서브샘플 평균(mix) (`scripts/V3_MultVAE_QmapSubsampleMix/`) | 0.07742 (B 유저, 시드 2 평균. V2 대비 +0.0008, CI [−0.0001, +0.0018]) | (미제출) | `1117_0332_kwonyeonghun_V3_qmap_raw_f3.csv`, `..._V3_mix_raw_f3.csv`. test top-20 새 출처 qmap 18.3% / mix 16.6% |
 
 ## 분할 방식 진단 (11/09)
 
