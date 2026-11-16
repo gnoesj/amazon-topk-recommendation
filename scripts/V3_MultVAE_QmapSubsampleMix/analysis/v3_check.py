@@ -5,10 +5,12 @@ import time
 import numpy as np
 import pandas as pd
 
-root = sys.argv[1]
-sys.path.insert(0, root)
-sys.path.insert(0, f"{root}/scripts/V3/gnoesj_base")
-sys.path.insert(0, f"{root}/scripts/V3")
+# ── 경로: 저장소 루트(src/), scripts/, 버전 폴더(코드·gnoesj_base)를 자동으로 찾음 ──
+from pathlib import Path as _P  # noqa: E402
+_VER = _P(__file__).resolve().parents[1]
+_REPO = _P(__file__).resolve().parents[3] if _P(__file__).resolve().parent.name == "analysis" else _P(__file__).resolve().parents[2]
+for _p in (_REPO, _REPO / "scripts", _VER / "gnoesj_base", _VER):
+    sys.path.insert(0, str(_p))
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 import ranker as R  # noqa: E402
 
@@ -47,8 +49,12 @@ for seed in (42, 43):
         print("  VAE feature 중요도: " + ", ".join(f"{c} {imp[c]:.4f}" for c in ("s_vae", "r_vae", "z_vae")))
 h = np.mean(hs, axis=0)
 print(f"== V3 Recall@20 = {h.sum() / den.sum():.5f}")
-u0, h0, _ = np.load(OUTPUT_DIR / "kwonyeonghun_hitsB_V2_raw.npy")
-assert np.array_equal(u0, usB)
-print(f"  V2 (같은 방식) = {h0.sum() / den.sum():.5f}")
-R.paired("V3 − V2", h, h0, den)
 np.save(OUTPUT_DIR / "kwonyeonghun_hitsB_V3_raw.npy", np.stack([usB, h, den]))
+ref = OUTPUT_DIR / "kwonyeonghun_hitsB_V2_raw.npy"  # V2의 analysis/v2_check2.py가 만듦
+if ref.exists():
+    u0, h0, _ = np.load(ref)
+    assert np.array_equal(u0, usB)
+    print(f"  V2 (같은 방식) = {h0.sum() / den.sum():.5f}")
+    R.paired("V3 − V2", h, h0, den)
+else:
+    print("  V2 결과 파일이 없어 비교를 건너뜀 (V2의 analysis/v2_check2.py를 먼저 실행)")
