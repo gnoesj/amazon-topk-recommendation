@@ -1,0 +1,4 @@
+00:45:10 랭커: XGBoost (cuda), lr 0.03
+00:49:53 학습 행렬 준비 완료: fold 3개, feature 95개, 1800 rounds x 시드 3개
+저장 완료: C:\Users\dksdi\dm_work\gnoesj\submissions\1117_0107_kwonyeonghun_V2_plain_raw_f3.csv
+저장 완료: C:\Users\dksdi\dm_work\gnoesj\submissions\1117_0107_kwonyeonghun_V2_qmap_raw_f3.csv

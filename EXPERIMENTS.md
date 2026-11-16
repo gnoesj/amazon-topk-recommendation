@@ -13,6 +13,8 @@
 | 11/09 | 최상윤 | sean237333 | [진단] 전체 인기순 | 0.02272 (temporal 0.02577) | (미제출) | 판별 기준점 |
 | 11/16 | 권영훈 | kwonyeonghun | EASE, λ=300 (`scripts/V1_EASE_RP3b_BPR_iALS_GFCF_UserKNN_TextEmb_Order_LGBMRanker/ease.py`) | 0.04781 | (미제출) | ItemKNN 대비 +41%. 학습 약 25초 |
 | 11/16 | 권영훈 | kwonyeonghun | **V1 (2단계 랭커 v6)**: 최재성 v5 + GF-CF·UserKNN feature, 후보 출처 확대(BPR·LSA·st top100, GF-CF·iALS top100, UserKNN·같은 날 top50) → 유저당 후보 330→598, 후보 상한 0.199→0.272. fold 3, 시드 3 평균, lr 0.05 (`scripts/V1_EASE_RP3b_BPR_iALS_GFCF_UserKNN_TextEmb_Order_LGBMRanker/`) | 0.07628 (B 유저. 같은 환경의 v5 재현 0.07383, paired +0.00245, CI [+0.0008, +0.0041]) | **0.07864** | `1116_0151_kwonyeonghun_ranker_v6_f3.csv`. 팀 최고(직전 0.07831), 3위. LB ≈ local × 1.03. GF-CF 점수가 중요도 2위 |
+| 11/17 | 권영훈 | kwonyeonghun | **V2**: V1 + 리뷰 날짜 근접(d_w1/7/30) + 상품명·소재 속성 일치(a_tag/a_mat), XGBoost lr 0.03, 1800 rounds, 시드 3 (`scripts/V2_DateProximity_TitleAttr_TrainTestMatch/`) — 그대로 적용 | 0.07659 (B 유저, 시드 2 평균. V1 XGB 대비 +0.0009, CI [−0.0004, +0.0023]) | (미제출) | `1117_0107_kwonyeonghun_V2_plain_raw_f3.csv` |
+| 11/17 | 권영훈 | kwonyeonghun | V2 — 제출용 feature를 분위 매핑으로 학습(90%) 분포에 맞춤 | (로컬은 위와 동일) | (미제출) | `1117_0107_kwonyeonghun_V2_qmap_raw_f3.csv`. test top-20 새 출처 비율 15.4% → 17.9% (검증 22.4%) |
 
 ## 분할 방식 진단 (11/09)
 

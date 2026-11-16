@@ -1,0 +1,84 @@
+16:14:00 [build] start --outer 42
+C:\Users\dksdi\AppData\Local\Temp\claude\6dd2af83362e96b7\fc5cdc9e-6f31-426d-86f9-cf5b2f9ddd97\scratchpad\gnoesj\scripts\V2\features.py:96: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  T = sp.csr_matrix(np.stack([text.str.contains(p, regex=True).to_numpy() for p in tags.values()], 1)
+16:14:08 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti)
+16:14:09   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+16:14:13   EASE 완료 (6s), BPR-MF 학습 중…
+16:14:22   BPR-MF 완료 (14s)
+16:14:30   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (22s)
+16:14:31   Ordering 이웃 행렬 완료 (23s)
+16:14:31   FeatureBuilder 준비 완료 (23s)
+16:14:50   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (19s)
+16:14:53     build   1024/36043  (3s)
+16:15:10     build   6144/36043  (20s)
+16:15:27     build  11264/36043  (37s)
+16:15:44     build  16384/36043  (54s)
+16:16:00     build  21504/36043  (71s)
+16:16:17     build  26624/36043  (87s)
+16:16:34     build  31744/36043  (104s)
+16:16:48     build  36043/36043  (118s)
+16:16:59 저장: kwonyeonghun_F8_o42.pkl  21,556,234행 x 59열, 유저당 598개  (171s)
+16:16:59 [build] end exit=0
+16:16:59 [build] start --outer 1
+C:\Users\dksdi\AppData\Local\Temp\claude\6dd2af83362e96b7\fc5cdc9e-6f31-426d-86f9-cf5b2f9ddd97\scratchpad\gnoesj\scripts\V2\features.py:96: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  T = sp.csr_matrix(np.stack([text.str.contains(p, regex=True).to_numpy() for p in tags.values()], 1)
+16:17:03 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti)
+16:17:04   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+16:17:09   EASE 완료 (5s), BPR-MF 학습 중…
+16:17:17   BPR-MF 완료 (13s)
+16:17:25   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (22s)
+16:17:26   Ordering 이웃 행렬 완료 (22s)
+16:17:26   FeatureBuilder 준비 완료 (23s)
+16:17:46   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (20s)
+16:17:50     build   1024/36043  (3s)
+16:18:07     build   6144/36043  (21s)
+16:18:24     build  11264/36043  (38s)
+16:18:41     build  16384/36043  (55s)
+16:18:58     build  21504/36043  (72s)
+16:19:15     build  26624/36043  (89s)
+16:19:32     build  31744/36043  (106s)
+16:19:46     build  36043/36043  (120s)
+16:19:55 저장: kwonyeonghun_F8_o1.pkl  21,549,894행 x 59열, 유저당 598개  (172s)
+16:19:56 [build] end exit=0
+16:19:56 [build] start --outer 2
+C:\Users\dksdi\AppData\Local\Temp\claude\6dd2af83362e96b7\fc5cdc9e-6f31-426d-86f9-cf5b2f9ddd97\scratchpad\gnoesj\scripts\V2\features.py:96: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  T = sp.csr_matrix(np.stack([text.str.contains(p, regex=True).to_numpy() for p in tags.values()], 1)
+16:20:00 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti)
+16:20:01   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+16:20:05   EASE 완료 (5s), BPR-MF 학습 중…
+16:20:14   BPR-MF 완료 (14s)
+16:20:22   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (22s)
+16:20:23   Ordering 이웃 행렬 완료 (23s)
+16:20:23   FeatureBuilder 준비 완료 (23s)
+16:20:42   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (19s)
+16:20:46     build   1024/36043  (3s)
+16:21:02     build   6144/36043  (20s)
+16:21:19     build  11264/36043  (37s)
+16:21:35     build  16384/36043  (53s)
+16:21:52     build  21504/36043  (70s)
+16:22:08     build  26624/36043  (86s)
+16:22:25     build  31744/36043  (103s)
+16:22:39     build  36043/36043  (117s)
+16:22:48 저장: kwonyeonghun_F8_o2.pkl  21,555,724행 x 59열, 유저당 598개  (168s)
+16:22:49 [build] end exit=0
+16:22:49 [build] start --test
+C:\Users\dksdi\AppData\Local\Temp\claude\6dd2af83362e96b7\fc5cdc9e-6f31-426d-86f9-cf5b2f9ddd97\scratchpad\gnoesj\scripts\V2\features.py:96: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  T = sp.csr_matrix(np.stack([text.str.contains(p, regex=True).to_numpy() for p in tags.values()], 1)
+16:22:52 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti)
+16:22:54   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+16:22:58   EASE 완료 (6s), BPR-MF 학습 중…
+16:23:07   BPR-MF 완료 (15s)
+16:23:15   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (23s)
+16:23:16   Ordering 이웃 행렬 완료 (24s)
+16:23:17   FeatureBuilder 준비 완료 (24s)
+16:23:36   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (20s)
+16:23:40     build   1024/36043  (4s)
+16:23:58     build   6144/36043  (22s)
+16:24:16     build  11264/36043  (40s)
+16:24:34     build  16384/36043  (58s)
+16:24:53     build  21504/36043  (76s)
+16:25:11     build  26624/36043  (95s)
+16:25:30     build  31744/36043  (113s)
+16:25:45     build  36043/36043  (129s)
+16:25:53 저장: kwonyeonghun_F8_test.pkl  21,148,463행 x 58열, 유저당 587개  (181s)
+16:25:54 [build] end exit=0
