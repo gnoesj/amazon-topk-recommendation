@@ -1,6 +1,6 @@
-"""V4 전체 실행: 이미지 다운로드·임베딩 → fold 생성(o42, o1, o2, test) → 로컬 비교(V3 대비) → 제출 파일 2개. 이미 만든 것은 건너뜀.
+"""V5 전체 실행: 이미지 다운로드·임베딩 → fold 생성(o42, o1, o2, test) → 로컬 비교(V3 대비) → 제출 파일 2개. 이미 만든 것은 건너뜀.
 
-    python scripts/V4_FashionCLIP_ImageSimilarity/run_all.py
+    python scripts/V5_FashionCLIP_ImageSimilarity/run_all.py
 """
 import subprocess
 import sys
@@ -9,10 +9,10 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-LOG = ROOT / "outputs" / "V4_pipeline.log"
+LOG = ROOT / "outputs" / "V5_pipeline.log"
 STEPS = [[HERE / "images.py", "download"], [HERE / "images.py", "embed"]]
 STEPS += [[HERE / "features.py", "--outer", o] for o in ("42", "1", "2")] + [[HERE / "features.py", "--test"]]
-STEPS += [[HERE / "analysis" / "v4_check.py"]]
+STEPS += [[HERE / "analysis" / "v5_check.py"]]
 STEPS += [[HERE / "ranker.py", "final", "--feats", "raw", "--rounds", "1800", "--n-models", "3"]]
 
 

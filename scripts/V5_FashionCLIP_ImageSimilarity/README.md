@@ -1,6 +1,8 @@
-# V4 — 상품 이미지(디자인) 유사도 추가: FashionCLIP (권영훈)
+# V5 — 상품 이미지(디자인) 유사도 추가: FashionCLIP (권영훈)
 
 > **상태: 코드 완성, 제출 파일 미생성** · 로컬 점수·리더보드는 제출 파일을 만들 때 채웁니다
+
+> **버전 순서 메모 (11/17):** 처음에는 V4로 만들었으나, V3 리더보드 결과(특징·후보 추가는 리더보드로 이어지지 않고, 학습·제출 조건을 맞추는 보정만 효과가 있었음)를 보고 **서브샘플 혼합 강화를 V4로 먼저 진행**하고 이 버전은 V5로 미뤘습니다. V4에서 제출 단계의 손실이 줄어드는 것이 확인되면, 이 이미지 feature·후보를 V4의 제출 방식과 결합해 제출합니다.
 
 V3 위에 **상품 이미지로 본 디자인 유사도**를 더한 버전입니다. 옷은 디자인이 중요하므로 "이전에 산 옷과 비슷하게 생긴 상품을 살 것"이라는 가설을, 패션 특화 이미지 모델로 검증한 뒤 반영했습니다. 이 폴더만으로 실행됩니다.
 
@@ -8,7 +10,7 @@ V3 위에 **상품 이미지로 본 디자인 유사도**를 더한 버전입니
 
 ## 1. 한눈에 보기
 
-| | V3 | **V4** |
+| | V3 | **V5** |
 |---|---|---|
 | 후보 출처 | 17개 | 18개 (+ 이미지 유사도 top50) |
 | 유저당 후보 | 647 | 약 664~687 |
@@ -19,10 +21,10 @@ V3 위에 **상품 이미지로 본 디자인 유사도**를 더한 버전입니
 ## 2. 구성
 
 ```
-⓪ [V4] 상품 대표 이미지 19,543장 다운로드 (item_meta.jsonl의 MAIN 이미지 URL)
+⓪ [V5] 상품 대표 이미지 19,543장 다운로드 (item_meta.jsonl의 MAIN 이미지 URL)
    → FashionCLIP·CLIP으로 임베딩 (GPU, 각 2분 내외)
-① 후보 생성: V3의 17개 출처 + [V4] FashionCLIP "이력 중 가장 비슷하게 생긴 상품" top50
-② feature: V3 98개 + [V4] 모델마다(FashionCLIP, CLIP)
+① 후보 생성: V3의 17개 출처 + [V5] FashionCLIP "이력 중 가장 비슷하게 생긴 상품" top50
+② feature: V3 98개 + [V5] 모델마다(FashionCLIP, CLIP)
      s_<m>   유저 이미지 프로필(이력 임베딩 평균)과의 cosine
      mx_<m>  이력 중 가장 비슷하게 생긴 상품과의 cosine
      mxc_<m> 같은 2단계 카테고리(예: Women > Shoes) 이력 중 최대 cosine — 종류를 통제한 "디자인" 유사도
@@ -40,9 +42,9 @@ V3 위에 **상품 이미지로 본 디자인 유사도**를 더한 버전입니
 
 ### 3-2. 이전 시도와 무엇이 다른가
 
-최재성(9~10단계, 11/09)이 일반 CLIP으로 시도해 "효과 없음"으로 뺐습니다 (단독 0.0226, 랭커에서 +1.3% / −1.5%). 다만 당시는 시드 하나로 비교했고 차이가 오차(±0.0014) 안이어서, **"효과 없음"이 아니라 "판단 불가"**에 가까웠습니다. V4에서 바꾼 점:
+최재성(9~10단계, 11/09)이 일반 CLIP으로 시도해 "효과 없음"으로 뺐습니다 (단독 0.0226, 랭커에서 +1.3% / −1.5%). 다만 당시는 시드 하나로 비교했고 차이가 오차(±0.0014) 안이어서, **"효과 없음"이 아니라 "판단 불가"**에 가까웠습니다. V5에서 바꾼 점:
 
-| 이전 | V4 |
+| 이전 | V5 |
 |---|---|
 | 일반 이미지 모델 (CLIP ViT-B/32) | **패션 특화 모델 FashionCLIP** 추가 (일반 CLIP은 보완용으로 유지) |
 | 전체 이력과의 유사도만 | **같은 카테고리 이력과의 유사도**(`mxc_`) 추가 — 종류를 통제한 디자인 신호 |
@@ -124,8 +126,8 @@ fold 42의 숨긴 정답 58,048쌍을 두 대조군과 비교했습니다: 같�
 | 경로 | 내용 |
 |---|---|
 | `images.py` | 이미지 다운로드(`download`), FashionCLIP·CLIP 임베딩(`embed`) |
-| `features.py` | `FeatureBuilderV4` = V3 + 이미지 유사도 feature·후보 |
-| `ranker.py` | V3와 같은 랭커·보정. 제출 파일 `V4_qmap`, `V4_mix` |
+| `features.py` | `FeatureBuilderV5` = V3 + 이미지 유사도 feature·후보 |
+| `ranker.py` | V3와 같은 랭커·보정. 제출 파일 `V5_qmap`, `V5_mix` |
 | `run_all.py` | 이미지 → fold 생성 → 로컬 비교 → 제출 파일까지 한 번에 |
 | `gpu.py`, `ease.py`, `gnoesj_base/` | V3와 동일 |
 | `analysis/img_signal.py` | 이미지 신호 검증 (3-4) |
@@ -135,7 +137,7 @@ fold 42의 숨긴 정답 58,048쌍을 두 대조군과 비교했습니다: 같�
 ## 8. 재현 방법
 
 ```bash
-python scripts/V4_FashionCLIP_ImageSimilarity/run_all.py
+python scripts/V5_FashionCLIP_ImageSimilarity/run_all.py
 ```
 
 | 단계 | 예상 시간 (GPU) |
@@ -148,4 +150,4 @@ python scripts/V4_FashionCLIP_ImageSimilarity/run_all.py
 
 - 메모리 최대 약 16GB, `outputs/` 캐시 약 55GB
 - 처음 실행 시 Hugging Face에서 모델을 내려받습니다 (각 약 600MB)
-- 이미지 신호 분석만 다시 하려면: `python scripts/V4_FashionCLIP_ImageSimilarity/analysis/img_signal.py` (V3 fold 42 캐시 필요)
+- 이미지 신호 분석만 다시 하려면: `python scripts/V5_FashionCLIP_ImageSimilarity/analysis/img_signal.py` (V3 fold 42 캐시 필요)
