@@ -1,4 +1,4 @@
-"""V5 로컬 점수: A 유저(fold 42·1·2)로 학습, fold 42 B 유저로 평가. V3(같은 방식, 시드 42·43 평균)와 paired 비교."""
+"""VX 로컬 점수: A 유저(fold 42·1·2)로 학습, fold 42 B 유저로 평가. V3(같은 방식, 시드 42·43 평균)와 paired 비교."""
 import sys
 import time
 
@@ -42,19 +42,19 @@ for seed in (42, 43):
     m, nt = R.fit(dtr, seed, dva)
     rec = R.top_k(OB["user_id"].to_numpy(), OB["item_id"].to_numpy(), R.predict(m, OB, feats, nt))
     hs.append(np.array([len(set(rec.get(int(u), [])) & gt[u]) for u in usB], np.float64))
-    print(f"  V5 seed {seed}: Recall@20 {hs[-1].sum() / den.sum():.5f}  trees {nt}  ({time.time() - t:.0f}s)")
+    print(f"  VX seed {seed}: Recall@20 {hs[-1].sum() / den.sum():.5f}  trees {nt}  ({time.time() - t:.0f}s)")
     if seed == 42:
         imp = pd.Series(m.get_score(importance_type="total_gain")).reindex(feats).fillna(0)
         imp = imp / imp.sum()
         print("  이미지 feature 중요도: " + ", ".join(f"{c} {imp[c]:.4f}" for c in imp.index if "clip" in c))
 h = np.mean(hs, axis=0)
-print(f"== V5 Recall@20 = {h.sum() / den.sum():.5f}")
-np.save(OUTPUT_DIR / "kwonyeonghun_hitsB_V5_raw.npy", np.stack([usB, h, den]))
+print(f"== VX Recall@20 = {h.sum() / den.sum():.5f}")
+np.save(OUTPUT_DIR / "kwonyeonghun_hitsB_VX_raw.npy", np.stack([usB, h, den]))
 ref = OUTPUT_DIR / "kwonyeonghun_hitsB_V3_raw.npy"  # V3의 analysis/v3_check.py가 만듦
 if ref.exists():
     u0, h0, _ = np.load(ref)
     assert np.array_equal(u0, usB)
     print(f"  V3 (같은 방식) = {h0.sum() / den.sum():.5f}")
-    R.paired("V5 − V3", h, h0, den)
+    R.paired("VX − V3", h, h0, den)
 else:
     print("  V3 결과 파일이 없어 비교를 건너뜀 (V3의 analysis/v3_check.py를 먼저 실행)")

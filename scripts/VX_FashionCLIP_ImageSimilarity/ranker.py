@@ -1,4 +1,4 @@
-"""2단계 랭커 V5 — 담당: kwonyeonghun (권영훈)
+"""2단계 랭커 VX — 담당: kwonyeonghun (권영훈)
 
 문제: 랭커는 '이력 90%로 만든 feature'로 배우고 '이력 100%로 만든 feature'에 적용된다 (최재성 19~21단계).
       합으로 계산되는 협업 점수가 적용 때 약 1.1배 커져서, 새 출처 후보가 top-20에서 밀려난다.
@@ -16,8 +16,8 @@
 
 [final] 고른 방법으로 제출 파일 생성.
 
-    python scripts/V5_FashionCLIP_ImageSimilarity/ranker.py nested
-    python scripts/V5_FashionCLIP_ImageSimilarity/ranker.py final --method tta --feats raw
+    python scripts/VX_FashionCLIP_ImageSimilarity/ranker.py nested
+    python scripts/VX_FashionCLIP_ImageSimilarity/ranker.py final --method tta --feats raw
 """
 import argparse
 import sys
@@ -334,7 +334,7 @@ def final(args):
             load_train_part(half)
             pos[o].append(half.with_name(half.stem + "pos.pkl"))
     feats = feats_of(pd.read_pickle(pos[folds[0]][0]).iloc[:5], args.feats)
-    tag = f"V5_{args.feats}_r{args.rounds}"
+    tag = f"VX_{args.feats}_r{args.rounds}"
 
     # Q: 전체 fold 랭커 + 분위 매핑
     models = _models(OUTPUT_DIR / f"{tag}_all", [q for o in folds for q in pos[o]], feats, args.rounds,
@@ -381,7 +381,7 @@ def final(args):
     log(f"mix (Q+P 평균): test top-20 새 출처 {_share_new(M, old) * 100:.2f}%  (검증 조건 약 22%)")
     seen = user_item_sets(train)
     for name, g in (("qmap", Q), ("mix", M)):
-        nm = f"kwonyeonghun_V5_{name}_{args.feats}_f{len(folds)}"
+        nm = f"kwonyeonghun_VX_{name}_{args.feats}_f{len(folds)}"
         pd.to_pickle(g[["user_id", "item_id", "pred"]], OUTPUT_DIR / f"{nm}_pred.pkl")
         save_submission(top_k(g["user_id"].to_numpy(), g["item_id"].to_numpy(), g["pred"].to_numpy()), test_users, nm,
                         seen=seen)

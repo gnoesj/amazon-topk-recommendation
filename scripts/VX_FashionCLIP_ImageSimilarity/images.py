@@ -5,8 +5,8 @@
     학습 데이터가 Amazon과 무관하다고 명시돼 있어 대회 규칙("원본 Amazon 데이터 사용 금지")에 안전합니다.
   - 일반 CLIP (ViT-B/32): 비교용 (최재성 9단계에서 쓴 모델).
 
-    python scripts/V5_FashionCLIP_ImageSimilarity/images.py download          # 대표(MAIN) 이미지 약 1만 9천 장 → outputs/images/
-    python scripts/V5_FashionCLIP_ImageSimilarity/images.py embed             # FashionCLIP·CLIP 임베딩 → outputs/kwonyeonghun_img_*.npy
+    python scripts/VX_FashionCLIP_ImageSimilarity/images.py download          # 대표(MAIN) 이미지 약 1만 9천 장 → outputs/images/
+    python scripts/VX_FashionCLIP_ImageSimilarity/images.py embed             # FashionCLIP·CLIP 임베딩 → outputs/kwonyeonghun_img_*.npy
 """
 import argparse
 import io

@@ -1,4 +1,4 @@
-"""2단계 랭커 V5용 후보·feature (V3 + 상품 이미지: FashionCLIP·CLIP) — 담당: kwonyeonghun (권영훈)
+"""2단계 랭커 VX용 후보·feature (V3 + 상품 이미지: FashionCLIP·CLIP) — 담당: kwonyeonghun (권영훈)
 
 V1(features.py)에서 바뀐 점
   + 리뷰 날짜 근접 feature d_w1/d_w7/d_w30: 아이템 리뷰 중 '유저가 리뷰를 쓴 날 ±w일'에 쓰인 비율
@@ -8,10 +8,10 @@ V1(features.py)에서 바뀐 점
   (후보 출처와 UserKNN은 V1 그대로. 출처 3개와 UserKNN을 빼 봤더니 새 feature의 이득이 사라져 되돌림: 0.0771 → 0.0762)
   + fold를 (outer, inner) 두 단계로 지정 → 리더보드와 같은 '학습 90% / 적용 100%' 상황을 로컬에서 재현
 
-    python scripts/V5_FashionCLIP_ImageSimilarity/features.py --outer 42                 # tr(90%)로 feature, va로 라벨 (검증 fold)
-    python scripts/V5_FashionCLIP_ImageSimilarity/features.py --outer 42 --inner 1       # tr의 90%(=81%)로 feature, tr에서 떼어낸 10%로 라벨
-    python scripts/V5_FashionCLIP_ImageSimilarity/features.py --outer 1 --only-pos       # 추가 학습 fold
-    python scripts/V5_FashionCLIP_ImageSimilarity/features.py --test                     # 전체 train → test 유저
+    python scripts/VX_FashionCLIP_ImageSimilarity/features.py --outer 42                 # tr(90%)로 feature, va로 라벨 (검증 fold)
+    python scripts/VX_FashionCLIP_ImageSimilarity/features.py --outer 42 --inner 1       # tr의 90%(=81%)로 feature, tr에서 떼어낸 10%로 라벨
+    python scripts/VX_FashionCLIP_ImageSimilarity/features.py --outer 1 --only-pos       # 추가 학습 fold
+    python scripts/VX_FashionCLIP_ImageSimilarity/features.py --test                     # 전체 train → test 유저
 """
 import argparse
 import json
@@ -55,7 +55,7 @@ SOURCES = [
     ("uknn_50", "s_uknn", 50, True), ("sd_50", "s_sd", 50, True),
     ("ord_30", "ord_w30", 30, True),
     ("vae_50", "s_vae", 50, False), ("vae_100", "s_vae", 100, False),  # [V3] Mult-VAE (Liang et al., WWW 2018)
-    ("img_50", "mx_fclip", 50, False),  # [V5] 이전에 산 옷과 가장 비슷하게 생긴 상품 (FashionCLIP)
+    ("img_50", "mx_fclip", 50, False),  # [VX] 이전에 산 옷과 가장 비슷하게 생긴 상품 (FashionCLIP)
 ]
 BIT = {name: 1 << j for j, (name, *_) in enumerate(SOURCES)}
 V5_SOURCES = ["rp3_150", "ease_150", "bpr_50", "lsa_50", "st_50", "ord_30"]  # 최재성 v5와 같은 후보 구성
@@ -307,7 +307,7 @@ class FeatureBuilderV3(FeatureBuilderV2):
         return S
 
 
-class FeatureBuilderV5(FeatureBuilderV3):
+class FeatureBuilderVX(FeatureBuilderV3):
     """V3 + 상품 이미지 유사도. 모델마다 (FashionCLIP, CLIP)
         s_<m>   : 유저 이미지 프로필(이력 임베딩 평균)과의 cosine
         mx_<m>  : 이력 중 가장 비슷하게 생긴 상품과의 cosine (여러 취향을 가진 유저에서 평균이 흐려지는 문제 보완)
@@ -325,7 +325,7 @@ class FeatureBuilderV5(FeatureBuilderV3):
         self._dev = "cuda" if gpu.cuda_ok() else "cpu"
         self._E = {m: torch.from_numpy(images.embed(m)).to(self._dev) for m in self.IMG_MODELS}
         self._cat2 = torch.from_numpy(np.asarray(M["cat2"], dtype=np.int64)).to(self._dev)
-        log(f"  V5 이미지 임베딩 준비 ({time.time() - t:.0f}s, {self._dev})")
+        log(f"  VX 이미지 임베딩 준비 ({time.time() - t:.0f}s, {self._dev})")
 
     def _img_scores(self, Xb):
         import torch
@@ -390,12 +390,12 @@ def main():
     log(f"계산 장치: {gpu.device_name()}")
     t = time.time()
     if args.test:
-        F = FeatureBuilderV5(train, M).build(load_test_users())
+        F = FeatureBuilderVX(train, M).build(load_test_users())
     else:
         tr, va = split_per_user(train, seed=args.outer)
         if args.inner is not None:
             tr, va = split_per_user(tr, seed=args.inner)
-        F = label(FeatureBuilderV5(tr, M).build(np.sort(va["user_id"].unique())), va)
+        F = label(FeatureBuilderVX(tr, M).build(np.sort(va["user_id"].unique())), va)
         if args.only_pos:
             F = F[F.groupby("user_id")["y"].transform("max") > 0].reset_index(drop=True)
     pd.to_pickle(F, out)
