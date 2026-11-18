@@ -1,0 +1,218 @@
+14:07:44 [run_all] start v8_local.py 
+14:07:48 학습 fold 16개 (A 유저, 오답 20% 표본). 행 수는 아래 학습 로그에 표시
+14:07:48 == fold 3개 (V6·V7 로컬) vs fold 16개 (V8), fold 42 B 유저
+14:07:54   xgb: 0.07720 → 0.08020
+14:07:54   >> xgb fold 16개 − fold 3개: +0.00300 (+3.88%)  95% CI [+0.00162, +0.00441]  P(차이≤0)=0.000
+14:08:00   cat: 0.07540 → 0.07693
+14:08:00   >> cat fold 16개 − fold 3개: +0.00153 (+2.03%)  95% CI [+0.00007, +0.00304]  P(차이≤0)=0.018
+14:08:06   mlp: 0.07632 → 0.08027
+14:08:06   >> mlp fold 16개 − fold 3개: +0.00395 (+5.17%)  95% CI [+0.00235, +0.00562]  P(차이≤0)=0.000
+14:08:12   혼합 (XGBoost·CatBoost·신경망, V7 비중): V7 0.07836 → V8 0.08078
+14:08:12   >> V8 혼합 − V7 혼합: +0.00242 (+3.08%)  95% CI [+0.00112, +0.00379]  P(차이≤0)=0.000
+14:08:26   (참고) V8 모델에서 혼합 비중별: cat 0·mlp 0 0.08020, cat 0.3·mlp 0 0.08010, cat 0.3·mlp 0.1 0.08057, cat 0.3·mlp 0.2 0.08078, cat 0.3·mlp 0.3 0.08098
+14:08:26 [run_all] end exit=0
+14:08:26 [run_all] start features.py --outer 16
+14:08:31 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti)
+14:08:32   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+14:08:37   EASE 완료 (6s), BPR-MF 학습 중…
+14:08:45   BPR-MF 완료 (14s)
+14:08:53   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (22s)
+14:08:54   Ordering 이웃 행렬 완료 (22s)
+14:08:54   FeatureBuilder 준비 완료 (23s)
+14:09:12   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (19s)
+14:12:12   V3 Mult-VAE 학습 완료 (180s, 200 epochs)
+14:12:16     build   1024/36043  (4s)
+14:12:34     build   6144/36043  (22s)
+14:12:51     build  11264/36043  (39s)
+14:13:09     build  16384/36043  (56s)
+14:13:26     build  21504/36043  (74s)
+14:13:43     build  26624/36043  (91s)
+14:14:01     build  31744/36043  (108s)
+14:14:16     build  36043/36043  (123s)
+14:14:25 저장: kwonyeonghun_F9_o16.pkl  23,328,292행 x 60열, 유저당 647개  (354s)
+14:14:26 [run_all] end exit=0
+14:14:26 [run_all] start features.py --outer 17
+14:14:30 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti)
+14:14:31   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+14:14:36   EASE 완료 (5s), BPR-MF 학습 중…
+14:14:44   BPR-MF 완료 (13s)
+14:14:52   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (21s)
+14:14:53   Ordering 이웃 행렬 완료 (22s)
+14:14:53   FeatureBuilder 준비 완료 (22s)
+14:15:11   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (18s)
+14:18:09   V3 Mult-VAE 학습 완료 (177s, 200 epochs)
+14:18:12     build   1024/36043  (3s)
+14:18:31     build   6144/36043  (22s)
+14:18:48     build  11264/36043  (40s)
+14:19:06     build  16384/36043  (58s)
+14:19:24     build  21504/36043  (76s)
+14:19:43     build  26624/36043  (94s)
+14:20:01     build  31744/36043  (112s)
+14:20:16     build  36043/36043  (127s)
+14:20:25 저장: kwonyeonghun_F9_o17.pkl  23,318,717행 x 60열, 유저당 647개  (355s)
+14:20:26 [run_all] end exit=0
+14:20:26 [run_all] start features.py --outer 18
+14:20:30 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti)
+14:20:31   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+14:20:35   EASE 완료 (5s), BPR-MF 학습 중…
+14:20:43   BPR-MF 완료 (13s)
+14:20:51   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (21s)
+14:20:51   Ordering 이웃 행렬 완료 (21s)
+14:20:52   FeatureBuilder 준비 완료 (22s)
+14:21:09   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (18s)
+14:24:03   V3 Mult-VAE 학습 완료 (173s, 200 epochs)
+14:24:06     build   1024/36043  (3s)
+14:24:23     build   6144/36043  (21s)
+14:24:41     build  11264/36043  (38s)
+14:24:58     build  16384/36043  (56s)
+14:25:16     build  21504/36043  (73s)
+14:25:33     build  26624/36043  (91s)
+14:25:51     build  31744/36043  (108s)
+14:26:06     build  36043/36043  (123s)
+14:26:15 저장: kwonyeonghun_F9_o18.pkl  23,319,937행 x 60열, 유저당 647개  (345s)
+14:26:16 [run_all] end exit=0
+14:26:16 [run_all] start features.py --outer 19
+14:26:20 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti)
+14:26:21   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+14:26:25   EASE 완료 (5s), BPR-MF 학습 중…
+14:26:33   BPR-MF 완료 (13s)
+14:26:41   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (21s)
+14:26:41   Ordering 이웃 행렬 완료 (21s)
+14:26:42   FeatureBuilder 준비 완료 (22s)
+14:27:00   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (18s)
+14:29:52   V3 Mult-VAE 학습 완료 (173s, 200 epochs)
+14:29:56     build   1024/36043  (3s)
+14:30:13     build   6144/36043  (21s)
+14:30:30     build  11264/36043  (38s)
+14:30:47     build  16384/36043  (55s)
+14:31:04     build  21504/36043  (72s)
+14:31:22     build  26624/36043  (89s)
+14:31:39     build  31744/36043  (106s)
+14:31:53     build  36043/36043  (121s)
+14:32:03 저장: kwonyeonghun_F9_o19.pkl  23,328,885행 x 60열, 유저당 647개  (343s)
+14:32:03 [run_all] end exit=0
+14:32:03 [run_all] start features.py --outer 20
+14:32:07 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti)
+14:32:08   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+14:32:13   EASE 완료 (5s), BPR-MF 학습 중…
+14:32:20   BPR-MF 완료 (13s)
+14:32:28   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (21s)
+14:32:29   Ordering 이웃 행렬 완료 (21s)
+14:32:29   FeatureBuilder 준비 완료 (22s)
+14:32:47   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (18s)
+14:35:39   V3 Mult-VAE 학습 완료 (173s, 200 epochs)
+14:35:43     build   1024/36043  (3s)
+14:36:00     build   6144/36043  (20s)
+14:36:17     build  11264/36043  (38s)
+14:36:34     build  16384/36043  (55s)
+14:36:51     build  21504/36043  (72s)
+14:37:09     build  26624/36043  (89s)
+14:37:26     build  31744/36043  (106s)
+14:37:40     build  36043/36043  (121s)
+14:37:49 저장: kwonyeonghun_F9_o20.pkl  23,316,816행 x 60열, 유저당 647개  (342s)
+14:37:50 [run_all] end exit=0
+14:37:50 [run_all] start features.py --outer 21
+14:37:54 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti)
+14:37:55   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+14:37:59   EASE 완료 (5s), BPR-MF 학습 중…
+14:38:07   BPR-MF 완료 (13s)
+14:38:15   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (21s)
+14:38:16   Ordering 이웃 행렬 완료 (21s)
+14:38:16   FeatureBuilder 준비 완료 (22s)
+14:38:33   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (17s)
+14:41:26   V3 Mult-VAE 학습 완료 (173s, 200 epochs)
+14:41:29     build   1024/36043  (3s)
+14:41:46     build   6144/36043  (20s)
+14:42:04     build  11264/36043  (38s)
+14:42:21     build  16384/36043  (55s)
+14:42:38     build  21504/36043  (72s)
+14:42:55     build  26624/36043  (89s)
+14:43:12     build  31744/36043  (106s)
+14:43:27     build  36043/36043  (121s)
+14:43:36 저장: kwonyeonghun_F9_o21.pkl  23,323,570행 x 60열, 유저당 647개  (342s)
+14:43:37 [run_all] end exit=0
+14:43:37 [run_all] start features.py --outer 22
+14:43:41 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti)
+14:43:42   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+14:43:46   EASE 완료 (5s), BPR-MF 학습 중…
+14:43:54   BPR-MF 완료 (13s)
+14:44:02   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (21s)
+14:44:03   Ordering 이웃 행렬 완료 (22s)
+14:44:03   FeatureBuilder 준비 완료 (22s)
+14:44:22   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (20s)
+14:47:19   V3 Mult-VAE 학습 완료 (176s, 200 epochs)
+14:47:22     build   1024/36043  (3s)
+14:47:39     build   6144/36043  (21s)
+14:47:56     build  11264/36043  (38s)
+14:48:14     build  16384/36043  (55s)
+14:48:31     build  21504/36043  (72s)
+14:48:48     build  26624/36043  (90s)
+14:49:06     build  31744/36043  (107s)
+14:49:20     build  36043/36043  (122s)
+14:49:30 저장: kwonyeonghun_F9_o22.pkl  23,296,394행 x 60열, 유저당 646개  (349s)
+14:49:30 [run_all] end exit=0
+14:49:30 [run_all] start features.py --outer 23
+14:49:34 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti)
+14:49:36   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+14:49:40   EASE 완료 (5s), BPR-MF 학습 중…
+14:49:47   BPR-MF 완료 (13s)
+14:49:55   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (21s)
+14:49:56   Ordering 이웃 행렬 완료 (21s)
+14:49:56   FeatureBuilder 준비 완료 (22s)
+14:50:14   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (18s)
+14:53:08   V3 Mult-VAE 학습 완료 (174s, 200 epochs)
+14:53:11     build   1024/36043  (3s)
+14:53:29     build   6144/36043  (21s)
+14:53:46     build  11264/36043  (38s)
+14:54:04     build  16384/36043  (56s)
+14:54:21     build  21504/36043  (74s)
+14:54:39     build  26624/36043  (91s)
+14:54:56     build  31744/36043  (108s)
+14:55:11     build  36043/36043  (123s)
+14:55:21 저장: kwonyeonghun_F9_o23.pkl  23,324,394행 x 60열, 유저당 647개  (347s)
+14:55:22 [run_all] end exit=0
+14:55:22 [run_all] start ranker.py final --feats raw --p-weights 0.5 --cat-weights 0.3 --mlp-weights 0.2 --xgb-seeds 42 43 44 --cat-seeds 42 43 --mlp-seeds 42 43 44 45 46 --p-subsamples 16 17 18 19 20 21 22 23
+14:55:25 랭커: XGBoost (cuda), lr 0.03
+14:55:26   표본 파일 kwonyeonghun_F9_o1_Bsub20.pkl: 4,393,517 → 883,922행 (1s)
+14:55:27   표본 파일 kwonyeonghun_F9_o2_Bsub20.pkl: 4,521,487 → 910,428행 (1s)
+14:56:20   표본 파일 kwonyeonghun_F9_o3_Bsub20.pkl: 4,474,273 → 902,602행 (53s)
+14:57:12   표본 파일 kwonyeonghun_F9_o4_Bsub20.pkl: 4,490,534 → 906,267행 (52s)
+14:58:03   표본 파일 kwonyeonghun_F9_o5_Bsub20.pkl: 4,451,310 → 896,817행 (51s)
+14:58:55   표본 파일 kwonyeonghun_F9_o6_Bsub20.pkl: 4,466,386 → 900,440행 (52s)
+14:59:48   표본 파일 kwonyeonghun_F9_o7_Bsub20.pkl: 4,502,149 → 907,394행 (52s)
+15:00:41   표본 파일 kwonyeonghun_F9_o8_Bsub20.pkl: 4,510,171 → 910,555행 (53s)
+15:01:33   표본 파일 kwonyeonghun_F9_o9_Bsub20.pkl: 4,421,261 → 889,767행 (51s)
+15:02:24   표본 파일 kwonyeonghun_F9_o10_Bsub20.pkl: 4,522,807 → 913,246행 (51s)
+15:03:16   표본 파일 kwonyeonghun_F9_o11_Bsub20.pkl: 4,427,402 → 893,147행 (51s)
+15:04:07   표본 파일 kwonyeonghun_F9_o12_Bsub20.pkl: 4,441,055 → 894,908행 (52s)
+15:04:59   표본 파일 kwonyeonghun_F9_o13_Bsub20.pkl: 4,473,206 → 901,916행 (52s)
+15:05:51   표본 파일 kwonyeonghun_F9_o14_Bsub20.pkl: 4,428,227 → 891,515행 (51s)
+15:06:42   표본 파일 kwonyeonghun_F9_o15_Bsub20.pkl: 4,382,576 → 881,927행 (52s)
+15:06:43 학습 파일 32개 (fold 16개 x A·B 유저). 반복 수: XGBoost 3607, CatBoost 3701, 신경망 에폭 10
+15:08:52 [xgb] 학습 행렬 준비 (32개 파일, 130s)
+15:17:51 [xgb] seed 42: 트리 3607개 (538s)
+15:26:49 [xgb] seed 43: 트리 3607개 (538s)
+15:35:48 [xgb] seed 44: 트리 3607개 (539s)
+15:35:56 [cat] 학습 행렬 14,457,723행 (7s)
+15:44:00 [cat] seed 42: 트리 3701개 (485s)
+15:52:03 [cat] seed 43: 트리 3701개 (483s)
+15:54:58 [mlp] 학습 행렬 28,655,401행 x 101열 (157s)
+15:56:17 [mlp] seed 42: 에폭 10 (80s)
+15:57:36 [mlp] seed 43: 에폭 10 (79s)
+15:58:46 [mlp] seed 44: 에폭 10 (70s)
+15:59:55 [mlp] seed 45: 에폭 10 (69s)
+16:01:04 [mlp] seed 46: 에폭 10 (69s)
+16:20:07 Q 예측 22,893,093행 (1142s)
+16:20:26 Q (분위 매핑) test top-20 새 출처: xgb 18.83%, cat 18.83%, mlp 18.43%
+16:38:53 P_16: test top-20 새 출처 xgb 24.85%, cat 24.06%, mlp 26.26%  (1107s)
+16:57:34 P_17: test top-20 새 출처 xgb 24.69%, cat 23.88%, mlp 25.73%  (1121s)
+17:16:02 P_18: test top-20 새 출처 xgb 24.74%, cat 23.95%, mlp 26.43%  (1108s)
+17:35:35 P_19: test top-20 새 출처 xgb 24.66%, cat 23.90%, mlp 25.93%  (1174s)
+17:54:08 P_20: test top-20 새 출처 xgb 24.79%, cat 23.92%, mlp 26.07%  (1112s)
+18:12:46 P_21: test top-20 새 출처 xgb 24.77%, cat 23.98%, mlp 26.02%  (1118s)
+18:31:17 P_22: test top-20 새 출처 xgb 24.66%, cat 23.94%, mlp 26.10%  (1111s)
+18:49:50 P_23: test top-20 새 출처 xgb 24.53%, cat 23.73%, mlp 25.96%  (1113s)
+18:51:23 CatBoost 0.3, 신경망 0.2: Q 새 출처 18.24%, P(서브샘플 8개 평균) 새 출처 9.81%
+18:51:58 mix w=0.5 (P 비중): test top-20 새 출처 9.72% → kwonyeonghun_V8_f16_cat0.3_mlp0.2_w0.5_raw
+저장 완료: C:\Users\dksdi\dm_work\gnoesj\submissions\1118_1852_kwonyeonghun_V8_f16_cat0.3_mlp0.2_w0.5_raw.csv
+18:52:16 [run_all] end exit=0
