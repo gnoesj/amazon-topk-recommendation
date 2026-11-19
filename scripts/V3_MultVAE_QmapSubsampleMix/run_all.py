@@ -1,0 +1,32 @@
+"""V3 전체 실행: fold 생성(o42, o1, o2, test) → 로컬 비교(V2 대비) → 제출 파일 2개. 이미 만든 fold는 건너뜀.
+
+    python scripts/V3_MultVAE_QmapSubsampleMix/run_all.py
+"""
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+LOG = ROOT / "outputs" / "V3_pipeline.log"
+STEPS = [[HERE / "features.py", "--outer", o] for o in ("42", "1", "2")] + [[HERE / "features.py", "--test"]]
+STEPS += [[HERE / "analysis" / "v3_check.py"]]
+STEPS += [[HERE / "ranker.py", "final", "--feats", "raw", "--rounds", "1800", "--n-models", "3"]]
+
+
+def main():
+    LOG.parent.mkdir(exist_ok=True)
+    for st in STEPS:
+        with open(LOG, "a", encoding="utf-8") as f:
+            f.write(f"{time.strftime('%H:%M:%S')} [run_all] start {st[0].name} {' '.join(st[1:])}\n")
+            f.flush()
+            code = subprocess.call([sys.executable, "-I", "-X", "utf8", "-u", str(st[0]), *st[1:]], cwd=ROOT,
+                                   stdout=f, stderr=subprocess.STDOUT)
+            f.write(f"{time.strftime('%H:%M:%S')} [run_all] end exit={code}\n")
+        if code != 0:
+            sys.exit(code)
+
+
+if __name__ == "__main__":
+    main()
