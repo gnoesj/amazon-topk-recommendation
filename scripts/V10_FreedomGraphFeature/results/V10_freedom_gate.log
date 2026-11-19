@@ -1,0 +1,15 @@
+C:\Users\dksdi\dm_work\gnoesj\scripts\V10\freedom.py:47: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\Context.cpp:767.)
+  A = torch.sparse_coo_tensor(ind, torch.ones(ind.shape[1], device=DEV), (n, n)).coalesce()
+12:22:32 fold 42: FREEDOM 학습·특징 계산 (112s)
+12:24:21 fold 1: FREEDOM 학습·특징 계산 (108s)
+12:26:09 fold 2: FREEDOM 학습·특징 계산 (108s)
+12:26:20 [xgb] 학습 행렬 준비 (3개 파일, 11s)
+12:26:54 [xgb] seed 42: 트리 1013개 (34s)
+12:27:37 [xgb] seed 43: 트리 1401개 (43s)
+12:28:29 후보 안 정답의 FREEDOM 전체 순위: 20위 안 14.8%, 100위 안 35.9%
+12:30:44   base: Recall@20 0.07812
+12:32:44   fr: Recall@20 0.07894
+12:32:44   FREEDOM 모델 중요도 상위: ord_cnt10 0.174, fr_rank 0.115, ord_cnt3 0.054, ord_cnt30 0.054, s_ease 0.052, s_gfcf 0.030, fr_s 0.018, r_rp3 0.015, r_mx_st 0.012, mx_st 0.012, r_knn 0.011, mx_lsa 0.010
+12:32:46   (참고) FREEDOM 단독 순위로 추천: 0.04735
+12:32:46   >> FREEDOM 특징 추가 − 기준 (XGBoost, fold 3개): +0.00082 (+1.05%)  95% CI [-0.00051, +0.00208]  P(차이≤0)=0.111
+12:32:46 끝 (728s)

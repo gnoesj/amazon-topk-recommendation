@@ -1,0 +1,6 @@
+19:05:19 V10 로컬 결정: {'xgb': 'F', 'cat': '', 'mlp': 'F', 'w_cat': 0.4, 'w_mlp': 0.5, 'go': True, 'cv_v10': 0.08234332981584233, 'cv_v9': 0.08111788133573884, 'full_best': 0.08271777240698505}
+19:05:20 FREEDOM 특징 랭커 ['xgb', 'mlp'], 학습 파일 64개, feature 100개. 반복 수: XGBoost 4732, CatBoost 3217, 신경망 에폭 7
+19:05:20 학습 완료 (0s), 여유 디스크 336GB, RAM 여유 23.9GB
+19:08:32 test top-20 새 출처: Q 18.22%, P 10.10%, 최종 9.82% → kwonyeonghun_V10_freedomxm_cat0.4_mlp0.5_w0.5_raw
+저장 완료: C:\Users\dksdi\dm_work\gnoesj\submissions\1119_1908_kwonyeonghun_V10_freedomxm_cat0.4_mlp0.5_w0.5_raw.csv
+19:08:50 끝 (211s), 여유 디스크 328GB
