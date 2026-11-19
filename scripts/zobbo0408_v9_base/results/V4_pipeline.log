@@ -1,0 +1,92 @@
+10:01:42 [run_all] start ranker.py final --feats raw --rounds 1800 --n-models 3 --extra-subsamples --p-weights 0.5
+10:01:49 랭커: XGBoost (cuda), lr 0.03
+10:01:55   저장된 모델 3개 불러옴: V3_raw_r1800_all
+10:12:18 Q (분위 매핑): 22,893,093행, test top-20 새 출처 18.29%
+10:12:18   저장된 모델 1개 불러옴: V3_raw_r1800_without42
+10:16:41 P_42 (교차 적합): test top-20 새 출처 23.19%  (262s)
+10:16:41   저장된 모델 1개 불러옴: V3_raw_r1800_without1
+10:21:03 P_1 (교차 적합): test top-20 새 출처 23.59%  (262s)
+10:21:11   저장된 모델 1개 불러옴: V3_raw_r1800_without2
+10:25:41 P_2 (교차 적합): test top-20 새 출처 23.45%  (270s)
+10:26:01 P (서브샘플 3개 평균): test top-20 새 출처 13.29%
+10:26:29 mix w=0.5 (P 비중): test top-20 새 출처 11.84% → kwonyeonghun_V4_k3_w0.5_raw
+저장 완료: C:\Users\dksdi\dm_work\gnoesj\submissions\1117_1026_kwonyeonghun_V4_k3_w0.5_raw.csv
+10:26:42 [run_all] end exit=0
+10:26:42 [run_all] start features.py --outer 3
+10:26:47 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti)
+10:26:48   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+10:26:53   EASE 완료 (6s), BPR-MF 학습 중…
+10:27:03   BPR-MF 완료 (16s)
+10:27:11   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (24s)
+10:27:11   Ordering 이웃 행렬 완료 (25s)
+10:27:12   FeatureBuilder 준비 완료 (25s)
+10:27:32   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (20s)
+10:30:33   V3 Mult-VAE 학습 완료 (181s, 200 epochs)
+10:32:53 저장: kwonyeonghun_F9_o3.pkl  23,330,242행 x 60열, 유저당 647개  (366s)
+10:32:53 [run_all] end exit=0
+10:32:53 [run_all] start features.py --outer 4
+10:32:57 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti)
+10:32:59   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+10:33:03   EASE 완료 (6s), BPR-MF 학습 중…
+10:33:12   BPR-MF 완료 (14s)
+10:33:20   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (22s)
+10:33:21   Ordering 이웃 행렬 완료 (23s)
+10:33:21   FeatureBuilder 준비 완료 (24s)
+10:33:41   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (20s)
+10:36:39   V3 Mult-VAE 학습 완료 (178s, 200 epochs)
+10:38:49 저장: kwonyeonghun_F9_o4.pkl  23,328,266행 x 60열, 유저당 647개  (351s)
+10:38:50 [run_all] end exit=0
+10:38:50 [run_all] start features.py --outer 5
+10:38:53 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti)
+10:38:54   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+10:38:58   EASE 완료 (5s), BPR-MF 학습 중…
+10:39:05   BPR-MF 완료 (12s)
+10:39:13   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (20s)
+10:39:14   Ordering 이웃 행렬 완료 (20s)
+10:39:14   FeatureBuilder 준비 완료 (21s)
+10:39:31   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (17s)
+10:42:23   V3 Mult-VAE 학습 완료 (172s, 200 epochs)
+10:44:33 저장: kwonyeonghun_F9_o5.pkl  23,311,833행 x 60열, 유저당 647개  (340s)
+10:44:34 [run_all] end exit=0
+10:44:34 [run_all] start features.py --outer 6
+10:44:38 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti)
+10:44:39   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+10:44:43   EASE 완료 (5s), BPR-MF 학습 중…
+10:44:50   BPR-MF 완료 (12s)
+10:44:58   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (20s)
+10:44:59   Ordering 이웃 행렬 완료 (20s)
+10:44:59   FeatureBuilder 준비 완료 (21s)
+10:45:16   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (17s)
+10:48:08   V3 Mult-VAE 학습 완료 (172s, 200 epochs)
+10:50:17 저장: kwonyeonghun_F9_o6.pkl  23,314,915행 x 60열, 유저당 647개  (339s)
+10:50:18 [run_all] end exit=0
+10:50:18 [run_all] start features.py --outer 7
+10:50:22 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti)
+10:50:23   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+10:50:27   EASE 완료 (5s), BPR-MF 학습 중…
+10:50:34   BPR-MF 완료 (12s)
+10:50:42   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (19s)
+10:50:42   Ordering 이웃 행렬 완료 (20s)
+10:50:43   FeatureBuilder 준비 완료 (21s)
+10:51:00   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (17s)
+10:53:51   V3 Mult-VAE 학습 완료 (172s, 200 epochs)
+10:56:01 저장: kwonyeonghun_F9_o7.pkl  23,339,869행 x 60열, 유저당 648개  (339s)
+10:56:02 [run_all] end exit=0
+10:56:02 [run_all] start ranker.py final --feats raw --rounds 1800 --n-models 3 --extra-subsamples 3 4 5 6 7 --p-weights 0.5 0.7
+10:56:05 랭커: XGBoost (cuda), lr 0.03
+10:56:11   저장된 모델 3개 불러옴: V3_raw_r1800_all
+10:56:17 Q (분위 매핑): 22,893,093행, test top-20 새 출처 18.29%
+10:56:24 P_42 (교차 적합): test top-20 새 출처 23.19%  (6s)
+10:56:30 P_1 (교차 적합): test top-20 새 출처 23.59%  (6s)
+10:56:44 P_2 (교차 적합): test top-20 새 출처 23.45%  (6s)
+11:06:08 P_3 (전체 랭커): test top-20 새 출처 23.26%  (555s)
+11:15:29 P_4 (전체 랭커): test top-20 새 출처 23.13%  (553s)
+11:24:51 P_5 (전체 랭커): test top-20 새 출처 23.07%  (552s)
+11:34:13 P_6 (전체 랭커): test top-20 새 출처 23.02%  (552s)
+11:43:55 P_7 (전체 랭커): test top-20 새 출처 23.07%  (572s)
+11:44:22 P (서브샘플 8개 평균): test top-20 새 출처 9.53%
+11:44:58 mix w=0.5 (P 비중): test top-20 새 출처 9.62% → kwonyeonghun_V4_k8_w0.5_raw
+저장 완료: C:\Users\dksdi\dm_work\gnoesj\submissions\1117_1145_kwonyeonghun_V4_k8_w0.5_raw.csv
+11:45:30 mix w=0.7 (P 비중): test top-20 새 출처 9.38% → kwonyeonghun_V4_k8_w0.7_raw
+저장 완료: C:\Users\dksdi\dm_work\gnoesj\submissions\1117_1145_kwonyeonghun_V4_k8_w0.7_raw.csv
+11:45:47 [run_all] end exit=0
