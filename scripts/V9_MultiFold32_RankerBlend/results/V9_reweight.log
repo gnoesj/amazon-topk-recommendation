@@ -1,0 +1,14 @@
+10:44:57 랭커: XGBoost (cuda), lr 0.03
+10:44:57 학습 파일 64개 (fold 32개 x A·B 유저). 반복 수: XGBoost 4567, CatBoost 3540, 신경망 에폭 7
+10:45:18 Q (분위 매핑) test top-20 새 출처: xgb 18.46%, cat 18.27%, mlp 18.00%
+10:45:42 P_16: test top-20 새 출처 xgb 25.04%, cat 24.37%, mlp 26.26%  (25s)
+10:46:04 P_17: test top-20 새 출처 xgb 24.79%, cat 24.10%, mlp 25.72%  (22s)
+10:46:27 P_18: test top-20 새 출처 xgb 24.81%, cat 24.17%, mlp 26.50%  (23s)
+10:46:53 P_19: test top-20 새 출처 xgb 24.77%, cat 24.09%, mlp 25.89%  (25s)
+10:47:18 P_20: test top-20 새 출처 xgb 24.90%, cat 24.16%, mlp 26.03%  (25s)
+10:47:43 P_21: test top-20 새 출처 xgb 24.88%, cat 24.21%, mlp 25.91%  (25s)
+10:48:08 P_22: test top-20 새 출처 xgb 24.78%, cat 24.15%, mlp 26.14%  (25s)
+10:48:28 P_23: test top-20 새 출처 xgb 24.64%, cat 23.96%, mlp 26.00%  (20s)
+10:50:05 CatBoost 0.4, 신경망 0.3: Q 새 출처 17.71%, P(서브샘플 8개 평균) 새 출처 9.73%
+10:50:42 mix w=0.5 (P 비중): test top-20 새 출처 9.46% → kwonyeonghun_V9_f32_cat0.4_mlp0.3_w0.5_raw
+저장 완료: C:\Users\dksdi\dm_work\gnoesj\submissions\1119_1050_kwonyeonghun_V9_f32_cat0.4_mlp0.3_w0.5_raw.csv

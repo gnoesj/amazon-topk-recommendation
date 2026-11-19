@@ -1,0 +1,3 @@
+# V9_pipeline.log — 11/19 10:44 로그 인코딩 정리 중 실수로 잘려 원본이 남아 있지 않음.
+# fold 생성: V9_build.log / 포화 확인: V9_sat8.log / 로컬 비교: V9_local.log (재생성) / 혼합 비중: V9_weights.log
+# 최종 학습 기록: V9_final_train_from_notifications.txt / (0.4, 0.3) 혼합 제출: V9_reweight.log
