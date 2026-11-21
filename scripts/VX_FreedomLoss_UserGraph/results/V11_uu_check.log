@@ -1,0 +1,14 @@
+C:\Users\dksdi\dm_work\gnoesj\scripts\V11\freedom.py:59: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\Context.cpp:767.)
+  A = torch.sparse_coo_tensor(ind, torch.ones(ind.shape[1], device=DEV), (n, n)).coalesce()
+19:09:30 FREEDOM (V10): 에폭 60 (A Recall@50 0.08561) | B Recall@20 0.04650, @50 0.08096, @100 0.12095 | 비인기(≤50회) @100 0.0419 | 후보 밖 새 정답 @50 243, @100 534 (154s, GPU 최대 6.7GB)
+19:09:30   U w10 전체: 유저 그래프 간선 720,750
+19:13:38 U w10 전체: 에폭 90 (A Recall@50 0.07280) | B Recall@20 0.04180, @50 0.07164, @100 0.10684 | 비인기(≤50회) @100 0.0335 | 후보 밖 새 정답 @50 207, @100 478 (249s, GPU 최대 6.7GB)
+19:13:39   U w10 공동구매: 유저 그래프 간선 100,230
+19:15:46 U w10 공동구매: 에폭 40 (A Recall@50 0.07585) | B Recall@20 0.04092, @50 0.07256, @100 0.10966 | 비인기(≤50회) @100 0.0308 | 후보 밖 새 정답 @50 192, @100 437 (128s, GPU 최대 6.7GB)
+19:15:47   U w30 공동구매: 유저 그래프 간선 230,718
+19:18:01 U w30 공동구매: 에폭 40 (A Recall@50 0.07544) | B Recall@20 0.04119, @50 0.07324, @100 0.11184 | 비인기(≤50회) @100 0.0314 | 후보 밖 새 정답 @50 223, @100 490 (134s, GPU 최대 6.7GB)
+19:18:01 == FREEDOM 대비 (B 유저)
+19:18:01   U w10 전체: Recall@20 -10.1%, @50 -11.5%, @100 -11.7%, 비인기 @100 -20.1%, 후보 밖 새 정답 @100 -56
+19:18:01   U w10 공동구매: Recall@20 -12.0%, @50 -10.4%, @100 -9.3%, 비인기 @100 -26.4%, 후보 밖 새 정답 @100 -97
+19:18:01   U w30 공동구매: Recall@20 -11.4%, @50 -9.5%, @100 -7.5%, 비인기 @100 -25.1%, 후보 밖 새 정답 @100 -44
+19:18:01 끝 (669s)

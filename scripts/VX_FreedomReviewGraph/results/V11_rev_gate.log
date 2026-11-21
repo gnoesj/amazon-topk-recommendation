@@ -1,0 +1,16 @@
+C:\Users\dksdi\dm_work\gnoesj\scripts\V11\freedom.py:59: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\Context.cpp:767.)
+  A = torch.sparse_coo_tensor(ind, torch.ones(ind.shape[1], device=DEV), (n, n)).coalesce()
+20:18:26 fold 42: 리뷰 그래프 FREEDOM 90 에폭 + 특징 (170s)
+20:21:07 fold 1: 리뷰 그래프 FREEDOM 90 에폭 + 특징 (161s)
+20:23:47 fold 2: 리뷰 그래프 FREEDOM 90 에폭 + 특징 (160s)
+20:24:01 [xgb] 학습 행렬 준비 (3개 파일, 13s)
+20:24:38 [xgb] seed 42: 트리 1251개 (37s)
+20:25:18 [xgb] seed 43: 트리 1386개 (41s)
+20:25:31 [xgb] 학습 행렬 준비 (3개 파일, 13s)
+20:26:02 [xgb] seed 42: 트리 986개 (30s)
+20:26:45 [xgb] seed 43: 트리 1547개 (43s)
+20:30:10   v10: Recall@20 0.07904
+20:32:31   v10r: Recall@20 0.07935
+20:32:31   v10r 중요도 상위: ord_cnt10 0.181, frr_rank 0.147, ord_cnt30 0.060, ord_cnt3 0.049, s_ease 0.039, s_gfcf 0.025, r_rp3 0.017, fr_rank 0.014, s_trs 0.012, mx_st 0.011
+20:32:31   >> 리뷰 그래프 FREEDOM 추가 − V10 특징 (XGBoost, fold 3개): +0.00031 (+0.39%)  95% CI [-0.00082, +0.00142]  P(차이≤0)=0.307
+20:32:31 끝 (1017s)

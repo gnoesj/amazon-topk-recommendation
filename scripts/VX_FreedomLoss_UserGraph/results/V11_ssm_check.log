@@ -1,0 +1,9 @@
+C:\Users\dksdi\dm_work\gnoesj\scripts\V11\freedom.py:54: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\Context.cpp:767.)
+  A = torch.sparse_coo_tensor(ind, torch.ones(ind.shape[1], device=DEV), (n, n)).coalesce()
+21:27:41 BPR (V10): 에폭 60 (A Recall@50 0.08561) | B Recall@20 0.04650, @50 0.08096, @100 0.12095 | 비인기(≤50회) @100 0.0419 | 후보 밖 새 정답 @50 243, @100 534 (149s, GPU 최대 6.7GB)
+21:32:59 SSM τ=0.1: 에폭 140 (A Recall@50 0.06792) | B Recall@20 0.03635, @50 0.06525, @100 0.10092 | 비인기(≤50회) @100 0.0459 | 후보 밖 새 정답 @50 195, @100 447 (317s, GPU 최대 6.7GB)
+21:37:02 SSM τ=0.2: 에폭 100 (A Recall@50 0.08043) | B Recall@20 0.04449, @50 0.08178, @100 0.12561 | 비인기(≤50회) @100 0.0445 | 후보 밖 새 정답 @50 204, @100 488 (243s, GPU 최대 6.7GB)
+21:37:02 == BPR 대비 (B 유저)
+21:37:02   SSM τ=0.1: Recall@20 -21.8%, @50 -19.4%, @100 -16.6%, 비인기 @100 +9.6%, 후보 밖 새 정답 @100 -87
+21:37:02   SSM τ=0.2: Recall@20 -4.3%, @50 +1.0%, @100 +3.9%, 비인기 @100 +6.2%, 후보 밖 새 정답 @100 -46
+21:37:02 끝 (712s)

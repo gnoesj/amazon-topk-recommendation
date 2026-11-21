@@ -1,0 +1,13 @@
+C:\Users\dksdi\dm_work\gnoesj\scripts\V11\freedom.py:59: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\Context.cpp:767.)
+  A = torch.sparse_coo_tensor(ind, torch.ones(ind.shape[1], device=DEV), (n, n)).coalesce()
+W1120 20:00:14.577000 11892 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3824.68it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+20:05:30 리뷰 그래프 (fold 42 보이는 리뷰): 간선 345,208 (336s, 첫 실행은 리뷰 임베딩 계산 포함)
+20:08:04 FREEDOM (V10): 에폭 60 (A Recall@50 0.08561) | B Recall@20 0.04650, @50 0.08096, @100 0.12095 | 비인기(≤50회) @100 0.0419 | 후보 밖 새 정답 @50 243, @100 534 (154s, GPU 최대 6.7GB)
+20:11:44 +리뷰 1/3: 에폭 90 (A Recall@50 0.08551) | B Recall@20 0.04725, @50 0.08365, @100 0.12591 | 비인기(≤50회) @100 0.0447 | 후보 밖 새 정답 @50 291, @100 627 (220s, GPU 최대 6.7GB)
+20:14:46 +리뷰 1/2: 에폭 70 (A Recall@50 0.08480) | B Recall@20 0.04558, @50 0.08280, @100 0.12619 | 비인기(≤50회) @100 0.0380 | 후보 밖 새 정답 @50 276, @100 600 (183s, GPU 최대 6.7GB)
+20:14:46 == FREEDOM 대비 (B 유저)
+20:14:46   +리뷰 1/3: Recall@20 +1.6%, @50 +3.3%, @100 +4.1%, 비인기 @100 +6.7%, 후보 밖 새 정답 @100 +93
+20:14:46   +리뷰 1/2: Recall@20 -2.0%, @50 +2.3%, @100 +4.3%, 비인기 @100 -9.2%, 후보 밖 새 정답 @100 +66
+20:14:46 끝 (896s)
