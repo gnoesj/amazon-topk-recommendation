@@ -1,0 +1,9 @@
+12:51:03 V12 점수 재계산·순위 (129s), 유저 36,043
+12:51:04 v3와 V12 겹침: 유저당 15.68/20
+12:51:04 v3 가중치 1: v3와 유저당 2.08개, V12와 2.24개 다름 → kwonyeonghun_V12_ens_v3w1_rrf60
+저장 완료: C:\Users\dksdi\dm_work\gnoesj\submissions\1121_1251_kwonyeonghun_V12_ens_v3w1_rrf60.csv
+12:51:05 v3 가중치 0.67: v3와 유저당 2.66개, V12와 1.66개 다름 → kwonyeonghun_V12_ens_v3w0.67_rrf60
+저장 완료: C:\Users\dksdi\dm_work\gnoesj\submissions\1121_1251_kwonyeonghun_V12_ens_v3w0.67_rrf60.csv
+12:51:06 v3 가중치 1.5: v3와 유저당 1.45개, V12와 2.87개 다름 → kwonyeonghun_V12_ens_v3w1.5_rrf60
+저장 완료: C:\Users\dksdi\dm_work\gnoesj\submissions\1121_1251_kwonyeonghun_V12_ens_v3w1.5_rrf60.csv
+12:51:07 끝 (133s)

@@ -1,0 +1,4 @@
+11:53:50 V12 비중: CatBoost 0.0 (cat_full), 신경망 0.4
+11:56:10 test top-20 새 출처(rp3·ease·순서 밖): Q 21.28%, P 13.89%, 최종 12.76% → kwonyeonghun_V12_l3qcand_cat_full0_mlp0.4_w0.5
+저장 완료: C:\Users\dksdi\dm_work\gnoesj\submissions\1121_1156_kwonyeonghun_V12_l3qcand_cat_full0_mlp0.4_w0.5.csv
+11:56:28 끝 (158s)
