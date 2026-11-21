@@ -1,0 +1,8 @@
+19:53:10 V10 점수 재계산·순위 (169s), 유저 36,043
+19:53:12 v3 가중치 1: v3와 유저당 1.71개, V10과 1.99개 다름 → kwonyeonghun_V11_ens_v3w1_rrf60
+저장 완료: C:\Users\dksdi\dm_work\gnoesj\submissions\1120_1953_kwonyeonghun_V11_ens_v3w1_rrf60.csv
+19:53:13 v3 가중치 1.5: v3와 유저당 1.20개, V10과 2.50개 다름 → kwonyeonghun_V11_ens_v3w1.5_rrf60
+저장 완료: C:\Users\dksdi\dm_work\gnoesj\submissions\1120_1953_kwonyeonghun_V11_ens_v3w1.5_rrf60.csv
+19:53:14 v3 가중치 2: v3와 유저당 0.88개, V10과 2.82개 다름 → kwonyeonghun_V11_ens_v3w2_rrf60
+저장 완료: C:\Users\dksdi\dm_work\gnoesj\submissions\1120_1953_kwonyeonghun_V11_ens_v3w2_rrf60.csv
+19:53:14 끝 (173s)
