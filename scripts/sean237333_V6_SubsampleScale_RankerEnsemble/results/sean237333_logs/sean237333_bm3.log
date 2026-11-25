@@ -1,0 +1,73 @@
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_candeval.py:69: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  self.G[torch.from_numpy(self.row[va["user_id"]].to_numpy()).to(DEV),
+22:21:55 [fold 42] 준비: 유저 9,011, 정답 14,803, 기존 후보 5,824,166 (1s)
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_freedom.py:116: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\Context.cpp:767.)
+  return torch.sparse_coo_tensor(torch.stack([r, c]), v, (n, n)).coalesce()
+22:22:06     [BM3] 에폭 10: 손실 1.0591, 검증 Recall@50 0.0488
+22:22:15     [BM3] 에폭 20: 손실 1.4007, 검증 Recall@50 0.0551
+22:22:24     [BM3] 에폭 30: 손실 1.5203, 검증 Recall@50 0.0471
+22:22:33     [BM3] 에폭 40: 손실 1.5381, 검증 Recall@50 0.0375
+22:22:41     [BM3] 에폭 50: 손실 1.5257, 검증 Recall@50 0.0405
+22:22:50     [BM3] 에폭 60: 손실 1.5464, 검증 Recall@50 0.0405
+22:22:59     [BM3] 에폭 70: 손실 1.5718, 검증 Recall@50 0.0414
+22:22:59   [BM3] fold 42: 가장 좋은 에폭 20, 검증 Recall@50 0.0551
+22:23:00   fold 42 완료 (70s)
+22:23:01 [fold 1] 준비: 유저 9,011, 정답 14,803, 기존 후보 5,815,619 (1s)
+22:23:10     [BM3] 에폭 10: 손실 1.0584, 검증 Recall@50 0.0489
+22:23:19     [BM3] 에폭 20: 손실 1.2939, 검증 Recall@50 0.0577
+22:23:28     [BM3] 에폭 30: 손실 1.4676, 검증 Recall@50 0.0580
+22:23:37     [BM3] 에폭 40: 손실 1.5287, 검증 Recall@50 0.0582
+22:23:46     [BM3] 에폭 50: 손실 1.5720, 검증 Recall@50 0.0529
+22:23:54     [BM3] 에폭 60: 손실 1.5289, 검증 Recall@50 0.0542
+22:24:03     [BM3] 에폭 70: 손실 1.5376, 검증 Recall@50 0.0540
+22:24:12     [BM3] 에폭 80: 손실 1.5616, 검증 Recall@50 0.0537
+22:24:21     [BM3] 에폭 90: 손실 1.5746, 검증 Recall@50 0.0526
+22:24:21   [BM3] fold 1: 가장 좋은 에폭 40, 검증 Recall@50 0.0582
+22:24:22   fold 1 완료 (152s)
+22:24:23 [fold 2] 준비: 유저 9,011, 정답 14,803, 기존 후보 5,822,504 (1s)
+22:24:32     [BM3] 에폭 10: 손실 1.0585, 검증 Recall@50 0.0443
+22:24:41     [BM3] 에폭 20: 손실 1.4283, 검증 Recall@50 0.0578
+22:24:49     [BM3] 에폭 30: 손실 1.4366, 검증 Recall@50 0.0568
+22:24:58     [BM3] 에폭 40: 손실 1.5093, 검증 Recall@50 0.0479
+22:25:07     [BM3] 에폭 50: 손실 1.5529, 검증 Recall@50 0.0446
+22:25:16     [BM3] 에폭 60: 손실 1.5363, 검증 Recall@50 0.0449
+22:25:25     [BM3] 에폭 70: 손실 1.5333, 검증 Recall@50 0.0428
+22:25:25   [BM3] fold 2: 가장 좋은 에폭 20, 검증 Recall@50 0.0578
+22:25:26   fold 2 완료 (217s)
+22:25:26 == 후보 독립 평가 (bm3, B1 × fold 3개)
+           model   N  단독 Recall@N  기존 후보와 겹침  새 정답  합집합 후보 Recall  새 후보 1천개당 새 정답  기존 밀도
+             BM3  20       0.0312     0.7707    70         0.2896          0.5645 0.7326
+             BM3  50       0.0558     0.6528   233         0.2933          0.4966 0.7326
+             BM3 100       0.0862     0.5449   564         0.3008          0.4585 0.7326
+             BM3 200       0.1310     0.4304  1258         0.3164          0.4085 0.7326
+         FREEDOM  20       0.0506     0.8098   146         0.2914          1.4200 0.7326
+         FREEDOM  50       0.0878     0.7118   442         0.2980          1.1345 0.7326
+         FREEDOM 100       0.1309     0.6157   948         0.3094          0.9125 0.7326
+         FREEDOM 200       0.1904     0.5043  1997         0.3330          0.7451 0.7326
+    FREEDOM-d128  20       0.0519     0.7743   178         0.2921          1.4584 0.7326
+    FREEDOM-d128  50       0.0905     0.6804   527         0.2999          1.2198 0.7326
+    FREEDOM-d128 100       0.1363     0.5922  1109         0.3130          1.0060 0.7326
+    FREEDOM-d128 200       0.1990     0.4910  2243         0.3386          0.8150 0.7326
+BM3+FREEDOM 순위평균  20       0.0448     0.8570    90         0.2901          1.1638 0.7326
+BM3+FREEDOM 순위평균  50       0.0797     0.7528   319         0.2953          0.9545 0.7326
+BM3+FREEDOM 순위평균 100       0.1187     0.6455   777         0.3056          0.8108 0.7326
+BM3+FREEDOM 순위평균 200       0.1743     0.5207  1715         0.3267          0.6619 0.7326
+22:25:26 == 이력 길이별 (N=50)
+model  BM3  BM3+FREEDOM 순위평균  FREEDOM  FREEDOM-d128
+이력                                                 
+11-12   52                60       88           106
+13-14   76                95      127           152
+15-18   49                74       97           110
+19-25   28                46       65            75
+26-40   13                30       33            51
+41+     15                14       32            33
+22:25:26 == 인기도별 (N=50) 새 정답
+model  BM3  BM3+FREEDOM 순위평균  FREEDOM  FREEDOM-d128
+인기도                                                
+100+    95               112      118           106
+20-49   43                69      126           194
+5-19    21                31       43            62
+50-99   74               107      155           165
+22:25:26   BM3와 FREEDOM 상위 50 겹침 0.256
+22:25:27   FREEDOM-d128와 FREEDOM 상위 50 겹침 0.562
+22:25:27 완료 (217s)

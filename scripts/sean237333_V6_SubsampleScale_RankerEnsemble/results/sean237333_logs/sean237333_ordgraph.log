@@ -1,0 +1,83 @@
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_candeval.py:69: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  self.G[torch.from_numpy(self.row[va["user_id"]].to_numpy()).to(DEV),
+15:27:25 [fold 42] 준비: 유저 9,011, 정답 14,803, 기존 후보 5,824,166 (1s)
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_ordgraph.py:44: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\Context.cpp:767.)
+  return torch.sparse_csr_tensor(torch.from_numpy(M.indptr.astype(np.int64)), torch.from_numpy(M.indices.astype(np.int64)),
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_ordgraph.py:44: UserWarning: Sparse CSR tensor support is in beta state. If you miss a functionality in the sparse tensor support, please submit a feature request to https://github.com/pytorch/pytorch/issues. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\SparseCsrTensorImpl.cpp:51.)
+  return torch.sparse_csr_tensor(torch.from_numpy(M.indptr.astype(np.int64)), torch.from_numpy(M.indices.astype(np.int64)),
+15:27:40   fold 42 완료 (18s)
+15:27:40 [fold 1] 준비: 유저 9,011, 정답 14,803, 기존 후보 5,815,619 (1s)
+15:27:55   fold 1 완료 (33s)
+15:27:56 [fold 2] 준비: 유저 9,011, 정답 14,803, 기존 후보 5,822,504 (1s)
+15:28:09   fold 2 완료 (48s)
+15:28:09 == 후보 독립 평가 (ordgraph_w30, B1 × fold 3개)
+      model   N  단독 Recall@N  기존 후보와 겹침  새 정답  합집합 후보 Recall  새 후보 1천개당 새 정답  기존 밀도
+  순서그래프-raw  20       0.0256     0.8553    22         0.2886          0.2812 0.7326
+  순서그래프-raw  50       0.0440     0.7582   101         0.2903          0.3090 0.7326
+  순서그래프-raw 100       0.0668     0.6608   272         0.2942          0.2967 0.7326
+  순서그래프-raw 200       0.1042     0.5335   680         0.3034          0.2696 0.7326
+  순서그래프-cos  20       0.0277     0.8633    18         0.2885          0.2435 0.7326
+  순서그래프-cos  50       0.0485     0.7728    96         0.2902          0.3126 0.7326
+  순서그래프-cos 100       0.0745     0.6731   266         0.2941          0.3010 0.7326
+  순서그래프-cos 200       0.1130     0.5414   739         0.3047          0.2981 0.7326
+ 순서그래프-lift  20       0.0093     0.3052    55         0.2893          0.1464 0.7326
+ 순서그래프-lift  50       0.0232     0.3177   151         0.2915          0.1637 0.7326
+ 순서그래프-lift 100       0.0461     0.3226   350         0.2960          0.1911 0.7326
+ 순서그래프-lift 200       0.0850     0.3106   776         0.3055          0.2082 0.7326
+ 무작위그래프-raw  20       0.0231     0.8158    24         0.2886          0.2410 0.7326
+ 무작위그래프-raw  50       0.0399     0.7218   104         0.2904          0.2766 0.7326
+ 무작위그래프-raw 100       0.0613     0.6298   282         0.2944          0.2818 0.7326
+ 무작위그래프-raw 200       0.0922     0.5051   657         0.3029          0.2455 0.7326
+ 무작위그래프-cos  20       0.0229     0.8064    29         0.2887          0.2770 0.7326
+ 무작위그래프-cos  50       0.0392     0.7146   112         0.2906          0.2903 0.7326
+ 무작위그래프-cos 100       0.0600     0.6202   274         0.2942          0.2669 0.7326
+ 무작위그래프-cos 200       0.0919     0.4966   680         0.3034          0.2498 0.7326
+무작위그래프-lift  20       0.0072     0.2673    72         0.2897          0.1817 0.7326
+무작위그래프-lift  50       0.0188     0.2861   173         0.2920          0.1793 0.7326
+무작위그래프-lift 100       0.0353     0.2910   340         0.2957          0.1774 0.7326
+무작위그래프-lift 200       0.0635     0.2804   704         0.3039          0.1810 0.7326
+       EASE  20       0.0483     1.0000     0         0.2881          0.0000 0.7326
+       EASE  50       0.0766     1.0000     0         0.2881          0.0000 0.7326
+       EASE 100       0.1083     0.9997     0         0.2881          0.0000 0.7326
+       EASE 200       0.1487     0.8686   230         0.2933          0.3238 0.7326
+       RP3β  20       0.0489     1.0000     0         0.2881          0.0000 0.7326
+       RP3β  50       0.0794     1.0000     0         0.2881          0.0000 0.7326
+       RP3β 100       0.1133     1.0000     0         0.2881          0.0000 0.7326
+       RP3β 200       0.1573     0.8974   190         0.2924          0.3427 0.7326
+    FREEDOM  20       0.0506     0.8098   146         0.2914          1.4195 0.7326
+    FREEDOM  50       0.0878     0.7117   441         0.2980          1.1318 0.7326
+    FREEDOM 100       0.1309     0.6157   950         0.3095          0.9143 0.7326
+    FREEDOM 200       0.1904     0.5043  1998         0.3331          0.7455 0.7326
+   공동구매-cos  20       0.0340     0.8481    16         0.2884          0.1948 0.7326
+   공동구매-cos  50       0.0555     0.7588    37         0.2889          0.1135 0.7326
+   공동구매-cos 100       0.0792     0.6622    99         0.2903          0.1084 0.7326
+   공동구매-cos 200       0.1154     0.5440   356         0.2961          0.1444 0.7326
+15:28:09 == 이력 길이별 (N=50)
+model  EASE  FREEDOM  RP3β  공동구매-cos  무작위그래프-cos  무작위그래프-lift  무작위그래프-raw  순서그래프-cos  순서그래프-lift  순서그래프-raw
+이력                                                                                                         
+11-12     0       88     0         5          18           33          16         14          33         16
+13-14     0      126     0        10          34           56          30         31          44         32
+15-18     0       97     0         5          33           39          32         22          28         29
+19-25     0       65     0        11          15           20          13         14          27         12
+26-40     0       33     0         5           5           17           6          5          11          6
+41+       0       32     0         1           7            8           7         10           8          6
+15:28:09 == 인기도별 (N=50) 새 정답
+model  EASE  FREEDOM  RP3β  공동구매-cos  무작위그래프-cos  무작위그래프-lift  무작위그래프-raw  순서그래프-cos  순서그래프-lift  순서그래프-raw
+인기도                                                                                                        
+100+      0      118     0         0         112          119         104         80          45        101
+20-49     0      125     0         6           0            7           0          4          41          0
+5-19      0       43     0        30           0            1           0          5          11          0
+50-99     0      155     0         1           0           46           0          7          54          0
+15:28:19 == 상위 50 겹침·인기도 편향
+      model  추천 상위 50 평균 log(1+인기도)  겹침 EASE  겹침 RP3β  겹침 FREEDOM  겹침 공동구매-cos  겹침 순서그래프-cos
+  순서그래프-raw                   5.884    0.241    0.287       0.194        0.073         0.817
+  순서그래프-cos                   5.699    0.254    0.302       0.202        0.084         1.000
+ 순서그래프-lift                   4.244    0.083    0.087       0.064        0.043         0.212
+ 무작위그래프-raw                   5.903    0.218    0.262       0.177        0.065         0.722
+ 무작위그래프-cos                   5.888    0.215    0.258       0.174        0.064         0.693
+무작위그래프-lift                   4.774    0.065    0.070       0.056        0.023         0.119
+       EASE                   4.987    1.000    0.714       0.217        0.307         0.254
+       RP3β                   4.799    0.714    1.000       0.239        0.424         0.302
+    FREEDOM                   4.711    0.217    0.239       1.000        0.111         0.202
+   공동구매-cos                   3.459    0.307    0.424       0.111        1.000         0.084
+15:28:19 완료 (57s)

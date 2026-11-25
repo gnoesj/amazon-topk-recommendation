@@ -1,0 +1,40 @@
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_xfeat.py:100: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  "gift": txt.str.contains(GIFT).astype(np.float32).to_numpy(),
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_xfeat.py:101: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  "size": txt.str.contains(SIZE).astype(np.float32).to_numpy()})
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\features.py:97: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  T = sp.csr_matrix(np.stack([text.str.contains(p, regex=True).to_numpy() for p in tags.values()], 1)
+00:02:13   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+00:02:16   EASE 완료 (5s), BPR-MF 학습 중…
+00:02:22   BPR-MF 완료 (11s)
+00:02:29   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (17s)
+00:02:30   Ordering 이웃 행렬 완료 (18s)
+00:02:30   FeatureBuilder 준비 완료 (18s)
+00:02:41   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (11s)
+00:04:15   V3 Mult-VAE 학습 완료 (94s, 200 epochs)
+00:04:21     build   1024/36043  (3s)
+00:04:35     build   6144/36043  (16s)
+00:04:49     build  11264/36043  (30s)
+00:05:03     build  16384/36043  (44s)
+00:05:17     build  21504/36043  (58s)
+00:05:30     build  26624/36043  (72s)
+00:05:44     build  31744/36043  (86s)
+00:05:56     build  36043/36043  (98s)
+00:05:57 fold 6 B 새 후보 저장 (245s)
+00:06:04   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+00:06:07   EASE 완료 (4s), BPR-MF 학습 중…
+00:06:12   BPR-MF 완료 (9s)
+00:06:18   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (16s)
+00:06:19   Ordering 이웃 행렬 완료 (16s)
+00:06:20   FeatureBuilder 준비 완료 (17s)
+00:06:30   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (11s)
+00:08:04   V3 Mult-VAE 학습 완료 (94s, 200 epochs)
+00:08:12     build   1024/36043  (3s)
+00:08:26     build   6144/36043  (17s)
+00:08:41     build  11264/36043  (31s)
+00:08:55     build  16384/36043  (45s)
+00:09:09     build  21504/36043  (59s)
+00:09:23     build  26624/36043  (74s)
+00:09:37     build  31744/36043  (88s)
+00:09:49     build  36043/36043  (100s)
+00:09:50 fold 7 B 새 후보 저장 (478s)

@@ -1,0 +1,22 @@
+00:09:55   [all] 새 feature gain 순위: s_l3q 3, l3q_rank 6, l3q_new 8, rp_pos 104, rp_neg 107, rp_diff 111, rp_has_pos -, rp_has_neg -, u_verified 47, u_helpful 103, u_revlen 91, rp_price_z 114, rp_rating_d 113, lc_overlap 42, lc_gap 37, lc_inside 55, u_gift 86, u_size 102, sib_cnt 121, dept_share 89, s_ease_pos 80, s_ease_neg 109 (전체 121)
+00:09:56 랭커 준비 (3s)
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_xfeat.py:100: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  "gift": txt.str.contains(GIFT).astype(np.float32).to_numpy(),
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_xfeat.py:101: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  "size": txt.str.contains(SIZE).astype(np.float32).to_numpy()})
+00:10:14 Q: 23,483,004행, test top-20 새 출처 17.62%
+00:10:15 P_42: 24,009,592행 (0s)
+00:10:15 P_1: 23,981,459행 (0s)
+00:10:23 P_2: 24,003,963행 (0s)
+00:10:32 P_3: 24,006,838행 (0s)
+00:10:42 P_4: 23,994,839행 (0s)
+00:10:52 P_5: 23,970,233행 (0s)
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_exp14_freedom_feat.py:113: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  pos = torch.from_numpy(pd.Series(inv_np).groupby(inv_np).cumcount().to_numpy()).to(DEV)
+00:24:54 P_6: 24,007,577행 (831s)
+00:38:48 P_7: 24,005,250행 (823s)
+00:39:37 최종 w=0.5: test top-20 새 출처 9.94% → sean237333_V10_sys3_all_mlpXall0.4_w0.5
+저장 완료: C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\submissions\1122_0039_sean237333_V10_sys3_all_mlpXall0.4_w0.5.csv
+00:39:53 저장: C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\submissions\1122_0039_sean237333_V10_sys3_all_mlpXall0.4_w0.5.csv (1799s)
+00:39:53   내 V9 (0.08328)와 유저당 top-20 겹침 17.33/20
+00:39:53   권영훈 V8 (0.08252)와 유저당 top-20 겹침 15.66/20

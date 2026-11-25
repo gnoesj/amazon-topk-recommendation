@@ -1,0 +1,98 @@
+22:23:43   [all] 새 feature gain 순위: s_l3q 3, l3q_rank 6, l3q_new 8, rp_pos 104, rp_neg 107, rp_diff 111, rp_has_pos -, rp_has_neg -, u_verified 47, u_helpful 103, u_revlen 91, rp_price_z 114, rp_rating_d 113, lc_overlap 42, lc_gap 37, lc_inside 55, u_gift 86, u_size 102, sib_cnt 121, dept_share 89, s_ease_pos 80, s_ease_neg 109 (전체 121)
+22:27:19   [all_B] seed 42: 트리 2350개 (검증 AUC 0.83516, 138s)
+22:30:41   [all_B] seed 43: 트리 3696개 (검증 AUC 0.83555, 201s)
+22:32:26   [all_B] seed 44: 트리 1694개 (검증 AUC 0.83400, 106s)
+22:34:43     에폭 1: 검증 로그 손실 0.044616 (3s)
+22:34:47     에폭 2: 검증 로그 손실 0.044465 (3s)
+22:34:50     에폭 3: 검증 로그 손실 0.044289 (3s)
+22:34:53     에폭 4: 검증 로그 손실 0.044261 (3s)
+22:34:56     에폭 5: 검증 로그 손실 0.044176 (3s)
+22:34:59     에폭 6: 검증 로그 손실 0.044088 (3s)
+22:35:02     에폭 7: 검증 로그 손실 0.044060 (3s)
+22:35:05     에폭 8: 검증 로그 손실 0.044052 (3s)
+22:35:08     에폭 9: 검증 로그 손실 0.044051 (3s)
+22:35:11     에폭 10: 검증 로그 손실 0.044081 (3s)
+22:35:14     에폭 11: 검증 로그 손실 0.044062 (3s)
+22:35:14   [mlpXall_B] seed 42: 에폭 9 (36s)
+22:35:17     에폭 1: 검증 로그 손실 0.044551 (3s)
+22:35:20     에폭 2: 검증 로그 손실 0.044448 (3s)
+22:35:23     에폭 3: 검증 로그 손실 0.044502 (3s)
+22:35:26     에폭 4: 검증 로그 손실 0.044281 (3s)
+22:35:30     에폭 5: 검증 로그 손실 0.044303 (3s)
+22:35:33     에폭 6: 검증 로그 손실 0.044175 (3s)
+22:35:36     에폭 7: 검증 로그 손실 0.044041 (3s)
+22:35:39     에폭 8: 검증 로그 손실 0.043989 (3s)
+22:35:42     에폭 9: 검증 로그 손실 0.043985 (3s)
+22:35:45     에폭 10: 검증 로그 손실 0.044003 (3s)
+22:35:48     에폭 11: 검증 로그 손실 0.044051 (3s)
+22:35:48   [mlpXall_B] seed 43: 에폭 9 (34s)
+22:35:51     에폭 1: 검증 로그 손실 0.044481 (3s)
+22:35:54     에폭 2: 검증 로그 손실 0.044430 (3s)
+22:35:57     에폭 3: 검증 로그 손실 0.044332 (3s)
+22:36:00     에폭 4: 검증 로그 손실 0.044196 (3s)
+22:36:03     에폭 5: 검증 로그 손실 0.044168 (3s)
+22:36:06     에폭 6: 검증 로그 손실 0.044270 (3s)
+22:36:10     에폭 7: 검증 로그 손실 0.043991 (3s)
+22:36:13     에폭 8: 검증 로그 손실 0.044016 (3s)
+22:36:16     에폭 9: 검증 로그 손실 0.043959 (3s)
+22:36:19     에폭 10: 검증 로그 손실 0.043968 (3s)
+22:36:22     에폭 11: 검증 로그 손실 0.044000 (3s)
+22:36:22   [mlpXall_B] seed 44: 에폭 9 (34s)
+22:36:25     에폭 1: 검증 로그 손실 0.044497 (3s)
+22:36:28     에폭 2: 검증 로그 손실 0.044533 (3s)
+22:36:31     에폭 3: 검증 로그 손실 0.044283 (3s)
+22:36:34     에폭 4: 검증 로그 손실 0.044200 (3s)
+22:36:37     에폭 5: 검증 로그 손실 0.044130 (3s)
+22:36:40     에폭 6: 검증 로그 손실 0.044090 (3s)
+22:36:44     에폭 7: 검증 로그 손실 0.044058 (3s)
+22:36:47     에폭 8: 검증 로그 손실 0.044071 (3s)
+22:36:50     에폭 9: 검증 로그 손실 0.043999 (3s)
+22:36:53     에폭 10: 검증 로그 손실 0.044105 (3s)
+22:36:56     에폭 11: 검증 로그 손실 0.044051 (3s)
+22:36:56   [mlpXall_B] seed 45: 에폭 9 (34s)
+22:36:59     에폭 1: 검증 로그 손실 0.044698 (3s)
+22:37:02     에폭 2: 검증 로그 손실 0.044536 (3s)
+22:37:05     에폭 3: 검증 로그 손실 0.044400 (3s)
+22:37:08     에폭 4: 검증 로그 손실 0.044306 (3s)
+22:37:11     에폭 5: 검증 로그 손실 0.044278 (3s)
+22:37:15     에폭 6: 검증 로그 손실 0.044163 (3s)
+22:37:18     에폭 7: 검증 로그 손실 0.044223 (3s)
+22:37:21     에폭 8: 검증 로그 손실 0.044288 (3s)
+22:37:21   [mlpXall_B] seed 46: 에폭 6 (25s)
+22:37:21 랭커 준비 (819s)
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_xfeat.py:100: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  "gift": txt.str.contains(GIFT).astype(np.float32).to_numpy(),
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_xfeat.py:101: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  "size": txt.str.contains(SIZE).astype(np.float32).to_numpy()})
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_exp14_freedom_feat.py:113: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  pos = torch.from_numpy(pd.Series(inv_np).groupby(inv_np).cumcount().to_numpy()).to(DEV)
+22:42:38   Q 조각: 5,871,692행 (새 후보 141,158) (1136s)
+22:47:13   Q 조각: 5,876,036행 (새 후보 142,729) (1411s)
+22:51:48   Q 조각: 5,869,988행 (새 후보 142,667) (1686s)
+22:56:23   Q 조각: 5,865,288행 (새 후보 141,299) (1961s)
+22:56:30 Q: 23,483,004행, test top-20 새 출처 17.62%
+23:06:36 P_42: 24,009,592행 (606s)
+23:16:42 P_1: 23,981,459행 (606s)
+23:26:56 P_2: 24,003,963행 (606s)
+23:37:07 P_3: 24,006,838행 (602s)
+23:47:20 P_4: 23,994,839행 (603s)
+23:57:36 P_5: 23,970,233행 (606s)
+Traceback (most recent call last):
+  File "C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_final13.py", line 265, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_final13.py", line 231, in main
+    N = pd.read_pickle(npath)
+  File "C:\Users\User\AppData\Roaming\Python\Python314\site-packages\pandas\io\pickle.py", line 220, in read_pickle
+    with get_handle(
+         ~~~~~~~~~~^
+        filepath_or_buffer,
+        ^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        storage_options=storage_options,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as handles:
+    ^
+  File "C:\Users\User\AppData\Roaming\Python\Python314\site-packages\pandas\io\common.py", line 939, in get_handle
+    handle = open(handle, ioargs.mode)
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\User\\클로드\\3-2\\데이터사이언스\\DataMining_TeamProject\\outputs\\sean237333_FRl_o6_B.pkl'

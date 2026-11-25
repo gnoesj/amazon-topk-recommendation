@@ -1,0 +1,24 @@
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_freedom.py:59: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\Context.cpp:767.)
+  Adj = torch.sparse_coo_tensor(torch.stack([rows, idx.reshape(-1)]), vals, Sim.shape).coalesce()
+17:06:43   상품 그래프 생성 (0s)
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_exp14_freedom_feat.py:52: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  uu = torch.from_numpy(tr["user_id"].to_numpy()).to(DEV)
+17:08:16   FREEDOM fold 42 학습 (93s)
+17:09:48   FREEDOM fold 1 학습 (92s)
+17:11:19   FREEDOM fold 2 학습 (91s)
+17:12:51   FREEDOM fold 3 학습 (91s)
+17:14:22   FREEDOM fold 4 학습 (91s)
+17:16:03   FREEDOM fold 5 학습 (101s)
+17:17:48   FREEDOM fold 6 학습 (105s)
+17:19:33   FREEDOM fold 7 학습 (105s)
+17:23:08   학습 행렬 35,483,978행 x 101열 (215s)
+17:26:37   seed 42 학습 (208s)
+17:30:02   seed 43 학습 (205s)
+17:33:26   seed 44 학습 (205s)
+17:33:27   gain 상위 15: f99(961), f16(689), f1(414), f100(308), f5(231), f15(218), f56(90), f24(81), f17(68), f0(68), f62(64), f27(62), f77(60), f84(47), f18(46) | 새 feature 순위: fr_s=-, fr_rank=-, fr_rpct=-
+17:34:35   fold 42: 새 feature 0.08175 | 기준(실험 9) 0.07932
+17:35:41   fold 1: 새 feature 0.08311 | 기준(실험 9) 0.08175
+17:36:49   fold 2: 새 feature 0.08189 | 기준(실험 9) 0.08128
+17:36:49 == 3-fold: + FREEDOM feature 0.08225 vs 실험 9 0.08078
+17:36:49   >> + FREEDOM feature − 실험 9 (xgb8): +0.00147 (+1.82%)  95% CI [+0.00030, +0.00267]  P(차이≤0)=0.004
+17:36:49 완료 (1808s)

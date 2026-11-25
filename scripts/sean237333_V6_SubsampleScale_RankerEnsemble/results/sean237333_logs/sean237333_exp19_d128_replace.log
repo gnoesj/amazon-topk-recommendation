@@ -1,0 +1,19 @@
+17:27:23 [d128_replace] feature 101개 (임베딩 준비 3s)
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_exp14_freedom_feat.py:113: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  pos = torch.from_numpy(pd.Series(inv_np).groupby(inv_np).cumcount().to_numpy()).to(DEV)
+17:30:25   학습 행렬 35,483,978행 x 101열 (182s)
+17:33:56   seed 42 학습 (211s)
+17:37:21   seed 43 학습 (205s)
+17:40:46   seed 44 학습 (204s)
+17:41:50   fold 42: d128_replace 0.08175 vs 실험 14 xgbF 0.08175
+17:42:52   fold 1: d128_replace 0.08358 vs 실험 14 xgbF 0.08311
+17:43:57   fold 2: d128_replace 0.08345 vs 실험 14 xgbF 0.08189
+17:46:52   fold 3: d128_replace 0.08263 vs 실험 14 xgbF 0.08257
+17:49:45   fold 4: d128_replace 0.08311 vs 실험 14 xgbF 0.08216
+17:52:30   fold 5: d128_replace 0.07898 vs 실험 14 xgbF 0.08060
+17:52:30 == 주 fold: d128_replace 0.08293 vs xgbF 0.08225
+17:52:30   >> [주 fold] xgbF d128_replace − xgbF (실험 14): +0.00068 (+0.82%)  95% CI [-0.00036, +0.00176]  P(차이≤0)=0.117
+17:52:30 == 독립 fold: d128_replace 0.08157 vs xgbF 0.08178
+17:52:30   >> [독립 fold] xgbF d128_replace − xgbF (실험 14): -0.00020 (-0.25%)  95% CI [-0.00119, +0.00081]  P(차이≤0)=0.677
+17:52:30   >> [fold 6개 합산] xgbF d128_replace − xgbF: +0.00024 (+0.29%)  95% CI [-0.00050, +0.00100]  P(차이≤0)=0.282
+17:52:30 완료 (1510s)

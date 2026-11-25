@@ -1,0 +1,137 @@
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_freedom.py:59: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\Context.cpp:767.)
+  Adj = torch.sparse_coo_tensor(torch.stack([rows, idx.reshape(-1)]), vals, Sim.shape).coalesce()
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_exp14_freedom_feat.py:54: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  uu = torch.from_numpy(tr["user_id"].to_numpy()).to(DEV)
+17:55:24   [d128] FREEDOM fold 8 학습 (144s)
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\features.py:97: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  T = sp.csr_matrix(np.stack([text.str.contains(p, regex=True).to_numpy() for p in tags.values()], 1)
+17:55:27   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+17:55:30   EASE 완료 (4s), BPR-MF 학습 중…
+17:55:35   BPR-MF 완료 (9s)
+17:55:41   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (16s)
+17:55:42   Ordering 이웃 행렬 완료 (17s)
+17:55:43   FeatureBuilder 준비 완료 (17s)
+17:55:53   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (10s)
+17:57:27   V3 Mult-VAE 학습 완료 (94s, 200 epochs)
+17:57:31     build   1024/7062  (4s)
+17:57:49     build   6144/7062  (23s)
+17:58:00     재현 검사 fold 8 A: fr_rpct 평균 절대 차이 0.00000
+17:58:08     build   1024/7123  (3s)
+17:58:26     build   6144/7123  (22s)
+17:58:37     재현 검사 fold 8 B: fr_rpct 평균 절대 차이 0.00000
+17:58:41 fold 8 완료 (342s, 누적 342s)
+18:01:04   [d128] FREEDOM fold 9 학습 (142s)
+18:01:05   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+18:01:08   EASE 완료 (4s), BPR-MF 학습 중…
+18:01:13   BPR-MF 완료 (9s)
+18:01:19   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (15s)
+18:01:20   Ordering 이웃 행렬 완료 (16s)
+18:01:20   FeatureBuilder 준비 완료 (16s)
+18:01:31   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (10s)
+18:03:04   V3 Mult-VAE 학습 완료 (93s, 200 epochs)
+18:03:07     build   1024/6940  (3s)
+18:03:26     build   6144/6940  (22s)
+18:03:36     재현 검사 fold 9 A: fr_rpct 평균 절대 차이 0.00000
+18:03:43     build   1024/7003  (3s)
+18:04:02     build   6144/7003  (22s)
+18:04:12     재현 검사 fold 9 B: fr_rpct 평균 절대 차이 0.00000
+18:04:16 fold 9 완료 (335s, 누적 677s)
+18:06:39   [d128] FREEDOM fold 10 학습 (143s)
+18:06:40   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+18:06:43   EASE 완료 (4s), BPR-MF 학습 중…
+18:06:48   BPR-MF 완료 (9s)
+18:06:54   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (15s)
+18:06:55   Ordering 이웃 행렬 완료 (16s)
+18:06:55   FeatureBuilder 준비 완료 (16s)
+18:07:06   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (10s)
+18:08:39   V3 Mult-VAE 학습 완료 (94s, 200 epochs)
+18:08:43     build   1024/7018  (4s)
+18:09:01     build   6144/7018  (22s)
+18:09:11     재현 검사 fold 10 A: fr_rpct 평균 절대 차이 0.00000
+18:09:19     build   1024/7132  (3s)
+18:09:37     build   6144/7132  (22s)
+18:09:48     재현 검사 fold 10 B: fr_rpct 평균 절대 차이 0.00000
+18:09:52 fold 10 완료 (336s, 누적 1013s)
+18:12:15   [d128] FREEDOM fold 11 학습 (143s)
+18:12:16   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+18:12:19   EASE 완료 (4s), BPR-MF 학습 중…
+18:12:24   BPR-MF 완료 (9s)
+18:12:30   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (15s)
+18:12:31   Ordering 이웃 행렬 완료 (16s)
+18:12:31   FeatureBuilder 준비 완료 (16s)
+18:12:42   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (10s)
+18:14:15   V3 Mult-VAE 학습 완료 (94s, 200 epochs)
+18:14:19     build   1024/7012  (3s)
+18:14:37     build   6144/7012  (21s)
+18:14:47     재현 검사 fold 11 A: fr_rpct 평균 절대 차이 0.00000
+18:14:55     build   1024/6971  (4s)
+18:15:13     build   6144/6971  (21s)
+18:15:23     재현 검사 fold 11 B: fr_rpct 평균 절대 차이 0.00000
+18:15:27 fold 11 완료 (335s, 누적 1348s)
+18:17:49   [d128] FREEDOM fold 12 학습 (143s)
+18:17:51   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+18:17:54   EASE 완료 (4s), BPR-MF 학습 중…
+18:17:59   BPR-MF 완료 (9s)
+18:18:05   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (15s)
+18:18:06   Ordering 이웃 행렬 완료 (16s)
+18:18:06   FeatureBuilder 준비 완료 (16s)
+18:18:16   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (10s)
+18:19:50   V3 Mult-VAE 학습 완료 (94s, 200 epochs)
+18:19:53     build   1024/6999  (3s)
+18:20:11     build   6144/6999  (21s)
+18:20:22     재현 검사 fold 12 A: fr_rpct 평균 절대 차이 0.00000
+18:20:29     build   1024/7001  (3s)
+18:20:48     build   6144/7001  (22s)
+18:20:59     재현 검사 fold 12 B: fr_rpct 평균 절대 차이 0.00000
+18:21:02 fold 12 완료 (335s, 누적 1683s)
+18:23:25   [d128] FREEDOM fold 13 학습 (142s)
+18:23:26   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+18:23:29   EASE 완료 (4s), BPR-MF 학습 중…
+18:23:34   BPR-MF 완료 (9s)
+18:23:40   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (15s)
+18:23:41   Ordering 이웃 행렬 완료 (16s)
+18:23:41   FeatureBuilder 준비 완료 (16s)
+18:23:52   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (10s)
+18:25:25   V3 Mult-VAE 학습 완료 (94s, 200 epochs)
+18:25:29     build   1024/7025  (4s)
+18:25:47     build   6144/7025  (22s)
+18:25:56     표본 행 중 재생성 후보에 없는 행 0.000% → 더해서 계산
+18:25:58     재현 검사 fold 13 A: fr_rpct 평균 절대 차이 0.00000
+18:26:00     표본 행 중 재생성 후보에 없는 행 0.000% → 더해서 계산
+18:26:06     build   1024/7116  (3s)
+18:26:24     build   6144/7116  (21s)
+18:26:35     재현 검사 fold 13 B: fr_rpct 평균 절대 차이 0.00000
+18:26:39 fold 13 완료 (336s, 누적 2019s)
+18:29:01   [d128] FREEDOM fold 14 학습 (143s)
+18:29:03   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+18:29:06   EASE 완료 (4s), BPR-MF 학습 중…
+18:29:11   BPR-MF 완료 (9s)
+18:29:17   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (15s)
+18:29:18   Ordering 이웃 행렬 완료 (16s)
+18:29:18   FeatureBuilder 준비 완료 (17s)
+18:29:28   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (10s)
+18:31:02   V3 Mult-VAE 학습 완료 (94s, 200 epochs)
+18:31:06     build   1024/6926  (4s)
+18:31:24     build   6144/6926  (22s)
+18:31:34     재현 검사 fold 14 A: fr_rpct 평균 절대 차이 0.00000
+18:31:41     build   1024/7014  (3s)
+18:31:59     build   6144/7014  (21s)
+18:32:10     재현 검사 fold 14 B: fr_rpct 평균 절대 차이 0.00000
+18:32:14 fold 14 완료 (335s, 누적 2355s)
+18:34:37   [d128] FREEDOM fold 15 학습 (143s)
+18:34:38   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+18:34:41   EASE 완료 (4s), BPR-MF 학습 중…
+18:34:46   BPR-MF 완료 (9s)
+18:34:52   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (15s)
+18:34:53   Ordering 이웃 행렬 완료 (16s)
+18:34:53   FeatureBuilder 준비 완료 (16s)
+18:35:04   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (10s)
+18:36:37   V3 Mult-VAE 학습 완료 (94s, 200 epochs)
+18:36:41     build   1024/6947  (4s)
+18:36:59     build   6144/6947  (22s)
+18:37:10     재현 검사 fold 15 A: fr_rpct 평균 절대 차이 0.00000
+18:37:17     build   1024/6940  (3s)
+18:37:35     build   6144/6940  (21s)
+18:37:45     재현 검사 fold 15 B: fr_rpct 평균 절대 차이 0.00000
+18:37:49 fold 15 완료 (335s, 누적 2690s)
+18:37:49 완료 (2690s)

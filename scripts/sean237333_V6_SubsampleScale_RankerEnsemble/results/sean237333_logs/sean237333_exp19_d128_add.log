@@ -1,0 +1,29 @@
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_freedom.py:59: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\Context.cpp:767.)
+  Adj = torch.sparse_coo_tensor(torch.stack([rows, idx.reshape(-1)]), vals, Sim.shape).coalesce()
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_exp14_freedom_feat.py:54: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  uu = torch.from_numpy(tr["user_id"].to_numpy()).to(DEV)
+16:45:12   [d128] FREEDOM fold 42 학습 (144s)
+16:47:35   [d128] FREEDOM fold 1 학습 (143s)
+16:49:57   [d128] FREEDOM fold 2 학습 (143s)
+16:52:20   [d128] FREEDOM fold 3 학습 (143s)
+16:54:43   [d128] FREEDOM fold 4 학습 (143s)
+16:57:05   [d128] FREEDOM fold 5 학습 (143s)
+16:59:28   [d128] FREEDOM fold 6 학습 (143s)
+17:01:51   [d128] FREEDOM fold 7 학습 (143s)
+17:01:51 [d128_add] feature 104개 (임베딩 준비 1145s)
+17:05:44   학습 행렬 35,483,978행 x 104열 (233s)
+17:09:19   seed 42 학습 (215s)
+17:12:48   seed 43 학습 (209s)
+17:16:17   seed 44 학습 (209s)
+17:17:23   fold 42: d128_add 0.08155 vs 실험 14 xgbF 0.08175
+17:18:28   fold 1: d128_add 0.08426 vs 실험 14 xgbF 0.08311
+17:19:32   fold 2: d128_add 0.08351 vs 실험 14 xgbF 0.08189
+17:22:03   fold 3: d128_add 0.08284 vs 실험 14 xgbF 0.08257
+17:24:40   fold 4: d128_add 0.08392 vs 실험 14 xgbF 0.08216
+17:27:14   fold 5: d128_add 0.08074 vs 실험 14 xgbF 0.08060
+17:27:14 == 주 fold: d128_add 0.08311 vs xgbF 0.08225
+17:27:14   >> [주 fold] xgbF d128_add − xgbF (실험 14): +0.00086 (+1.04%)  95% CI [-0.00007, +0.00182]  P(차이≤0)=0.043
+17:27:14 == 독립 fold: d128_add 0.08250 vs xgbF 0.08178
+17:27:14   >> [독립 fold] xgbF d128_add − xgbF (실험 14): +0.00072 (+0.88%)  95% CI [-0.00020, +0.00166]  P(차이≤0)=0.072
+17:27:14   >> [fold 6개 합산] xgbF d128_add − xgbF: +0.00079 (+0.96%)  95% CI [+0.00009, +0.00147]  P(차이≤0)=0.013
+17:27:14 완료 (2668s)

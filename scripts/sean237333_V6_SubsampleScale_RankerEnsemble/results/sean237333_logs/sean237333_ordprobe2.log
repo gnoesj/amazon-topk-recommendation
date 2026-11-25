@@ -1,0 +1,46 @@
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_exp14_freedom_feat.py:113: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  pos = torch.from_numpy(pd.Series(inv_np).groupby(inv_np).cumcount().to_numpy()).to(DEV)
+14:27:35   fold 42 준비: 후보 5,824,166행, 정답 4,249 (54s)
+14:28:31   fold 1 준비: 후보 5,815,619행, 정답 4,259 (56s)
+14:29:26   fold 2 준비: 후보 5,822,504행, 정답 4,285 (55s)
+14:29:28 == 3) fr_s와 ord_w30의 후보 안 순위 상관 (Spearman, fold별): 0.023, 0.023, 0.023
+14:29:29 == 3a) 기존 후보: FREEDOM 순위 × 이웃 수(±30) 정답 밀도 ‰
+이웃 수(±30)      0     1   2-3     4+
+FREEDOM 순위                         
+1-20        4.08  4.19  5.15  17.30
+21-50       2.52  2.62  2.72  17.99
+51-100      1.94  1.93  2.35  20.81
+101-300     1.28  1.51  1.81  22.22
+301+        0.35  0.37  0.65  21.60
+   (행 수)
+ord_bin         0        1     2-3     4+
+fr_bin                                   
+1-20       283636    94342   32432  20458
+21-50      394672   102161   26491   2001
+51-100     549137   124178   28499   1778
+101-300   1523242   294922   59518   3331
+301+     11745054  1885399  275341  15697
+14:29:29 == 3b) FREEDOM 새 후보(기존 후보 밖 상위 50): 이웃 수(±30)별 정답 밀도 (기존 후보 평균 0.733‰)
+         sum   count    밀도‰
+ord_bin                    
+0        372  344127  1.081
+1         64   41137  1.556
+2-3        6    4280  1.402
+4+         0      61  0.000
+14:29:30 == 3c) 이웃 일관성(±3 공유 비율 사분위) × 이웃 수(±30) 정답 밀도 ‰
+이웃 수(±30)      0     1   2-3     4+
+이웃 일관성(±3)                         
+하위 25%      0.59  0.77  1.28  21.29
+25-50%      0.61  0.78  1.20  22.41
+50-75%      0.67  0.78  1.34  22.29
+상위 25%      0.70  0.93  1.71  12.49
+14:29:42   재정렬기 base      : Recall@20 0.08281  중요도 상위 v9_logit 0.18, ord_cnt30 0.15, ord_cnt3 0.14, ord_w30 0.14, fr_rpct 0.13, ord_cnt10 0.13 (8s)
+14:29:52   재정렬기 +coh      : Recall@20 0.08329  중요도 상위 v9_logit 0.10, coh_ov10 0.10, ord_cnt30 0.08, ord_w30 0.08, coh_share10 0.08, coh_ov3 0.08 (10s)
+14:30:01   재정렬기 +rord     : Recall@20 0.08340  중요도 상위 r_ord_cnt3 0.17, ord_w30 0.11, r_ord_w30 0.10, v9_logit 0.09, ord_cnt30 0.09, z_ord_cnt3 0.08 (10s)
+14:30:13   재정렬기 +coh+rord : Recall@20 0.08315  중요도 상위 r_ord_cnt3 0.12, z_ord_cnt3 0.07, ord_w30 0.07, ord_cnt3 0.07, coh_ov10 0.06, v9_logit 0.06 (12s)
+14:30:13 == 4) 후보 안 구분력 (B1 × 3 fold Recall@20): V9 그대로 0.08455
+14:30:13   >> 재정렬기 +coh − 재정렬기 base: +0.00047 (+0.57%)  95% CI [-0.00007, +0.00101]  P(차이≤0)=0.048
+14:30:13   >> 재정렬기 +rord − 재정렬기 base: +0.00059 (+0.71%)  95% CI [-0.00011, +0.00133]  P(차이≤0)=0.056
+14:30:14   >> 재정렬기 +coh+rord − 재정렬기 base: +0.00034 (+0.41%)  95% CI [-0.00043, +0.00110]  P(차이≤0)=0.198
+14:30:14   >> 재정렬기 base − V9 그대로 (재정렬 자체 효과): -0.00174 (-2.05%)  95% CI [-0.00256, -0.00091]  P(차이≤0)=1.000
+14:30:14 완료 (216s)

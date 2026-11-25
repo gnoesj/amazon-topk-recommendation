@@ -1,0 +1,30 @@
+21:58:54   [xgb_candfr2] 학습 13,171,810행 x 105열, 조기 종료용 92,969행 (67s)
+22:00:14   [xgb_candfr2] seed 42: 트리 1445개 (검증 AUC 0.83723, 80s)
+22:01:36   [xgb_candfr2] seed 43: 트리 1520개 (검증 AUC 0.83694, 82s)
+22:03:14   [xgb_candfr2] seed 44: 트리 1909개 (검증 AUC 0.83699, 98s)
+22:03:14 학습 완료 (329s)
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_exp14_freedom_feat.py:113: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  pos = torch.from_numpy(pd.Series(inv_np).groupby(inv_np).cumcount().to_numpy()).to(DEV)
+22:04:55   fold 42: 새 후보 144,026행 (16.0개/유저) | xgb 새 0.08223 vs V9 xgbF16 0.08148 (누적) (100s)
+22:06:36   fold 1: 새 후보 144,248행 (16.0개/유저) | xgb 새 0.08358 vs V9 xgbF16 0.08287 (누적) (101s)
+22:08:16   fold 2: 새 후보 143,776행 (16.0개/유저) | xgb 새 0.08340 vs V9 xgbF16 0.08304 (누적) (100s)
+22:12:39   fold 3: 새 후보 143,402행 (15.9개/유저) | xgb 새 0.08277 vs V9 xgbF16 0.08263 (누적) (262s)
+22:17:03   fold 4: 새 후보 143,521행 (15.9개/유저) | xgb 새 0.08307 vs V9 xgbF16 0.08341 (누적) (264s)
+22:21:26   fold 5: 새 후보 142,596행 (15.8개/유저) | xgb 새 0.08263 vs V9 xgbF16 0.08266 (누적) (263s)
+22:21:26 == [주 fold] XGBoost 단독: candfr2 0.08340 vs V9 xgbF16 0.08304
+22:21:27   >> [주] xgb candfr2 − xgbF16: +0.00036 (+0.43%)  95% CI [-0.00059, +0.00131]  P(차이≤0)=0.235
+22:21:27   신경망 비중별 — 새: 0:0.08340 0.1:0.08419 0.2:0.08455 0.3:0.08451 0.4:0.08451 0.5:0.08439 0.6:0.08394 0.7:0.08347
+22:21:27   신경망 비중별 — V9: 0:0.08304 0.1:0.08338 0.2:0.08349 0.3:0.08394 0.4:0.08455 0.5:0.08396 0.6:0.08360 0.7:0.08320
+22:21:27   교차 선택: 새 {'앞': '새 0.2', '뒤': '새 0.4'} → 0.08439, V9 {'앞': 'V9 0.4', '뒤': 'V9 0.4'} → 0.08455
+22:21:27   >> [주] 혼합 candfr2 교차 − V9 교차: -0.00016 (-0.19%)  95% CI [-0.00100, +0.00068]  P(차이≤0)=0.650
+22:21:27   신경망 비중 0.2~0.6 평균: 새 0.08438 vs V9 0.08391 (+0.56%)
+22:21:27   top-20 적중 이동(m=0.4): 새로 맞힘 153 (그중 새 후보 5), 잃음 155, 순 -2
+22:21:27 == [독립 fold] XGBoost 단독: candfr2 0.08263 vs V9 xgbF16 0.08266
+22:21:27   >> [독립] xgb candfr2 − xgbF16: -0.00002 (-0.03%)  95% CI [-0.00102, +0.00097]  P(차이≤0)=0.525
+22:21:27   신경망 비중별 — 새: 0:0.08263 0.1:0.08286 0.2:0.08279 0.3:0.08225 0.4:0.08234 0.5:0.08234 0.6:0.08207 0.7:0.08184
+22:21:27   신경망 비중별 — V9: 0:0.08266 0.1:0.08327 0.2:0.08302 0.3:0.08245 0.4:0.08205 0.5:0.08182 0.6:0.08144 0.7:0.08139
+22:21:27   교차 선택: 새 {'앞': '새 0.2', '뒤': '새 0.1'} → 0.08263, V9 {'앞': 'V9 0.1', '뒤': 'V9 0.1'} → 0.08327
+22:21:27   >> [독립] 혼합 candfr2 교차 − V9 교차: -0.00063 (-0.76%)  95% CI [-0.00159, +0.00027]  P(차이≤0)=0.911
+22:21:27   신경망 비중 0.2~0.6 평균: 새 0.08236 vs V9 0.08216 (+0.25%)
+22:21:27   top-20 적중 이동(m=0.4): 새로 맞힘 171 (그중 새 후보 9), 잃음 158, 순 +13
+22:21:27 완료 (1422s)

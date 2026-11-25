@@ -1,0 +1,13 @@
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_exp14_freedom_feat.py:113: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  pos = torch.from_numpy(pd.Series(inv_np).groupby(inv_np).cumcount().to_numpy()).to(DEV)
+15:35:22   fold 3: xgbF 0.08257, rord 0.08277, coh 0.08277, cohrord 0.08196 (450s)
+15:42:53   fold 4: xgbF 0.08216, rord 0.08270, coh 0.08209, cohrord 0.08277 (450s)
+15:50:32   fold 5: xgbF 0.08060, rord 0.08040, coh 0.08027, cohrord 0.08040 (459s)
+15:50:32 == 독립 fold 3·4·5 (B1) Recall@20: xgbF 0.08178, rord 0.08196, coh 0.08171, cohrord 0.08171
+15:50:33   >> [순서·독립 fold] xgbF + rord − xgbF: +0.00018 (+0.22%)  95% CI [-0.00047, +0.00081]  P(차이≤0)=0.309
+15:50:33   >> [순서·독립 fold] xgbF + coh − xgbF: -0.00007 (-0.08%)  95% CI [-0.00068, +0.00054]  P(차이≤0)=0.590
+15:50:33   >> [순서·독립 fold] xgbF + cohrord − xgbF: -0.00007 (-0.08%)  95% CI [-0.00070, +0.00060]  P(차이≤0)=0.611
+15:50:33   >> [순서·fold 6개 합산] xgbF + rord − xgbF: +0.00024 (+0.29%)  95% CI [-0.00026, +0.00070]  P(차이≤0)=0.174
+15:50:33   >> [순서·fold 6개 합산] xgbF + coh − xgbF: +0.00035 (+0.43%)  95% CI [-0.00009, +0.00080]  P(차이≤0)=0.064
+15:50:33   >> [순서·fold 6개 합산] xgbF + cohrord − xgbF: +0.00009 (+0.11%)  95% CI [-0.00039, +0.00057]  P(차이≤0)=0.353
+15:50:33 완료 (1368s)

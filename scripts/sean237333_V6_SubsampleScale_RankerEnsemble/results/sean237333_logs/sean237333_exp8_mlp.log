@@ -1,0 +1,37 @@
+11:36:17 학습 13,243,303행 (A 유저 12,572명, 그중 검증 1,257명 1,287,336행) | feature 98개
+11:36:41     [mlp s42] step 730 (epoch 0.5) val logloss 0.012305
+11:36:42     [mlp s42] step 1460 (epoch 1.0) val logloss 0.012152
+11:36:43     [mlp s42] step 2190 (epoch 1.5) val logloss 0.012042
+11:36:44     [mlp s42] step 2920 (epoch 2.0) val logloss 0.012023
+11:36:45     [mlp s42] step 3650 (epoch 2.5) val logloss 0.012164
+11:36:46     [mlp s42] step 4380 (epoch 3.0) val logloss 0.012060
+11:36:47     [mlp s42] step 5110 (epoch 3.5) val logloss 0.011968
+11:36:48     [mlp s42] step 5840 (epoch 4.0) val logloss 0.012057
+11:36:49     [mlp s42] step 6570 (epoch 4.5) val logloss 0.011926
+11:36:50     [mlp s42] step 7300 (epoch 5.0) val logloss 0.011902
+11:36:51     [mlp s42] step 8030 (epoch 5.5) val logloss 0.012026
+11:36:52     [mlp s42] step 8760 (epoch 6.0) val logloss 0.011862
+11:36:53     [mlp s42] step 9490 (epoch 6.5) val logloss 0.011897
+11:36:54     [mlp s42] step 10220 (epoch 7.0) val logloss 0.011824
+11:36:55     [mlp s42] step 10950 (epoch 7.5) val logloss 0.011837
+11:36:56     [mlp s42] step 11680 (epoch 8.0) val logloss 0.011897
+11:36:57     [mlp s42] step 12410 (epoch 8.5) val logloss 0.011970
+11:36:57   [mlp] seed 42: A 내부 검증으로 10220 step 선택 (19s)
+11:37:12   [mlp] seed 42: A 전체 재학습 (14s)
+11:37:13     [mlp s43] step 730 (epoch 0.5) val logloss 0.012252
+11:37:14     [mlp s43] step 1460 (epoch 1.0) val logloss 0.012169
+11:37:15     [mlp s43] step 2190 (epoch 1.5) val logloss 0.012114
+11:37:16     [mlp s43] step 2920 (epoch 2.0) val logloss 0.012022
+11:37:17     [mlp s43] step 3650 (epoch 2.5) val logloss 0.012231
+11:37:18     [mlp s43] step 4380 (epoch 3.0) val logloss 0.011959
+11:37:19     [mlp s43] step 5110 (epoch 3.5) val logloss 0.011955
+11:37:20     [mlp s43] step 5840 (epoch 4.0) val logloss 0.011889
+11:37:21     [mlp s43] step 6570 (epoch 4.5) val logloss 0.011923
+11:37:22     [mlp s43] step 7300 (epoch 5.0) val logloss 0.011921
+11:37:23     [mlp s43] step 8030 (epoch 5.5) val logloss 0.011878
+11:37:24     [mlp s43] step 8760 (epoch 6.0) val logloss 0.011944
+11:37:25     [mlp s43] step 9490 (epoch 6.5) val logloss 0.012216
+11:37:27     [mlp s43] step 10220 (epoch 7.0) val logloss 0.011954
+11:37:27   [mlp] seed 43: A 내부 검증으로 8030 step 선택 (15s)
+11:37:38   [mlp] seed 43: A 전체 재학습 (11s)
+END mlp exit=0

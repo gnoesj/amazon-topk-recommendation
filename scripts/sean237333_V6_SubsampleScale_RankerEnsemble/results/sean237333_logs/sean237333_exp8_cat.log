@@ -1,0 +1,30 @@
+11:26:18 학습 13,243,303행 (A 유저 12,572명, 그중 검증 1,257명 1,287,336행) | feature 98개
+0:	learn: 0.5132226	test: 0.5130600	best: 0.5130600 (0)	total: 11.4s	remaining: 19h 4m 1s
+500:	learn: 0.0118052	test: 0.0118167	best: 0.0118167 (500)	total: 48.5s	remaining: 8m 52s
+1000:	learn: 0.0115833	test: 0.0117989	best: 0.0117989 (1000)	total: 1m 24s	remaining: 7m 1s
+1500:	learn: 0.0114027	test: 0.0117927	best: 0.0117924 (1495)	total: 2m	remaining: 6m 1s
+bestTest = 0.01179143599
+bestIteration = 1601
+Shrink model to first 1602 iterations.
+11:28:46   [cat] seed 42: A 내부 검증으로 트리 1602개 선택 (149s)
+0:	learn: 0.5134237	total: 87.5ms	remaining: 2m 20s
+500:	learn: 0.0117948	total: 40.8s	remaining: 1m 29s
+1000:	learn: 0.0115892	total: 1m 20s	remaining: 48.4s
+1500:	learn: 0.0114211	total: 2m	remaining: 8.11s
+1601:	learn: 0.0113888	total: 2m 8s	remaining: 0us
+11:31:04   [cat] seed 42: A 전체 재학습 (138s)
+0:	learn: 0.5165086	test: 0.5162402	best: 0.5162402 (0)	total: 72.9ms	remaining: 7m 17s
+500:	learn: 0.0118127	test: 0.0118230	best: 0.0118229 (499)	total: 37.3s	remaining: 6m 48s
+1000:	learn: 0.0115822	test: 0.0117889	best: 0.0117888 (999)	total: 1m 13s	remaining: 6m 6s
+1500:	learn: 0.0113915	test: 0.0117797	best: 0.0117796 (1499)	total: 1m 49s	remaining: 5m 28s
+bestTest = 0.01177206307
+bestIteration = 1822
+Shrink model to first 1823 iterations.
+11:33:38   [cat] seed 43: A 내부 검증으로 트리 1823개 선택 (153s)
+0:	learn: 0.5159157	total: 93.6ms	remaining: 2m 50s
+500:	learn: 0.0117957	total: 41.5s	remaining: 1m 49s
+1000:	learn: 0.0115747	total: 1m 20s	remaining: 1m 6s
+1500:	learn: 0.0114027	total: 2m	remaining: 25.8s
+1822:	learn: 0.0113002	total: 2m 25s	remaining: 0us
+11:36:09   [cat] seed 43: A 전체 재학습 (151s)
+END cat exit=0

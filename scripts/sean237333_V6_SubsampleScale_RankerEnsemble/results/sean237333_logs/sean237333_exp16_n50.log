@@ -1,0 +1,13 @@
+00:02:24   학습 행렬 37,409,440행 x 102열 (158s)
+00:05:59   seed 42 학습 (214s)
+00:09:28   seed 43 학습 (209s)
+00:12:55   seed 44 학습 (207s)
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_exp14_freedom_feat.py:113: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  pos = torch.from_numpy(pd.Series(inv_np).groupby(inv_np).cumcount().to_numpy()).to(DEV)
+00:13:36   fold 42: 새 후보 14.5개/유저 | 새 후보 포함 0.08196 vs 실험 14 0.08175
+00:14:16   fold 1: 새 후보 14.5개/유저 | 새 후보 포함 0.08399 vs 실험 14 0.08311
+00:14:55   fold 2: 새 후보 14.3개/유저 | 새 후보 포함 0.08263 vs 실험 14 0.08189
+00:14:55 == 3-fold: FREEDOM 후보 top50 추가 0.08286 vs 실험 14 0.08225
+00:14:55   top-20 적중 변화: 새로 맞힘 199 (그중 새 후보 48), 잃음 172, 순 +27
+00:14:55   >> FREEDOM 후보 top50 − 실험 14 xgbF: +0.00061 (+0.74%)  95% CI [-0.00023, +0.00149]  P(차이≤0)=0.076
+00:14:55 완료 (912s)

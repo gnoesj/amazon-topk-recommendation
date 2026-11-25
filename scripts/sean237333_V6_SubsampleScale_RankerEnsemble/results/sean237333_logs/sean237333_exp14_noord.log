@@ -1,0 +1,22 @@
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_freedom.py:59: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\Context.cpp:767.)
+  Adj = torch.sparse_coo_tensor(torch.stack([rows, idx.reshape(-1)]), vals, Sim.shape).coalesce()
+17:37:48   상품 그래프 생성 (1s)
+17:37:49   feature 93개 + 새 3개 (순서 feature 제외)
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_exp14_freedom_feat.py:113: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  pos = torch.from_numpy(pd.Series(inv_np).groupby(inv_np).cumcount().to_numpy()).to(DEV)
+17:41:50   [noord] 학습 행렬 35,483,978행 x 96열 (241s)
+17:45:14   [noord] seed 42 학습 (204s)
+17:48:34   [noord] seed 43 학습 (199s)
+17:51:54   [noord] seed 44 학습 (200s)
+17:51:54   [noord] gain 상위 10: fr_rank(1022), s_ease(464), fr_rpct(256), s_gfcf(182), r_rp3(94), s_trs(74), r_knn(67), mx_st(60), s_rp3(58), r_mx_st(44)
+17:55:10   [noord_base] 학습 행렬 35,483,978행 x 93열 (195s)
+17:58:32   [noord_base] seed 42 학습 (202s)
+18:01:51   [noord_base] seed 43 학습 (199s)
+18:05:10   [noord_base] seed 44 학습 (200s)
+18:05:11   [noord_base] gain 상위 10: s_ease(502), s_gfcf(336), z_bpr(219), s_rp3(168), z_vae(142), mx_st(127), r_bpr(116), r_rp3(106), r_mx_st(89), s_ials(89)
+18:06:30   fold 42: 새 feature 0.07255 | 기준(실험 9) 0.07194
+18:07:47   fold 1: 새 feature 0.07329 | 기준(실험 9) 0.07038
+18:09:04   fold 2: 새 feature 0.07316 | 기준(실험 9) 0.07133
+18:09:04 == 3-fold (순서 feature 제외): + FREEDOM feature 0.07300 vs 기준 0.07122
+18:09:05   >> + FREEDOM feature − 기준 (순서 feature 제외): +0.00178 (+2.50%)  95% CI [+0.00061, +0.00297]  P(차이≤0)=0.002
+18:09:05 완료 (1879s)

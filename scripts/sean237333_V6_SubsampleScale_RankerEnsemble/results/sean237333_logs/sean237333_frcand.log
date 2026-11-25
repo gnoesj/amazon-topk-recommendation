@@ -1,0 +1,192 @@
+23:15:07 기존 후보 23,329,450행 (2s)
+23:15:08 FREEDOM 새 후보: 상위 50 중 14.5개/유저, 상위 100 중 38.5개/유저
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\features.py:97: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  T = sp.csr_matrix(np.stack([text.str.contains(p, regex=True).to_numpy() for p in tags.values()], 1)
+23:15:12   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+23:15:15   EASE 완료 (4s), BPR-MF 학습 중…
+23:15:21   BPR-MF 완료 (11s)
+23:15:28   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (17s)
+23:15:28   Ordering 이웃 행렬 완료 (18s)
+23:15:29   FeatureBuilder 준비 완료 (18s)
+23:15:39   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (10s)
+23:17:13   V3 Mult-VAE 학습 완료 (94s, 200 epochs)
+23:17:13 FeatureBuilderV3 준비 (122s)
+23:17:16     build   1024/36043  (3s)
+23:17:30     build   6144/36043  (17s)
+23:17:44     build  11264/36043  (31s)
+23:17:58     build  16384/36043  (45s)
+23:18:11     build  21504/36043  (58s)
+23:18:25     build  26624/36043  (72s)
+23:18:39     build  31744/36043  (86s)
+23:18:51     build  36043/36043  (98s)
+23:18:54 재현성 검사 (324,437행): 최대 오차/표준편차 상위 8 — s_ials=9.77e-05, s_rp3=0.00e+00, s_bpr=0.00e+00, s_ease=0.00e+00, s_lsa=0.00e+00, s_st=0.00e+00, s_gfcf=0.00e+00, s_uknn=0.00e+00
+23:18:54   오차/표준편차 > 1e-3 인 feature 0개 / 56개
+23:18:54 저장: sean237333_FRc_o42.pkl 1,389,211행 (유저당 38.5개), 정답 1,257개 (230s)
+23:19:00 기존 후보 23,302,498행 (2s)
+23:19:02 FREEDOM 새 후보: 상위 50 중 14.5개/유저, 상위 100 중 38.6개/유저
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\features.py:97: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  T = sp.csr_matrix(np.stack([text.str.contains(p, regex=True).to_numpy() for p in tags.values()], 1)
+23:19:05   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+23:19:08   EASE 완료 (4s), BPR-MF 학습 중…
+23:19:14   BPR-MF 완료 (10s)
+23:19:21   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (16s)
+23:19:21   Ordering 이웃 행렬 완료 (17s)
+23:19:22   FeatureBuilder 준비 완료 (18s)
+23:19:32   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (10s)
+23:21:06   V3 Mult-VAE 학습 완료 (94s, 200 epochs)
+23:21:06 FeatureBuilderV3 준비 (122s)
+23:21:09     build   1024/36043  (3s)
+23:21:23     build   6144/36043  (17s)
+23:21:36     build  11264/36043  (31s)
+23:21:50     build  16384/36043  (44s)
+23:22:04     build  21504/36043  (58s)
+23:22:18     build  26624/36043  (72s)
+23:22:31     build  31744/36043  (86s)
+23:22:43     build  36043/36043  (97s)
+23:22:47 재현성 검사 (324,152행): 최대 오차/표준편차 상위 8 — s_ials=9.10e-05, s_rp3=0.00e+00, s_bpr=0.00e+00, s_ease=0.00e+00, s_lsa=0.00e+00, s_st=0.00e+00, s_gfcf=0.00e+00, s_uknn=0.00e+00
+23:22:47   오차/표준편차 > 1e-3 인 feature 0개 / 56개
+23:22:47 저장: sean237333_FRc_o1.pkl 1,390,453행 (유저당 38.6개), 정답 1,291개 (229s)
+23:22:53 기존 후보 23,324,091행 (2s)
+23:22:54 FREEDOM 새 후보: 상위 50 중 14.4개/유저, 상위 100 중 38.4개/유저
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\features.py:97: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  T = sp.csr_matrix(np.stack([text.str.contains(p, regex=True).to_numpy() for p in tags.values()], 1)
+23:22:57   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+23:23:01   EASE 완료 (4s), BPR-MF 학습 중…
+23:23:07   BPR-MF 완료 (10s)
+23:23:13   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (17s)
+23:23:14   Ordering 이웃 행렬 완료 (17s)
+23:23:14   FeatureBuilder 준비 완료 (18s)
+23:23:24   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (10s)
+23:24:58   V3 Mult-VAE 학습 완료 (94s, 200 epochs)
+23:24:58 FeatureBuilderV3 준비 (122s)
+23:25:01     build   1024/36043  (3s)
+23:25:16     build   6144/36043  (18s)
+23:25:29     build  11264/36043  (31s)
+23:25:43     build  16384/36043  (45s)
+23:25:57     build  21504/36043  (59s)
+23:26:11     build  26624/36043  (73s)
+23:26:24     build  31744/36043  (86s)
+23:26:36     build  36043/36043  (98s)
+23:26:40 재현성 검사 (323,995행): 최대 오차/표준편차 상위 8 — s_ials=1.25e-04, s_rp3=0.00e+00, s_bpr=0.00e+00, s_ease=0.00e+00, s_lsa=0.00e+00, s_st=0.00e+00, s_gfcf=0.00e+00, s_uknn=0.00e+00
+23:26:40   오차/표준편차 > 1e-3 인 feature 0개 / 56개
+23:26:40 저장: sean237333_FRc_o2.pkl 1,384,920행 (유저당 38.4개), 정답 1,252개 (230s)
+23:26:47 기존 후보 23,325,274행 (4s)
+23:26:48 FREEDOM 새 후보: 상위 50 중 14.4개/유저, 상위 100 중 38.5개/유저
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\features.py:97: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  T = sp.csr_matrix(np.stack([text.str.contains(p, regex=True).to_numpy() for p in tags.values()], 1)
+23:26:51   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+23:26:55   EASE 완료 (4s), BPR-MF 학습 중…
+23:27:01   BPR-MF 완료 (10s)
+23:27:07   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (16s)
+23:27:08   Ordering 이웃 행렬 완료 (17s)
+23:27:08   FeatureBuilder 준비 완료 (18s)
+23:27:19   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (11s)
+23:28:53   V3 Mult-VAE 학습 완료 (94s, 200 epochs)
+23:28:53 FeatureBuilderV3 준비 (123s)
+23:28:56     build   1024/36043  (3s)
+23:29:11     build   6144/36043  (18s)
+23:29:25     build  11264/36043  (31s)
+23:29:39     build  16384/36043  (46s)
+23:29:53     build  21504/36043  (60s)
+23:30:07     build  26624/36043  (74s)
+23:30:22     build  31744/36043  (88s)
+23:30:34     build  36043/36043  (100s)
+23:30:37 재현성 검사 (323,591행): 최대 오차/표준편차 상위 8 — s_ials=1.02e-04, s_rp3=0.00e+00, s_bpr=0.00e+00, s_ease=0.00e+00, s_lsa=0.00e+00, s_st=0.00e+00, s_gfcf=0.00e+00, s_uknn=0.00e+00
+23:30:37   오차/표준편차 > 1e-3 인 feature 0개 / 56개
+23:30:37 저장: sean237333_FRc_o3.pkl 1,389,132행 (유저당 38.5개), 정답 1,286개 (234s)
+23:30:43 기존 후보 23,316,801행 (3s)
+23:30:45 FREEDOM 새 후보: 상위 50 중 14.5개/유저, 상위 100 중 38.6개/유저
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\features.py:97: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  T = sp.csr_matrix(np.stack([text.str.contains(p, regex=True).to_numpy() for p in tags.values()], 1)
+23:30:48   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+23:30:52   EASE 완료 (4s), BPR-MF 학습 중…
+23:30:57   BPR-MF 완료 (10s)
+23:31:04   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (16s)
+23:31:04   Ordering 이웃 행렬 완료 (17s)
+23:31:05   FeatureBuilder 준비 완료 (17s)
+23:31:16   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (11s)
+23:32:50   V3 Mult-VAE 학습 완료 (94s, 200 epochs)
+23:32:50 FeatureBuilderV3 준비 (122s)
+23:32:52     build   1024/36043  (3s)
+23:33:07     build   6144/36043  (17s)
+23:33:21     build  11264/36043  (32s)
+23:33:35     build  16384/36043  (46s)
+23:33:49     build  21504/36043  (60s)
+23:34:04     build  26624/36043  (74s)
+23:34:18     build  31744/36043  (89s)
+23:34:30     build  36043/36043  (101s)
+23:34:34 재현성 검사 (324,193행): 최대 오차/표준편차 상위 8 — s_ials=2.73e-04, s_rp3=0.00e+00, s_bpr=0.00e+00, s_ease=0.00e+00, s_lsa=0.00e+00, s_st=0.00e+00, s_gfcf=0.00e+00, s_uknn=0.00e+00
+23:34:34   오차/표준편차 > 1e-3 인 feature 0개 / 56개
+23:34:34 저장: sean237333_FRc_o4.pkl 1,391,496행 (유저당 38.6개), 정답 1,297개 (233s)
+23:34:40 기존 후보 23,291,858행 (2s)
+23:34:42 FREEDOM 새 후보: 상위 50 중 14.4개/유저, 상위 100 중 38.4개/유저
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\features.py:97: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  T = sp.csr_matrix(np.stack([text.str.contains(p, regex=True).to_numpy() for p in tags.values()], 1)
+23:34:45   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+23:34:49   EASE 완료 (5s), BPR-MF 학습 중…
+23:34:54   BPR-MF 완료 (10s)
+23:35:01   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (17s)
+23:35:02   Ordering 이웃 행렬 완료 (18s)
+23:35:02   FeatureBuilder 준비 완료 (18s)
+23:35:14   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (12s)
+23:36:48   V3 Mult-VAE 학습 완료 (94s, 200 epochs)
+23:36:48 FeatureBuilderV3 준비 (124s)
+23:36:51     build   1024/36043  (3s)
+23:37:06     build   6144/36043  (18s)
+23:37:21     build  11264/36043  (33s)
+23:37:35     build  16384/36043  (47s)
+23:37:50     build  21504/36043  (62s)
+23:38:04     build  26624/36043  (76s)
+23:38:18     build  31744/36043  (90s)
+23:38:30     build  36043/36043  (102s)
+23:38:35 재현성 검사 (323,459행): 최대 오차/표준편차 상위 8 — s_ials=2.30e-04, s_rp3=0.00e+00, s_bpr=0.00e+00, s_ease=0.00e+00, s_lsa=0.00e+00, s_st=0.00e+00, s_gfcf=0.00e+00, s_uknn=0.00e+00
+23:38:35   오차/표준편차 > 1e-3 인 feature 0개 / 56개
+23:38:35 저장: sean237333_FRc_o5.pkl 1,385,054행 (유저당 38.4개), 정답 1,273개 (238s)
+23:38:44 기존 후보 23,326,858행 (4s)
+23:38:46 FREEDOM 새 후보: 상위 50 중 14.4개/유저, 상위 100 중 38.5개/유저
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\features.py:97: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  T = sp.csr_matrix(np.stack([text.str.contains(p, regex=True).to_numpy() for p in tags.values()], 1)
+23:38:49   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+23:38:53   EASE 완료 (5s), BPR-MF 학습 중…
+23:38:59   BPR-MF 완료 (11s)
+23:39:05   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (17s)
+23:39:06   Ordering 이웃 행렬 완료 (18s)
+23:39:07   FeatureBuilder 준비 완료 (19s)
+23:39:18   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (11s)
+23:40:52   V3 Mult-VAE 학습 완료 (94s, 200 epochs)
+23:40:52 FeatureBuilderV3 준비 (124s)
+23:40:54     build   1024/36043  (3s)
+23:41:09     build   6144/36043  (17s)
+23:41:23     build  11264/36043  (31s)
+23:41:37     build  16384/36043  (45s)
+23:41:51     build  21504/36043  (59s)
+23:42:04     build  26624/36043  (73s)
+23:42:18     build  31744/36043  (87s)
+23:42:30     build  36043/36043  (99s)
+23:42:35 재현성 검사 (324,364행): 최대 오차/표준편차 상위 8 — s_ials=1.28e-04, s_rp3=0.00e+00, s_bpr=0.00e+00, s_ease=0.00e+00, s_lsa=0.00e+00, s_st=0.00e+00, s_gfcf=0.00e+00, s_uknn=0.00e+00
+23:42:35   오차/표준편차 > 1e-3 인 feature 0개 / 56개
+23:42:35 저장: sean237333_FRc_o6.pkl 1,386,866행 (유저당 38.5개), 정답 1,241개 (235s)
+23:42:42 기존 후보 23,323,405행 (3s)
+23:42:44 FREEDOM 새 후보: 상위 50 중 14.5개/유저, 상위 100 중 38.6개/유저
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\features.py:97: UserWarning: This pattern is interpreted as a regular expression, and has match groups. To actually get the groups, use str.extract.
+  T = sp.csr_matrix(np.stack([text.str.contains(p, regex=True).to_numpy() for p in tags.values()], 1)
+23:42:47   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+23:42:50   EASE 완료 (4s), BPR-MF 학습 중…
+23:42:56   BPR-MF 완료 (10s)
+23:43:02   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (16s)
+23:43:03   Ordering 이웃 행렬 완료 (17s)
+23:43:04   FeatureBuilder 준비 완료 (18s)
+23:43:15   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (11s)
+23:44:49   V3 Mult-VAE 학습 완료 (94s, 200 epochs)
+23:44:49 FeatureBuilderV3 준비 (123s)
+23:44:51     build   1024/36043  (3s)
+23:45:06     build   6144/36043  (17s)
+23:45:21     build  11264/36043  (32s)
+23:45:35     build  16384/36043  (46s)
+23:45:49     build  21504/36043  (60s)
+23:46:02     build  26624/36043  (74s)
+23:46:16     build  31744/36043  (88s)
+23:46:28     build  36043/36043  (100s)
+23:46:32 재현성 검사 (324,074행): 최대 오차/표준편차 상위 8 — s_ials=9.91e-05, s_rp3=0.00e+00, s_bpr=0.00e+00, s_ease=0.00e+00, s_lsa=0.00e+00, s_st=0.00e+00, s_gfcf=0.00e+00, s_uknn=0.00e+00
+23:46:32   오차/표준편차 > 1e-3 인 feature 0개 / 56개
+23:46:32 저장: sean237333_FRc_o7.pkl 1,389,527행 (유저당 38.6개), 정답 1,343개 (233s)

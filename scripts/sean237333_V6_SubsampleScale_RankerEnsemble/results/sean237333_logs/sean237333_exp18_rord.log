@@ -1,0 +1,15 @@
+14:31:41 이웃 일관성·FREEDOM 임베딩 준비 (5s)
+14:31:41 feature 98개 + FREEDOM 3개 + 새 순서 feature 4개 (rord)
+C:\Users\User\클로드\3-2\데이터사이언스\DataMining_TeamProject\scripts\sean237333_V6_SubsampleScale_RankerEnsemble\sean237333_exp14_freedom_feat.py:113: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\utils\tensor_numpy.cpp:219.)
+  pos = torch.from_numpy(pd.Series(inv_np).groupby(inv_np).cumcount().to_numpy()).to(DEV)
+14:35:25   학습 행렬 35,483,978행 x 105열 (224s)
+14:39:03   seed 42 학습 (217s)
+14:42:35   seed 43 학습 (212s)
+14:46:11   seed 44 학습 (216s)
+14:46:12   새 feature gain 순위: r_ord_w30 21위, z_ord_w30 49위, r_ord_cnt3 42위, z_ord_cnt3 11위 (전체 105개)
+14:47:19   fold 42: 새 순서 feature 0.08162 vs 실험 14 xgbF 0.08175
+14:48:28   fold 1: 새 순서 feature 0.08358 vs 실험 14 xgbF 0.08311
+14:49:35   fold 2: 새 순서 feature 0.08243 vs 실험 14 xgbF 0.08189
+14:49:35 == 3-fold: +rord 0.08254 vs 실험 14 xgbF 0.08225
+14:49:35   >> [순서] xgbF + rord − xgbF (실험 14): +0.00029 (+0.36%)  95% CI [-0.00041, +0.00100]  P(차이≤0)=0.207
+14:49:35 완료 (1079s)
