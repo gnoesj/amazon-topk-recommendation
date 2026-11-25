@@ -1,0 +1,10 @@
+
+===== 2026-11-25 16:48:00 mix 시작
+16:48:04 신경망 비중 0.5, test top-20 중 기존 주요 출처(rp3·ease·순서) 밖 10.49% → kwonyeonghun_V13_frrcand_mlp0.5_w0.5
+16:48:04 스모크: 600명 추천 저장 (형식 검사 생략) → C:\Users\dksdi\dm_work\gnoesj\outputs\V13_smoke\smoke_submission.csv
+16:48:04 끝 (0s)
+
+===== 2026-11-25 16:48:47 mix 시작
+16:48:52 신경망 비중 0.5, test top-20 중 기존 주요 출처(rp3·ease·순서) 밖 10.49% → kwonyeonghun_V13_frrcand_mlp0.5_w0.5
+16:48:52 스모크: 600명 추천 저장 (형식 검사 생략) → C:\Users\dksdi\dm_work\gnoesj\outputs\V13_smoke\smoke_submission.csv
+16:48:52 끝 (1s)

@@ -1,0 +1,20 @@
+V13 스모크 테스트 — 결과 폴더 C:\Users\dksdi\dm_work\gnoesj\outputs\V13_smoke
+16:40:44 ▶ check_env 시작 (로그: C:\Users\dksdi\dm_work\gnoesj\outputs\V13_smoke\logs\check_env.log)
+16:41:05 ✔ check_env 완료 (0.4분)
+16:41:05 ▶ prep_embeddings 시작 (로그: C:\Users\dksdi\dm_work\gnoesj\outputs\V13_smoke\logs\prep_embeddings.log)
+16:41:10 ✔ prep_embeddings 완료 (0.1분)
+16:41:10 ▶ build_gate 시작 (로그: C:\Users\dksdi\dm_work\gnoesj\outputs\V13_smoke\logs\build_gate.log)
+16:43:55 ✔ build_gate 완료 (2.7분)
+16:43:55 ▶ gate 시작 (로그: C:\Users\dksdi\dm_work\gnoesj\outputs\V13_smoke\logs\gate.log)
+16:44:22 ✔ gate 완료 (0.5분)
+   확인 실험: v12 0.05732 → v13 0.05945 (+3.70%), 기준 +0.6% → 통과
+16:44:22 ▶ build_rest 시작 (로그: C:\Users\dksdi\dm_work\gnoesj\outputs\V13_smoke\logs\build_rest.log)
+16:47:03 ✔ build_rest 완료 (2.7분)
+16:47:03 ▶ local 시작 (로그: C:\Users\dksdi\dm_work\gnoesj\outputs\V13_smoke\logs\local.log)
+16:47:34 ✔ local 완료 (0.5분)
+   로컬 교차: v12 0.06369 → v13 0.07431, go=True, 신경망 비중 0.5
+16:47:34 ▶ final 시작 (로그: C:\Users\dksdi\dm_work\gnoesj\outputs\V13_smoke\logs\final.log)
+16:48:00 ✔ final 완료 (0.4분)
+16:48:00 ▶ mix 시작 (로그: C:\Users\dksdi\dm_work\gnoesj\outputs\V13_smoke\logs\mix.log)
+16:48:04 ✔ mix 완료 (0.1분)
+16:48:04 전체 완료 (0.1시간)

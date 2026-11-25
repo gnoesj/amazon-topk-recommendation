@@ -1,0 +1,23 @@
+
+===== 2026-11-25 16:40:44 check_env 시작
+Python 3.13.12
+  numpy                  2.5.4
+  pandas                 2.3.3
+  scipy                  1.18.1
+  sklearn                1.9.1
+  torch                  2.11.0+cu128
+  xgboost                3.4.1
+  lightgbm               4.7.0
+  sentence_transformers  6.3.0
+  transformers           5.23.0
+GPU: NVIDIA GeForce RTX 5060 Ti, 17.1GB, torch CUDA 12.8
+RAM: 33.9GB
+저장소: C:\Users\dksdi\dm_work\gnoesj
+  outputs: C:\Users\dksdi\dm_work\gnoesj\outputs, 디스크 여유 338GB
+데이터: C:\Users\dksdi\OneDrive\바탕 화면\Kwon\학교관련\datamining_team\data\ssu-data-science-amazon-top-k-recommendation
+  train.csv                있음
+  test.csv                 있음
+  item_meta.jsonl          있음
+  train_reviews.jsonl      있음
+  sample_submission.csv    있음
+[통과] 실행 환경 점검 완료

@@ -1,0 +1,33 @@
+
+===== 2026-11-25 16:41:10 build_gate 시작
+  T = sp.csr_matrix(np.stack([text.str.contains(p, regex=True).to_numpy() for p in tags.values()], 1)
+16:41:32 o42: FREEDOM 2 에폭 + FREEDOM-R 2 에폭 (14s)
+16:41:37   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+16:41:43   EASE 완료 (6s), BPR-MF 학습 중…
+16:41:51   BPR-MF 완료 (15s)
+16:42:01   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (25s)
+16:42:02   Ordering 이웃 행렬 완료 (26s)
+16:42:03   FeatureBuilder 준비 완료 (26s)
+16:42:27   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (25s)
+16:42:32   V3 Mult-VAE 학습 완료 (5s, 3 epochs)
+16:42:34     build    600/600  (2s)
+16:42:35 o42: 391,280행, 유저당 652개 (V10 출처 밖 L3AE-Qwen 10.0개, FREEDOM-R 출처로만 14.7개; 정답: 전체 후보 안 277, FREEDOM-R 출처로만 5) — 생성 81s
+16:42:39 o42: 저장 (85s) | 누적 1분, 여유 디스크 331GB
+16:42:51 o1: FREEDOM 2 에폭 + FREEDOM-R 2 에폭 (12s)
+16:42:56   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+16:43:01   EASE 완료 (6s), BPR-MF 학습 중…
+16:43:10   BPR-MF 완료 (15s)
+16:43:20   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (25s)
+16:43:21   Ordering 이웃 행렬 완료 (26s)
+16:43:21   FeatureBuilder 준비 완료 (26s)
+16:43:43   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (22s)
+16:43:48   V3 Mult-VAE 학습 완료 (4s, 3 epochs)
+16:43:50     build    600/600  (2s)
+16:43:51 o1: 390,309행, 유저당 651개 (V10 출처 밖 L3AE-Qwen 9.9개, FREEDOM-R 출처로만 14.6개; 정답: 전체 후보 안 266, FREEDOM-R 출처로만 2) — 생성 72s
+16:43:54 o1: 저장 (75s) | 누적 3분, 여유 디스크 337GB
+16:43:54 끝 (3분)
+
+===== 2026-11-25 16:48:19 build_gate 시작
+16:48:24 o42: 이미 있음
+16:48:24 o1: 이미 있음
+16:48:24 끝 (0분)
