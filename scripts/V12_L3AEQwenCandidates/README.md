@@ -211,6 +211,38 @@ V11(`scripts/V11_TeamEnsemble_RRF/`)과 같은 순위 역수 결합입니다.
 - w1 결합은 v3에서 유저당 2.08개, V12에서 2.24개를 바꿨습니다.
 - v3 제출 파일(`1120_1839_zobbo0408_interacted_ranker_v3.csv`)은 박준영 님 결과물이라 이 저장소 폴더에 넣지 않았습니다.
 
+### 6-2. 팀 시스템을 더 섞기 — 효과 없음 (`ens_team.py`, `results/V13_ens_team.log`)
+
+11/22에 팀원에게서 두 파일을 더 받았습니다. 리더보드 점수는 각자 브랜치의 커밋 기록에서 확인했습니다.
+- 박준영 님 v4 `1122_0054_zobbo0408_interacted_ranker_v4.csv`: **0.08463** (v3 기반 + 순서 후보, RecVAE, 이미지 FREEDOM, LambdaRank)
+- 최상윤 님 V10 `1122_0039_sean237333_V10_sys3_all_mlpXall0.4_w0.5.csv`: **0.08466**
+- 형식 검사는 둘 다 통과했습니다(36,043명, 유저당 서로 다른 20개, 이미 산 상품 0개). 팀원 결과물이라 이 폴더에는 넣지 않았습니다.
+
+| 상위 20 겹침 (유저당) | v3 | v4 | 최상윤 V10 |
+|---|---|---|---|
+| V12 | 15.68 | 15.71 | 16.11 |
+| v3 | — | **17.35** (같은 계열) | 16.15 |
+| v4 | | — | 15.95 |
+
+`ens_team.py`는 `ens12.py`를 짝 여러 개로 일반화한 것입니다. 점수 = w12/(60 + V12 순위) + Σ w_s/(60 + 짝 s의 순위)
+
+| 파일 (`results/`) | 가중치 | 최고(0.08567)와 다른 상품 | 리더보드 |
+|---|---|---|---|
+| `1122_0109_kwonyeonghun_V13_team_v3sean_rrf60.csv` | V12 1, v3 1, 최상윤 1 (= 최고 조합 + 최상윤) | 유저당 1.41개 | 0.08560 (−0.00007) |
+| `1122_0109_kwonyeonghun_V13_team_fam3_rrf60.csv` | V12 1, v3 0.5, v4 0.5, 최상윤 1 (계열마다 1표) | 1.56개 | 0.08556 (−0.00011) |
+| `1122_0109_kwonyeonghun_V13_team_all4_rrf60.csv` | 넷 다 1 | 1.43개 | (미제출) |
+| `1122_0114_kwonyeonghun_V13_team_best_sean_rrf60.csv` | 최고 앙상블 목록 1 : 최상윤 1 | 1.60개 | (미제출) |
+
+**해석**
+- **바뀐 자리의 적중률이 사실상 같았습니다.** v3sean은 최고 조합에서 약 5.1만 자리를 바꿨는데, 순효과는 적중 약 −11개였습니다(test 정답 약 15.3만 개 기준).
+- 세 번째 짝은 V12와 v3가 **엇갈리는 자리의 순서만** 바꿉니다. 둘 다 고른 상품은 그대로 위에 남습니다. 그 엇갈리는 자리는 원래 맞히기 어려운 곳이라, 최상윤 V10(최고 조합보다 1.2% 약함)의 판단이 더 낫지 않았습니다.
+- fam3가 더 낮은 것은 v3 자리의 절반을 더 약하고 v3와 비슷한 v4로 바꿨기 때문으로 봅니다.
+- **결론**
+  - 앙상블 이득은 비슷한 강도의 독립 시스템 두 개에서 대부분 나왔습니다.
+  - 세 번째 짝이 보탬이 되려면 두 시스템을 섞은 결과(0.08567)만큼 강해야 합니다.
+  - all4와 best_sean은 같은 이유로 제출하지 않았습니다.
+- 파일 이름의 "V13"은 만들 때 붙인 이름이고, 번호 버전은 아닙니다.
+
 ## 7. 한계와 주의
 
 - **c50·c100 차이:** 확인 실험에서 둘의 차이는 잡음 범위입니다. 상위 100을 고른 근거는 미리 정한 갈래 중 기준을 넘은 쪽이라는 것뿐이고, 50~100 사이 최적값은 모릅니다.
@@ -232,13 +264,14 @@ V11(`scripts/V11_TeamEnsemble_RRF/`)과 같은 순위 역수 결합입니다.
 | `l3cand.py` | [V12] 후보 생성기 + l3q_100 출처, FREEDOM·L3AE 특징, 해시 표본 |
 | `v12_build.py`, `v12_local.py`, `final12.py`, `mix12.py`, `run12.sh` | 전체 파이프라인 (4절) |
 | `ens12.py` | V12 + v3 팀 앙상블 (6절) |
+| `ens_team.py` | 팀 시스템 여러 개 앙상블 (6-2절) |
 | `watchdog_95.ps1` | RAM·디스크 95% 감시 (4-3) |
 | `freedom.py`, `freedom_feats.py`, `final10.py` | V10·V11 코드 (FREEDOM 특징 계산 함수, XGBoost 학습 스트림을 가져다 씀) |
 | `multifold.py`, `ranker.py`, `nn_ranker.py`, `features.py`, `gpu.py`, `ease.py`, `gnoesj_base/` | V10과 동일 (`ranker.py`만 반쪽 파일 처리 2줄 수정) |
 | `analysis/data_facts.py`, `analysis/newcand_precision.py` | 데이터 사실, 새 후보 정밀도 (0절) |
 | `analysis/sideease_check.py`, `analysis/l3_gate.py`, `analysis/emb_check.py` | L3AE·임베딩 설계 근거 (2절) |
 | `analysis/l3cand_gate.py` | 후보 추가 확인 실험 (3절) |
-| `results/` | 제출 파일 4개, 실행 기록, 결정(`V12_decision.json`) |
+| `results/` | 제출 파일 8개(V12 단독, V12+v3 3개, 팀 시스템 더 섞기 4개), 실행 기록, 결정(`V12_decision.json`) |
 
 ## 9. 재현 방법
 
@@ -252,6 +285,7 @@ python scripts/V12_L3AEQwenCandidates/analysis/newcand_precision.py   # 0절
 python scripts/V12_L3AEQwenCandidates/analysis/l3cand_gate.py         # 3절 (약 40분)
 bash   scripts/V12_L3AEQwenCandidates/run12.sh                        # 전체 (약 12시간)
 python scripts/V12_L3AEQwenCandidates/ens12.py <v3 제출 CSV>          # 팀 앙상블
+python scripts/V12_L3AEQwenCandidates/ens_team.py v3sean 1 <v3 CSV>:1 <최상윤 V10 CSV>:1   # 6-2절 (V12 순위 캐시 후 수 초)
 ```
 
 | 단계 | 시간 (RTX 5060 Ti 16GB, RAM 31.6GB, 실측) |
