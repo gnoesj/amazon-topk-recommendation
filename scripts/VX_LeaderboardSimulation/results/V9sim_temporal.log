@@ -1,0 +1,119 @@
+01:10:21 [run_temporal] start sim_features.py --deploy --mode temporal
+01:10:24 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti) | kwonyeonghun_F9T_d.pkl: 보이는 이력 492,171건, 숨긴 정답 123,771건 (숨긴/보이는 0.251)
+  T = sp.csr_matrix(np.stack([text.str.contains(p, regex=True).to_numpy() for p in tags.values()], 1)
+01:10:27   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+01:10:31   EASE 완료 (5s), BPR-MF 학습 중…
+01:10:38   BPR-MF 완료 (13s)
+01:10:46   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (21s)
+01:10:47   Ordering 이웃 행렬 완료 (22s)
+01:10:48   FeatureBuilder 준비 완료 (22s)
+01:11:05   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (17s)
+01:14:07   V3 Mult-VAE 학습 완료 (182s, 200 epochs)
+01:14:10     build   1024/36043  (3s)
+01:14:27     build   6144/36043  (20s)
+01:14:45     build  11264/36043  (38s)
+01:15:01     build  16384/36043  (54s)
+01:15:17     build  21504/36043  (70s)
+01:15:34     build  26624/36043  (87s)
+01:15:51     build  31744/36043  (104s)
+01:16:05     build  36043/36043  (118s)
+01:16:15 저장: kwonyeonghun_F9T_d.pkl  23,436,008행 x 60열, 유저당 650개, 후보 안 정답 27,266 / 123,771 (351s)
+01:16:16 [run_temporal] end exit=0
+01:16:16 [run_temporal] start sim_features.py --inner 1 --ratio 0.1 --mode temporal
+01:16:19 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti) | kwonyeonghun_F9T_d_r10_i1.pkl: 보이는 이력 445,394건, 숨긴 정답 46,777건 (숨긴/보이는 0.105)
+  T = sp.csr_matrix(np.stack([text.str.contains(p, regex=True).to_numpy() for p in tags.values()], 1)
+01:16:22   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+01:16:27   EASE 완료 (5s), BPR-MF 학습 중…
+01:16:34   BPR-MF 완료 (13s)
+01:16:43   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (21s)
+01:16:43   Ordering 이웃 행렬 완료 (22s)
+01:16:44   FeatureBuilder 준비 완료 (22s)
+01:17:02   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (18s)
+01:19:57   V3 Mult-VAE 학습 완료 (175s, 200 epochs)
+01:20:00     build   1024/36043  (3s)
+01:20:16     build   6144/36043  (19s)
+01:20:32     build  11264/36043  (35s)
+01:20:48     build  16384/36043  (51s)
+01:21:06     build  21504/36043  (69s)
+01:21:22     build  26624/36043  (85s)
+01:21:37     build  31744/36043  (100s)
+01:21:49     build  36043/36043  (112s)
+01:21:59 저장: kwonyeonghun_F9T_d_r10_i1.pkl  23,832,239행 x 60열, 유저당 661개, 후보 안 정답 13,493 / 46,777 (340s)
+01:22:00 [run_temporal] end exit=0
+01:22:00 [run_temporal] start sim_features.py --inner 2 --ratio 0.1 --mode temporal
+01:22:03 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti) | kwonyeonghun_F9T_d_r10_i2.pkl: 보이는 이력 445,394건, 숨긴 정답 46,777건 (숨긴/보이는 0.105)
+  T = sp.csr_matrix(np.stack([text.str.contains(p, regex=True).to_numpy() for p in tags.values()], 1)
+01:22:06   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+01:22:10   EASE 완료 (5s), BPR-MF 학습 중…
+01:22:17   BPR-MF 완료 (12s)
+01:22:24   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (19s)
+01:22:25   Ordering 이웃 행렬 완료 (20s)
+01:22:25   FeatureBuilder 준비 완료 (20s)
+01:22:43   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (18s)
+01:25:43   V3 Mult-VAE 학습 완료 (180s, 200 epochs)
+01:25:46     build   1024/36043  (3s)
+01:26:02     build   6144/36043  (19s)
+01:26:17     build  11264/36043  (34s)
+01:26:32     build  16384/36043  (49s)
+01:26:47     build  21504/36043  (64s)
+01:27:02     build  26624/36043  (79s)
+01:27:17     build  31744/36043  (94s)
+01:27:29     build  36043/36043  (106s)
+01:27:39 저장: kwonyeonghun_F9T_d_r10_i2.pkl  23,838,059행 x 60열, 유저당 661개, 후보 안 정답 13,456 / 46,777 (336s)
+01:27:40 [run_temporal] end exit=0
+01:27:40 [run_temporal] start sim_features.py --inner 3 --ratio 0.1 --mode temporal
+01:27:43 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti) | kwonyeonghun_F9T_d_r10_i3.pkl: 보이는 이력 445,394건, 숨긴 정답 46,777건 (숨긴/보이는 0.105)
+  T = sp.csr_matrix(np.stack([text.str.contains(p, regex=True).to_numpy() for p in tags.values()], 1)
+01:27:46   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+01:27:50   EASE 완료 (5s), BPR-MF 학습 중…
+01:27:56   BPR-MF 완료 (11s)
+01:28:03   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (18s)
+01:28:04   Ordering 이웃 행렬 완료 (19s)
+01:28:04   FeatureBuilder 준비 완료 (19s)
+01:28:20   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (16s)
+01:31:16   V3 Mult-VAE 학습 완료 (176s, 200 epochs)
+01:31:19     build   1024/36043  (3s)
+01:31:35     build   6144/36043  (19s)
+01:31:51     build  11264/36043  (34s)
+01:32:06     build  16384/36043  (50s)
+01:32:22     build  21504/36043  (66s)
+01:32:37     build  26624/36043  (80s)
+01:32:52     build  31744/36043  (95s)
+01:33:04     build  36043/36043  (108s)
+01:33:14 저장: kwonyeonghun_F9T_d_r10_i3.pkl  23,823,171행 x 60열, 유저당 661개, 후보 안 정답 13,431 / 46,777 (331s)
+01:33:15 [run_temporal] end exit=0
+01:33:15 [run_temporal] start sim_leak.py --mode temporal
+01:33:18 가짜 test 방식: temporal, 정답 123,771건
+01:35:40   표본 파일 kwonyeonghun_F9T_d_r10_i1_Asub20.pkl: 3,926,228 → 790,844행 (50s)
+01:36:31   표본 파일 kwonyeonghun_F9T_d_r10_i2_Asub20.pkl: 3,919,764 → 790,003행 (50s)
+01:37:21   표본 파일 kwonyeonghun_F9T_d_r10_i3_Asub20.pkl: 3,864,800 → 779,192행 (50s)
+01:38:11   표본 파일 kwonyeonghun_F9T_d_r10_i1_Bsub20.pkl: 3,878,437 → 782,486행 (50s)
+01:38:12 [T_fx_cur] feature 98개
+01:38:21 [xgb] 학습 행렬 준비 (3개 파일, 10s)
+01:38:47 [xgb] seed 42: 트리 897개 (26s)
+01:39:15 [xgb] seed 43: 트리 986개 (28s)
+01:39:15 [T_fx_noleak] feature 96개
+01:39:25 [xgb] 학습 행렬 준비 (3개 파일, 10s)
+01:39:41 [xgb] seed 42: 트리 499개 (16s)
+01:39:57 [xgb] seed 43: 트리 473개 (16s)
+01:39:57 학습 완료 (399s)
+01:40:32 배포 fold: 메타 개수 == 보이는 개수인 후보 비율 100.0% (실제 test와 같이 100%여야 함)
+01:52:20 == 누수를 실제와 맞춘 가짜 리더보드 Recall@20 (B2 유저) | top-20 새 출처 비율
+01:52:24   T_fx_cur:raw    0.04965 | 새 출처 22.85%
+01:52:28   T_fx_noleak:raw 0.05000 | 새 출처 23.67%
+01:52:32   T_fx_cur:Q      0.04927 | 새 출처 25.19%
+01:52:36   T_fx_noleak:Q   0.04900 | 새 출처 25.27%
+01:52:42   T_fx_cur:P      0.04934 | 새 출처 18.76%
+01:52:49   T_fx_cur:mix    0.04948 | 새 출처 17.48%
+01:52:56   T_fx_noleak:P   0.05002 | 새 출처 17.76%
+01:53:03   T_fx_noleak:mix 0.04973 | 새 출처 17.25%
+01:53:03 == (1) 재현 검증: 실제 리더보드 분위 매핑 +2.0%, 혼합(Q+P) − 분위 매핑 +0.44%
+01:53:03   >> cur 분위 매핑 − 그대로: -0.00039 (-0.78%)  95% CI [-0.00113, +0.00037]  P(차이≤0)=0.852
+01:53:03   >> cur 혼합 − 분위 매핑: +0.00022 (+0.44%)  95% CI [-0.00053, +0.00096]  P(차이≤0)=0.294
+01:53:03 == (2) 누수 제거 (기준: 지금 방식 cur 혼합)
+01:53:03   >> T_fx_noleak:raw − T_fx_cur:mix: +0.00051 (+1.03%)  95% CI [-0.00027, +0.00130]  P(차이≤0)=0.101
+01:53:04   >> T_fx_noleak:Q − T_fx_cur:mix: -0.00049 (-0.98%)  95% CI [-0.00129, +0.00029]  P(차이≤0)=0.887
+01:53:04   >> T_fx_noleak:mix − T_fx_cur:mix: +0.00024 (+0.49%)  95% CI [-0.00039, +0.00087]  P(차이≤0)=0.241
+01:53:04   >> noleak 그대로 − cur 그대로: +0.00034 (+0.69%)  95% CI [-0.00046, +0.00117]  P(차이≤0)=0.213
+01:53:04 끝 (1186s)
+01:53:05 [run_temporal] end exit=0

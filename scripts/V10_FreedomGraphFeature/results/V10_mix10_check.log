@@ -1,0 +1,4 @@
+19:10:46 FREEDOM 특징 랭커 ['xgb', 'mlp'] (나머지는 V9 예측), 비중 CatBoost 0.4, 신경망 0.5
+19:13:52 test top-20 새 출처: Q 18.22%, P 10.10%, 최종 9.82% → kwonyeonghun_V10_freedomxm_cat0.4_mlp0.5_w0.5_raw
+저장 완료: C:\Users\dksdi\dm_work\gnoesj\submissions\1119_1914_kwonyeonghun_V10_freedomxm_cat0.4_mlp0.5_w0.5_raw.csv
+19:14:11 끝 (206s)

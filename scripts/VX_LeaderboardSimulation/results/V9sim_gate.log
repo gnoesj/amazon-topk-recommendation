@@ -1,0 +1,202 @@
+23:12:15 [run_gate] start sim_features.py --deploy
+23:12:17 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti) | kwonyeonghun_F9S777_d.pkl: 보이는 이력 492,171건, 숨긴 정답 123,771건 (숨긴/보이는 0.251)
+  T = sp.csr_matrix(np.stack([text.str.contains(p, regex=True).to_numpy() for p in tags.values()], 1)
+23:12:20   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+23:12:25   EASE 완료 (6s), BPR-MF 학습 중…
+23:12:34   BPR-MF 완료 (14s)
+23:12:41   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (22s)
+23:12:42   Ordering 이웃 행렬 완료 (23s)
+23:12:42   FeatureBuilder 준비 완료 (23s)
+23:13:02   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (19s)
+23:15:55   V3 Mult-VAE 학습 완료 (173s, 200 epochs)
+23:15:58     build   1024/36043  (3s)
+23:16:16     build   6144/36043  (22s)
+23:16:34     build  11264/36043  (39s)
+23:16:50     build  16384/36043  (56s)
+23:17:07     build  21504/36043  (72s)
+23:17:24     build  26624/36043  (89s)
+23:17:40     build  31744/36043  (105s)
+23:17:54     build  36043/36043  (119s)
+23:18:04 저장: kwonyeonghun_F9S777_d.pkl  23,820,648행 x 60열, 유저당 661개, 후보 안 정답 33,794 / 123,771 (347s)
+23:18:05 [run_gate] end exit=0
+23:18:05 [run_gate] start sim_features.py --inner 1 --ratio 0.1
+23:18:08 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti) | kwonyeonghun_F9S777_d_r10_i1.pkl: 보이는 이력 445,394건, 숨긴 정답 46,777건 (숨긴/보이는 0.105)
+  T = sp.csr_matrix(np.stack([text.str.contains(p, regex=True).to_numpy() for p in tags.values()], 1)
+23:18:10   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+23:18:15   EASE 완료 (5s), BPR-MF 학습 중…
+23:18:21   BPR-MF 완료 (12s)
+23:18:29   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (19s)
+23:18:29   Ordering 이웃 행렬 완료 (20s)
+23:18:30   FeatureBuilder 준비 완료 (20s)
+23:18:47   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (17s)
+23:21:41   V3 Mult-VAE 학습 완료 (174s, 200 epochs)
+23:21:44     build   1024/36043  (3s)
+23:21:59     build   6144/36043  (18s)
+23:22:14     build  11264/36043  (34s)
+23:22:30     build  16384/36043  (49s)
+23:22:45     build  21504/36043  (64s)
+23:23:00     build  26624/36043  (80s)
+23:23:16     build  31744/36043  (95s)
+23:23:29     build  36043/36043  (108s)
+23:23:41 저장: kwonyeonghun_F9S777_d_r10_i1.pkl  24,190,410행 x 60열, 유저당 671개, 후보 안 정답 12,552 / 46,777 (333s)
+23:23:42 [run_gate] end exit=0
+23:23:42 [run_gate] start sim_features.py --inner 2 --ratio 0.1
+23:23:44 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti) | kwonyeonghun_F9S777_d_r10_i2.pkl: 보이는 이력 445,394건, 숨긴 정답 46,777건 (숨긴/보이는 0.105)
+  T = sp.csr_matrix(np.stack([text.str.contains(p, regex=True).to_numpy() for p in tags.values()], 1)
+23:23:47   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+23:23:51   EASE 완료 (5s), BPR-MF 학습 중…
+23:23:57   BPR-MF 완료 (11s)
+23:24:05   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (18s)
+23:24:05   Ordering 이웃 행렬 완료 (19s)
+23:24:06   FeatureBuilder 준비 완료 (19s)
+23:24:24   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (18s)
+23:27:23   V3 Mult-VAE 학습 완료 (179s, 200 epochs)
+23:27:26     build   1024/36043  (3s)
+23:27:42     build   6144/36043  (19s)
+23:27:58     build  11264/36043  (35s)
+23:28:14     build  16384/36043  (51s)
+23:28:29     build  21504/36043  (67s)
+23:28:45     build  26624/36043  (82s)
+23:29:01     build  31744/36043  (98s)
+23:29:15     build  36043/36043  (112s)
+23:29:26 저장: kwonyeonghun_F9S777_d_r10_i2.pkl  24,214,189행 x 60열, 유저당 672개, 후보 안 정답 12,482 / 46,777 (341s)
+23:29:27 [run_gate] end exit=0
+23:29:27 [run_gate] start sim_features.py --inner 3 --ratio 0.1
+23:29:30 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti) | kwonyeonghun_F9S777_d_r10_i3.pkl: 보이는 이력 445,394건, 숨긴 정답 46,777건 (숨긴/보이는 0.105)
+  T = sp.csr_matrix(np.stack([text.str.contains(p, regex=True).to_numpy() for p in tags.values()], 1)
+23:29:32   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+23:29:37   EASE 완료 (5s), BPR-MF 학습 중…
+23:29:43   BPR-MF 완료 (12s)
+23:29:51   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (19s)
+23:29:52   Ordering 이웃 행렬 완료 (20s)
+23:29:52   FeatureBuilder 준비 완료 (20s)
+23:30:12   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (20s)
+23:33:14   V3 Mult-VAE 학습 완료 (182s, 200 epochs)
+23:33:17     build   1024/36043  (3s)
+23:33:33     build   6144/36043  (19s)
+23:33:49     build  11264/36043  (35s)
+23:34:05     build  16384/36043  (51s)
+23:34:21     build  21504/36043  (68s)
+23:34:37     build  26624/36043  (83s)
+23:34:52     build  31744/36043  (99s)
+23:35:05     build  36043/36043  (112s)
+23:35:15 저장: kwonyeonghun_F9S777_d_r10_i3.pkl  24,200,990행 x 60열, 유저당 671개, 후보 안 정답 12,369 / 46,777 (346s)
+23:35:16 [run_gate] end exit=0
+23:35:16 [run_gate] start sim_features.py --inner 1 --ratio 0.2
+23:35:19 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti) | kwonyeonghun_F9S777_d_r20_i1.pkl: 보이는 이력 394,462건, 숨긴 정답 97,709건 (숨긴/보이는 0.248)
+  T = sp.csr_matrix(np.stack([text.str.contains(p, regex=True).to_numpy() for p in tags.values()], 1)
+23:35:21   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+23:35:26   EASE 완료 (5s), BPR-MF 학습 중…
+23:35:32   BPR-MF 완료 (11s)
+23:35:39   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (19s)
+23:35:40   Ordering 이웃 행렬 완료 (19s)
+23:35:40   FeatureBuilder 준비 완료 (19s)
+23:35:58   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (18s)
+23:38:59   V3 Mult-VAE 학습 완료 (181s, 200 epochs)
+23:39:02     build   1024/36043  (3s)
+23:39:18     build   6144/36043  (19s)
+23:39:33     build  11264/36043  (33s)
+23:39:47     build  16384/36043  (48s)
+23:40:02     build  21504/36043  (63s)
+23:40:17     build  26624/36043  (77s)
+23:40:32     build  31744/36043  (92s)
+23:40:44     build  36043/36043  (104s)
+23:40:54 저장: kwonyeonghun_F9S777_d_r20_i1.pkl  24,628,703행 x 60열, 유저당 683개, 후보 안 정답 24,775 / 97,709 (335s)
+23:40:55 [run_gate] end exit=0
+23:40:55 [run_gate] start sim_features.py --inner 2 --ratio 0.2
+23:40:58 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti) | kwonyeonghun_F9S777_d_r20_i2.pkl: 보이는 이력 394,462건, 숨긴 정답 97,709건 (숨긴/보이는 0.248)
+  T = sp.csr_matrix(np.stack([text.str.contains(p, regex=True).to_numpy() for p in tags.values()], 1)
+23:41:00   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+23:41:05   EASE 완료 (5s), BPR-MF 학습 중…
+23:41:11   BPR-MF 완료 (11s)
+23:41:18   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (19s)
+23:41:19   Ordering 이웃 행렬 완료 (19s)
+23:41:19   FeatureBuilder 준비 완료 (19s)
+23:41:37   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (18s)
+23:44:36   V3 Mult-VAE 학습 완료 (179s, 200 epochs)
+23:44:39     build   1024/36043  (3s)
+23:44:53     build   6144/36043  (17s)
+23:45:08     build  11264/36043  (32s)
+23:45:22     build  16384/36043  (46s)
+23:45:37     build  21504/36043  (61s)
+23:45:52     build  26624/36043  (76s)
+23:46:08     build  31744/36043  (92s)
+23:46:21     build  36043/36043  (105s)
+23:46:31 저장: kwonyeonghun_F9S777_d_r20_i2.pkl  24,613,125행 x 60열, 유저당 683개, 후보 안 정답 25,024 / 97,709 (333s)
+23:46:32 [run_gate] end exit=0
+23:46:32 [run_gate] start sim_features.py --inner 3 --ratio 0.2
+23:46:35 계산 장치: cuda (NVIDIA GeForce RTX 5060 Ti) | kwonyeonghun_F9S777_d_r20_i3.pkl: 보이는 이력 394,462건, 숨긴 정답 97,709건 (숨긴/보이는 0.248)
+  T = sp.csr_matrix(np.stack([text.str.contains(p, regex=True).to_numpy() for p in tags.values()], 1)
+23:46:37   RP3b/KNN/same-day 완료 (1s), EASE 학습 중…
+23:46:42   EASE 완료 (5s), BPR-MF 학습 중…
+23:46:48   BPR-MF 완료 (11s)
+23:46:55   extra(iALS·EASE1k·P3·전이·최근 메타) 완료 (18s)
+23:46:56   Ordering 이웃 행렬 완료 (19s)
+23:46:56   FeatureBuilder 준비 완료 (19s)
+23:47:16   V2 추가(GF-CF·UserKNN·속성·날짜 근접) 완료 (20s)
+23:50:20   V3 Mult-VAE 학습 완료 (184s, 200 epochs)
+23:50:23     build   1024/36043  (3s)
+23:50:37     build   6144/36043  (18s)
+23:50:52     build  11264/36043  (33s)
+23:51:08     build  16384/36043  (48s)
+23:51:22     build  21504/36043  (63s)
+23:51:37     build  26624/36043  (78s)
+23:51:52     build  31744/36043  (93s)
+23:52:05     build  36043/36043  (106s)
+23:52:17 저장: kwonyeonghun_F9S777_d_r20_i3.pkl  24,643,344행 x 60열, 유저당 684개, 후보 안 정답 24,929 / 97,709 (342s)
+23:52:18 [run_gate] end exit=0
+23:52:18 [run_gate] start sim_gate.py 
+23:52:22 가짜 test: 유저 36,043, 정답 123,771 | 학습 A 18,021 · 조기 종료 B1 6,007 · 평가 B2 12,015
+23:54:39 절반 파일 준비 (137s)
+23:55:34   표본 파일 kwonyeonghun_F9S777_d_Asub20.pkl: 7,188,870 → 1,452,307행 (56s)
+23:56:30   표본 파일 kwonyeonghun_F9S777_d_r10_i1_Asub20.pkl: 3,692,061 → 743,990행 (55s)
+23:57:25   표본 파일 kwonyeonghun_F9S777_d_r10_i2_Asub20.pkl: 3,693,992 → 744,768행 (55s)
+23:58:21   표본 파일 kwonyeonghun_F9S777_d_r10_i3_Asub20.pkl: 3,616,363 → 727,583행 (55s)
+23:59:16   표본 파일 kwonyeonghun_F9S777_d_r10_i1_Bsub20.pkl: 3,746,697 → 753,964행 (55s)
+00:00:13   표본 파일 kwonyeonghun_F9S777_d_r20_i1_Asub20.pkl: 6,102,289 → 1,230,800행 (57s)
+00:01:12   표본 파일 kwonyeonghun_F9S777_d_r20_i2_Asub20.pkl: 6,160,184 → 1,240,742행 (59s)
+00:02:09   표본 파일 kwonyeonghun_F9S777_d_r20_i3_Asub20.pkl: 6,137,277 → 1,236,417행 (58s)
+00:03:06   표본 파일 kwonyeonghun_F9S777_d_r20_i1_Bsub20.pkl: 6,168,704 → 1,244,495행 (57s)
+00:03:23   표본 파일 kwonyeonghun_F9S777_d_B_B1sub20.pkl: 2,388,334 → 483,442행 (17s)
+00:03:23 [i10_f3] 학습 파일 3개
+00:03:33 [xgb] 학습 행렬 준비 (3개 파일, 10s)
+00:03:52 [xgb] seed 42: 트리 582개 (19s)
+00:04:19 [xgb] seed 43: 트리 963개 (27s)
+00:04:19 [i10_f1] 학습 파일 1개
+00:04:22 [xgb] 학습 행렬 준비 (1개 파일, 4s)
+00:04:31 [xgb] seed 42: 트리 424개 (9s)
+00:04:40 [xgb] seed 43: 트리 390개 (9s)
+00:04:40 [i20_f3] 학습 파일 3개
+00:04:54 [xgb] 학습 행렬 준비 (3개 파일, 14s)
+00:05:42 [xgb] seed 42: 트리 1384개 (48s)
+00:06:26 [xgb] seed 43: 트리 1277개 (44s)
+00:06:26 [oracle] 학습 파일 1개
+00:06:32 [xgb] 학습 행렬 준비 (1개 파일, 6s)
+00:06:52 [xgb] seed 42: 트리 880개 (20s)
+00:07:09 [xgb] seed 43: 트리 767개 (17s)
+00:07:09 학습 완료 (888s)
+00:07:42 평가 행 7,933,366 (B2 유저, 후보 안 정답 11,284 / 전체 정답 41,104 중 top-20 분모)
+00:28:10 == 가짜 리더보드 Recall@20 (B2 유저) | top-20 중 새 출처 비율
+00:28:14   i10_f3:raw   0.07362 | 새 출처 28.24%
+00:28:18   i10_f1:raw   0.07179 | 새 출처 28.67%
+00:28:22   i20_f3:raw   0.07301 | 새 출처 24.74%
+00:28:26   oracle:raw   0.07279 | 새 출처 26.08%
+00:28:30   i10_f3:Q     0.07372 | 새 출처 30.92%
+00:28:34   i10_f1:Q     0.07119 | 새 출처 31.43%
+00:28:38   i20_f3:Q     0.07316 | 새 출처 29.52%
+00:28:45   i10_f3:P     0.07213 | 새 출처 22.66%
+00:28:52   i10_f3:mix   0.07428 | 새 출처 21.76%
+00:29:01   i20_f3:P     0.07075 | 새 출처 21.68%
+00:29:10   i20_f3:mix   0.07333 | 새 출처 18.89%
+00:29:10 == (1) 재현 검증: 실제 리더보드 분위 매핑 +2.0% (0.07872→0.08029), 서브샘플 혼합 +0.44%
+00:29:10   >> i10_f3 분위 매핑 − 그대로: +0.00010 (+0.13%)  95% CI [-0.00075, +0.00092]  P(차이≤0)=0.435
+00:29:10   >> i10_f3 혼합(0.5Q+0.5P) − 분위 매핑: +0.00056 (+0.76%)  95% CI [-0.00041, +0.00153]  P(차이≤0)=0.134
+00:29:10   >> i10_f1 분위 매핑 − 그대로: -0.00061 (-0.85%)  95% CI [-0.00146, +0.00024]  P(차이≤0)=0.925
+00:29:10 == (2) 불일치 비용: 기준 = 지금 방식(i10_f3 혼합)
+00:29:11   >> oracle:raw − i10_f3:mix: -0.00148 (-2.00%)  95% CI [-0.00267, -0.00022]  P(차이≤0)=0.991
+00:29:11   >> i20_f3:raw − i10_f3:mix: -0.00127 (-1.70%)  95% CI [-0.00253, +0.00010]  P(차이≤0)=0.969
+00:29:11   >> i20_f3:Q − i10_f3:mix: -0.00112 (-1.51%)  95% CI [-0.00234, +0.00007]  P(차이≤0)=0.970
+00:29:11   >> i20_f3:mix − i10_f3:mix: -0.00095 (-1.28%)  95% CI [-0.00205, +0.00024]  P(차이≤0)=0.943
+00:29:11   >> oracle:raw − i10_f3:raw: -0.00083 (-1.12%)  95% CI [-0.00207, +0.00044]  P(차이≤0)=0.907
+00:29:11 끝 (2210s)
+00:29:12 [run_gate] end exit=0
