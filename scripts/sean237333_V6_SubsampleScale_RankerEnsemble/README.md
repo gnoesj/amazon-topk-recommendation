@@ -51,6 +51,8 @@
 | **24** | **세 번째 시스템 신경망 재학습** | `sean237333_exp24_sys3mlp.py` | `exp24.log` | **+0.94%, 채택 → V10** | 4-41 |
 | 25 | V10 + CatBoost | `sean237333_exp25_cat.py` | `exp25.log` | 효과 없음 | 4-44 |
 | 26 | 교차 인코더 재정렬(Qwen3-Reranker-0.6B) | `sean237333_exp26_rerank.py` | `exp26.log`, `exp26_bench.log` | 효과 없음 | 4-44 |
+| **27·27b** | **팀 앙상블 결합 방식 로컬 검증** (RRF 상위 20/100, k, 점수 평균, 유저별 z, 상위 100 점수만 있을 때) | `sean237333_exp27_fusion.py`, `_exp27b_trunc.py` | `exp27.log`, `exp27b.log` | **상위 100 점수 z 결합 ≥ 상위 100 RRF (세 짝 모두), RRF 상위 20 대비 최대 +0.97%** | 4-46 |
+| 도구 | V10 상위 100 내보내기, 상위 100 점수 z 결합 앙상블 | `sean237333_v10_top100_export.py`, `sean237333_ens_ztop100.py` | — | V10 재현 100% 일치 | 4-46 |
 
 ## 3. 파일 구성
 
