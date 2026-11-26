@@ -1,0 +1,5 @@
+17:43:47 V12 상위 100 3,604,300행, v3 재실행 상위 100 3,604,300행 (159s)
+17:43:49 후보 유저당 24.65개 (V12 상위 20 ∪ v3 상위 20)
+17:43:53 w=1: V12와 유저당 2.36개, v3 재실행과 2.32개 다름 → kwonyeonghun_V12_ens_pavg_v3r_w1
+저장 완료: C:\Users\dksdi\AppData\Local\Temp\claude\6dd2af83362e96b7\fc5cdc9e-6f31-426d-86f9-cf5b2f9ddd97\scratchpad\repo_check\1126_1743_kwonyeonghun_V12_ens_pavg_v3r_w1.csv
+17:43:53 끝 (165s)

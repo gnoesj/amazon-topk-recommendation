@@ -1,0 +1,51 @@
+users with local predictions 18,022 (42s)
+singles: S12 0.08432, S10 0.08272, S9 0.08163, S8 0.08078, S7 0.07632, S6 0.07778
+top-20 overlap per user: S12-S10 16.36, S12-S9 15.37, S10-S9 17.28
+
+== 1. v3 top-100 scores: how to use them (S12 = V12, S10 = v3)
+  base = LB-best design (S12 ranks to 100 + S10 top-20 list, k=60, 1:1): 0.08411
+  partner ranks to 100 (miss 700) instead of top-20 list     0.08330  -0.97%  net -24 hits  CI [-0.00158, -0.00003]  P(>0) 0.02
+  prob avg S12 + 0.5*S10, cand top-20 union, floor 100th     0.08479  +0.81%  net +20 hits  CI [-0.00007, +0.00141]  P(>0) 0.95
+  prob avg S12 + 0.8*S10, cand top-20 union, floor 100th     0.08435  +0.28%  net +7 hits  CI [-0.00041, +0.00095]  P(>0) 0.74
+  prob avg S12 + 1.0*S10, cand top-20 union, floor 100th     0.08425  +0.16%  net +4 hits  CI [-0.00054, +0.00085]  P(>0) 0.64
+  prob avg S12 + 1.0*S10, floor 0                            0.08384  -0.32%  net -8 hits  CI [-0.00106, +0.00048]  P(>0) 0.23
+  prob avg S12 + 1.0*S10, cand top-100 union                 0.08401  -0.12%  net -3 hits  CI [-0.00075, +0.00058]  P(>0) 0.35
+  near-equal pair: base = S10 ranks + S9 list 0.08251
+  prob avg S10 + 0.8*S9                                      0.08268  +0.21%  net +5 hits  CI [-0.00055, +0.00085]  P(>0) 0.67
+  prob avg S10 + 1.0*S9                                      0.08268  +0.21%  net +5 hits  CI [-0.00054, +0.00085]  P(>0) 0.68
+
+== 2. third list at reduced weight (Sean V10 / v4 analog), change vs each pair's base
+  S12 + S10 list + S9 list   w 0.25: +0.24% | w 0.5: +0.49% | w 1: +0.16%
+  S12 + S10 list + S8 list   w 0.25: +0.08% | w 0.5: +0.32% | w 1: -0.81%
+  S12 + S10 list + S7 list   w 0.25: +0.16% | w 0.5: -0.16% | w 1: -1.13%
+  S12 + S10 list + S6 list   w 0.25: +0.12% | w 0.5: -0.28% | w 1: -0.89%
+  S10 + S9 list + S8 list   w 0.25: -0.04% | w 0.5: -0.12% | w 1: -0.21%
+  S10 + S9 list + S7 list   w 0.25: -0.41% | w 0.5: -0.33% | w 1: -1.40%
+  S10 + S9 list + S6 list   w 0.25: -0.08% | w 0.5: -0.21% | w 1: -0.91%
+  S10 + S12 list + S9 list   w 0.25: -0.16% | w 0.5: -0.33% | w 1: -1.02%
+  S10 + S12 list + S8 list   w 0.25: +0.04% | w 0.5: -0.08% | w 1: -0.73%
+  S10 + S12 list + S7 list   w 0.25: -0.82% | w 0.5: -0.82% | w 1: -1.55%
+  S10 + S12 list + S6 list   w 0.25: +0.12% | w 0.5: -0.12% | w 1: -1.10%
+  S12 + S9 list + S8 list   w 0.25: +0.00% | w 0.5: -0.16% | w 1: -0.57%
+  S12 + S9 list + S7 list   w 0.25: -0.28% | w 0.5: -0.16% | w 1: -0.93%
+  S12 + S9 list + S6 list   w 0.25: -0.20% | w 0.5: +0.16% | w 1: -1.01%
+  mean over 14 triples: w 0.25 -0.09% (up in 6/14), w 0.5 -0.13% (up in 3/14), w 1 -0.86% (up in 1/14)
+
+== 3. same-expectation tweaks of the LB-best design, change vs each pair's base
+  k=30                                 mean +0.04%  per pair (S12+S10, S10+S9, S10+S12, S12+S9): +0.04, +0.12, +0.00, +0.00
+  k=100                                mean -0.05%  per pair (S12+S10, S10+S9, S10+S12, S12+S9): -0.12, +0.00, +0.00, -0.08
+  partner weight 0.9                   mean +0.10%  per pair (S12+S10, S10+S9, S10+S12, S12+S9): +0.16, +0.12, -0.08, +0.20
+  partner weight 1.1                   mean +0.00%  per pair (S12+S10, S10+S9, S10+S12, S12+S9): -0.12, +0.04, +0.20, -0.12
+  main system top-20 only (miss 30)    mean +0.21%  per pair (S12+S10, S10+S9, S10+S12, S12+S9): +0.28, -0.41, +1.35, -0.36
+
+== 4. relative to partner weight 0.9 (LB 0.08569): net hits vs w0.9, and the swaps of the step 1.0 -> 0.9
+  S12 + S10 list, step 1.0 -> 0.9: swaps 2,912 (0.162/user) | hit rate dropped 0.0010, added 0.0024 (all top-20 0.0069) | net +4 hits, noise sd ~3.2
+  S10 + S9 list, step 1.0 -> 0.9: swaps 2,370 (0.132/user) | hit rate dropped 0.0008, added 0.0021 (all top-20 0.0067) | net +3 hits, noise sd ~2.6
+  S10 + S12 list, step 1.0 -> 0.9: swaps 1,717 (0.095/user) | hit rate dropped 0.0041, added 0.0029 (all top-20 0.0068) | net -2 hits, noise sd ~3.5
+  S12 + S9 list, step 1.0 -> 0.9: swaps 3,421 (0.190/user) | hit rate dropped 0.0026, added 0.0041 (all top-20 0.0068) | net +5 hits, noise sd ~4.8
+  w 0.8                      net hits vs w0.9 per pair: [-2, -4, -1, 0]  sum -7
+  w 0.85                     net hits vs w0.9 per pair: [0, -2, -2, -4]  sum -8
+  w 0.9 + k=30               net hits vs w0.9 per pair: [-2, -4, -1, -1]  sum -8
+  w 0.9 + main top-20 only   net hits vs w0.9 per pair: [4, -12, 26, -15]  sum +3
+  w 1.0 (old best)           net hits vs w0.9 per pair: [-4, -3, 2, -5]  sum -10
+done (130s)

@@ -1,0 +1,26 @@
+rebuilt w1.0 and w0.9 lists are identical to the two submitted files
+
+1. users changed 6,365 / 36,043 (17.7%), swaps 6,381 (1.00 per changed user)
+what     v3         V12       
+added    not in v3  V12 top-20    6163
+         v3 top-20  V12 21-100     179
+                    V12 top-20      39
+dropped  v3 top-20  V12 21-100    6346
+                    V12 top-20      35
+dropped: v3 rank median 17 (mean 15.9), V12 rank median 29 (mean 29.4), slot in the list mean 19.9
+added: v3 rank median 20 (mean 18.8), V12 rank median 16 (mean 16.1), slot in the list mean 19.9
+
+2. reconstructed denominator sum min(|GT|,20): 145,840 ~ 158,353 (two rounding solutions for some users)
+   den 145,840: hits at 0.08567 ~ 12,494, 1 hit = 0.0000069, 0.08569 - 0.08567 = +2.9 hits (display rounding +1.5 ~ +4.4), top-20 precision 0.0173
+   den 158,353: hits at 0.08567 ~ 13,566, 1 hit = 0.0000063, 0.08569 - 0.08567 = +3.2 hits (display rounding +1.6 ~ +4.8), top-20 precision 0.0188
+
+3. items per user that differ from the w1.0 / w0.9 lists
+   w 0.5   vs w1.0 0.953  vs w0.9 0.784
+   w 0.67  vs w1.0 0.592  vs w0.9 0.422
+   w 0.75  vs w1.0 0.445  vs w0.9 0.275
+   w 0.8   vs w1.0 0.350  vs w0.9 0.180
+   w 0.85  vs w1.0 0.266  vs w0.9 0.093
+   w 0.95  vs w1.0 0.088  vs w0.9 0.091
+   w 1.1   vs w1.0 0.140  vs w0.9 0.313
+   w 1.25  vs w1.0 0.348  vs w0.9 0.519
+   w 1.5   vs w1.0 0.637  vs w0.9 0.807
