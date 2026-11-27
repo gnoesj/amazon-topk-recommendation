@@ -23,6 +23,7 @@ fi
 
 V3_ARG=""
 [ -f $W/v3.csv ] && V3_ARG="--v3 $W/v3.csv"   # 박준영 v3 제출 파일을 W/v3.csv로 두면 마지막에 앙상블까지
+[ -f $W/FORCE ] && V3_ARG="$V3_ARG --force"     # 사용자가 W/FORCE 파일을 만들면 판정(+0.6%·로컬)에 못 미쳐도 끝까지 (재시작 때도 유지)
 python scripts/V13_FreedomRCandidates/run_v13.py $V3_ARG 2>&1 | tee -a $W/result/main.txt
 
 # 결과 모으기 (RustDesk 파일 전송으로 노트북에 받기)
