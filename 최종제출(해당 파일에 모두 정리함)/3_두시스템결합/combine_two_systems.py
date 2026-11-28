@@ -7,7 +7,7 @@
 
 주 시스템 실행을 하나만 넣으면 평균 없이 그 순위를 그대로 쓴다. 최종 제출은 두 PC에서 따로 돌린 V13 두 실행과 w3 = 0.9를 썼다.
 
-    python 최종제출/3_두시스템결합/combine_two_systems.py \\
+    python "최종제출(해당 파일에 모두 정리함)/3_두시스템결합/combine_two_systems.py" \\
         --runs outputs/V13/v13_ranks100.pkl <두 번째 실행 폴더>/v13_ranks100.pkl \\
         --v3 submissions/<리뷰 선호 시스템 제출 파일>.csv --w3 0.9
 """

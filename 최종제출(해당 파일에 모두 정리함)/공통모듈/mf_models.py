@@ -5,8 +5,8 @@
   - BPR-MF  (L16 Bayesian Personalized Ranking): 본 아이템 i가 안 본 아이템 j보다 점수가 높도록
             max Σ log σ(x_ui − x_uj) − λ‖Θ‖²,  x_ui = p_u·q_i + b_i  (negative sampling)
 
-    python 최종제출/공통모듈/mf_models.py svd --ks 64 128 256 512
-    python 최종제출/공통모듈/mf_models.py bpr --dim 128 --epochs 60
+    python "최종제출(해당 파일에 모두 정리함)/공통모듈/mf_models.py" svd --ks 64 128 256 512
+    python "최종제출(해당 파일에 모두 정리함)/공통모듈/mf_models.py" bpr --dim 128 --epochs 60
 """
 import argparse
 import sys

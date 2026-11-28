@@ -1,7 +1,7 @@
 """[주 시스템 V13] 전체 실행 진입점 — 이것 하나만 실행하면 된다 — 담당: kwonyeonghun (권영훈)
 
-    python 최종제출/1_주시스템/run_main_system.py --smoke   # 먼저: 작은 규모로 흐름 점검 (약 20분)
-    python 최종제출/1_주시스템/run_main_system.py           # 본 실행 (약 13~19시간)
+    python "최종제출(해당 파일에 모두 정리함)/1_주시스템/run_main_system.py" --smoke   # 먼저: 작은 규모로 흐름 점검 (약 20분)
+    python "최종제출(해당 파일에 모두 정리함)/1_주시스템/run_main_system.py"           # 본 실행 (약 13~19시간)
     옵션: --force (로컬 판정이 실패해도 계속), --from <단계 이름> (그 단계부터)
 
 단계 (각각 새 프로세스, 로그는 outputs/V13/logs/<단계>.log, 실패하면 그 자리에서 멈춤):

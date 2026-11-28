@@ -6,10 +6,10 @@
     →  P = (XᵀX + λI)⁻¹,   B_ij = -P_ij / P_jj  (i ≠ j)
     추천 점수 = X[u] @ B   (유저가 본 아이템들이 각 후보 아이템에 주는 가중치의 합)
 
-    python 최종제출/공통모듈/ease_fast.py                  # 로컬 검증 + 제출 파일 생성
-    python 최종제출/공통모듈/ease_fast.py --no-submit      # 로컬 점수만
-    python 최종제출/공통모듈/ease_fast.py --lam 500 1000   # 여러 λ를 비교하고 가장 좋은 값으로 제출 파일 생성
-    python 최종제출/공통모듈/ease_fast.py --save-scores    # 앙상블용 후보(유저별 상위 200개 + 점수)를 outputs/에 저장
+    python "최종제출(해당 파일에 모두 정리함)/공통모듈/ease_fast.py"                  # 로컬 검증 + 제출 파일 생성
+    python "최종제출(해당 파일에 모두 정리함)/공통모듈/ease_fast.py" --no-submit      # 로컬 점수만
+    python "최종제출(해당 파일에 모두 정리함)/공통모듈/ease_fast.py" --lam 500 1000   # 여러 λ를 비교하고 가장 좋은 값으로 제출 파일 생성
+    python "최종제출(해당 파일에 모두 정리함)/공통모듈/ease_fast.py" --save-scores    # 앙상블용 후보(유저별 상위 200개 + 점수)를 outputs/에 저장
 
 GPU(CUDA)가 있으면 역행렬을 GPU로 계산합니다 (gpu_ops.py). 없으면 CPU로 자동 전환합니다 (메모리 약 4GB, 학습 1회 약 25초).
 """

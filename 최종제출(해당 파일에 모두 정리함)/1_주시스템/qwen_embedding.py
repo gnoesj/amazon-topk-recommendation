@@ -5,7 +5,7 @@
 Qwen3-Embedding(Apache 2.0 공개 범용 모델, 로컬 GPU)으로 다시 임베딩해 모델 크기만 바꾼 효과를 본다.
 문서 쪽 임베딩이라 지시문(prompt) 없이 인코딩, 마지막 토큰 pooling(모델 설정), L2 정규화.
 
-    python 최종제출/1_주시스템/qwen_embedding.py 0.6B 4B
+    python "최종제출(해당 파일에 모두 정리함)/1_주시스템/qwen_embedding.py" 0.6B 4B
 """
 import sys
 import time

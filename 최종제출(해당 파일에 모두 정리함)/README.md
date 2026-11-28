@@ -13,7 +13,7 @@ Kaggle에 낸 최종 제출 파일과 그 파일을 만드는 데 쓴 코드만 
 ## 폴더 구조
 
 ```
-최종제출/
+최종제출(해당 파일에 모두 정리함)/
 ├── 제출파일/최종제출_LB0.08604.csv     Kaggle에 낸 최종 제출 파일 (원래 이름 1128_1001_kwonyeonghun_V13pair_ens_v3w0.9_rrf60.csv)
 ├── requirements.txt                   실행 환경
 ├── 공통모듈/                           두 시스템이 함께 쓰는 기본 모델
@@ -65,16 +65,16 @@ Kaggle에 낸 최종 제출 파일과 그 파일을 만드는 데 쓴 코드만 
 **1. 주 시스템** (약 13~19시간)
 
 ```bash
-python 최종제출/1_주시스템/run_main_system.py --smoke   # 먼저 작은 규모로 흐름 점검 (약 20분)
-python 최종제출/1_주시스템/run_main_system.py           # 본 실행 → outputs/V13/v13_ranks100.pkl
+python "최종제출(해당 파일에 모두 정리함)/1_주시스템/run_main_system.py" --smoke   # 먼저 작은 규모로 흐름 점검 (약 20분)
+python "최종제출(해당 파일에 모두 정리함)/1_주시스템/run_main_system.py"           # 본 실행 → outputs/V13/v13_ranks100.pkl
 ```
 
-RAM 32GB PC에서 나머지 fold를 만드는 단계(build_rest)의 메모리가 부족하면, 그 단계를 `python 최종제출/1_주시스템/step2_build_folds_low_ram.py --stage rest`로 만든 뒤 `run_main_system.py --from local`로 이어 갑니다. 만들어지는 파일은 같습니다.
+RAM 32GB PC에서 나머지 fold를 만드는 단계(build_rest)의 메모리가 부족하면, 그 단계를 `python "최종제출(해당 파일에 모두 정리함)/1_주시스템/step2_build_folds_low_ram.py" --stage rest`로 만든 뒤 `run_main_system.py --from local`로 이어 갑니다. 만들어지는 파일은 같습니다.
 
 **2. 리뷰 선호 시스템** (빈 캐시 기준 약 20~40시간)
 
 ```bash
-OPENBLAS_NUM_THREADS=1 python -u 최종제출/2_리뷰선호시스템/run_review_system.py \
+OPENBLAS_NUM_THREADS=1 python -u "최종제출(해당 파일에 모두 정리함)/2_리뷰선호시스템/run_review_system.py" \
   --mode all --blend-step 0.05 --simplex-epochs 40 --dcn-epochs 6 --user-chunk 1000 --seeds 42 43 44
 ```
 
@@ -83,7 +83,7 @@ OPENBLAS_NUM_THREADS=1 python -u 최종제출/2_리뷰선호시스템/run_review
 **3. 두 시스템 결합**
 
 ```bash
-python 최종제출/3_두시스템결합/combine_two_systems.py \
+python "최종제출(해당 파일에 모두 정리함)/3_두시스템결합/combine_two_systems.py" \
   --runs outputs/V13/v13_ranks100.pkl <두 번째 실행 폴더>/v13_ranks100.pkl \
   --v3 submissions/<리뷰 선호 시스템 CSV> --w3 0.9
 ```

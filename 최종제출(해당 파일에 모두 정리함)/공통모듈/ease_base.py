@@ -8,9 +8,9 @@
         P = (XᵀX + λI)^-1,   B_ij = -P_ij / P_jj  (i≠j),  B_jj = 0
         score(u, ·) = X_u · B
 
-    python 최종제출/공통모듈/ease_base.py                         # λ 탐색(random) → 최적 λ로 제출 파일 생성
-    python 최종제출/공통모듈/ease_base.py --modes random temporal --no-submit
-    python 최종제출/공통모듈/ease_base.py --lams 500 --no-submit
+    python "최종제출(해당 파일에 모두 정리함)/공통모듈/ease_base.py"                         # λ 탐색(random) → 최적 λ로 제출 파일 생성
+    python "최종제출(해당 파일에 모두 정리함)/공통모듈/ease_base.py" --modes random temporal --no-submit
+    python "최종제출(해당 파일에 모두 정리함)/공통모듈/ease_base.py" --lams 500 --no-submit
 """
 import argparse
 import sys

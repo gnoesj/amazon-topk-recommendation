@@ -1,6 +1,7 @@
-"""2단계 랭커 V4 — 담당: kwonyeonghun (권영훈)
+"""2단계 랭커 V9 (V8과 같은 코드, 제출은 multifold.final: 학습 fold 32개) — 담당: kwonyeonghun (권영훈)
 
-V4는 V3와 같은 feature·랭커를 쓰고, 제출 단계(final)만 바꿉니다: 서브샘플 수 확대 + 혼합 비율.
+V8은 V7과 같은 3종 랭커(XGBoost·CatBoost·신경망)를 학습 fold 16개로 다시 학습합니다 (V3~V7은 3개). 제출은 multifold.final.
+이 파일은 랭커 공통 함수(학습 행렬, 학습, 예측, 분위 매핑, 혼합)를 제공합니다.
 
 
 문제: 랭커는 '이력 90%로 만든 feature'로 배우고 '이력 100%로 만든 feature'에 적용된다 (최재성 19~21단계).
@@ -19,8 +20,8 @@ V4는 V3와 같은 feature·랭커를 쓰고, 제출 단계(final)만 바꿉니�
 
 [final] 고른 방법으로 제출 파일 생성.
 
-    python 최종제출/2_리뷰선호시스템/ranker.py nested
-    python 최종제출/2_리뷰선호시스템/ranker.py final --method tta --feats raw
+    python "최종제출(해당 파일에 모두 정리함)/1_주시스템/ranker.py" nested
+    python "최종제출(해당 파일에 모두 정리함)/1_주시스템/ranker.py" final --method tta --feats raw
 """
 import argparse
 import sys
@@ -57,6 +58,148 @@ XGB_PARAMS = dict(objective="binary:logistic", eval_metric="auc", eta=0.03, tree
                   colsample_bytree=0.9, reg_lambda=10, max_bin=256, verbosity=0)
 KIND = "xgb"
 
+# CatBoost: analysis/v6_local.py와 같은 설정 (깊이 8 대칭 트리, GPU)
+CAT_PARAMS = dict(loss_function="Logloss", eval_metric="Logloss", learning_rate=0.06, depth=8, l2_leaf_reg=10,
+                  border_count=254, iterations=6000, od_type="Iter", od_wait=150, use_best_model=True,
+                  task_type="GPU", devices="0", thread_count=12, verbose=500,
+                  train_dir=str(OUTPUT_DIR / "catboost_info"))  # 학습 로그 위치 (결과에는 영향 없음)
+
+
+def _cat_pool(paths, feats):
+    from catboost import Pool
+
+    F = pd.concat([pd.read_pickle(q) for q in paths], ignore_index=True)
+    X, y = F[feats].to_numpy(np.float32), F["y"].to_numpy()
+    del F
+    pool = Pool(X, y)
+    del X
+    return pool
+
+
+def _cat_models(pos, folds, feats, seeds):
+    """CatBoost 모델 = 학습 fold의 A 유저 절반으로 학습 + B 유저 절반으로 학습 (시드별) → 모두 평균해서 씀.
+    전체(약 2,600만 행)를 한 번에 올리면 메모리가 부족해서, 유저 절반(약 1,300만 행)씩 따로 학습한다 (subagging).
+      A 모델: fold 42 B 유저로 조기 종료. analysis/v6_local.py의 로컬 모델과 같은 조건이라 있으면 복사해 씀
+      B 모델: 같은 시드 A 모델의 트리 수로 고정 학습"""
+    import shutil
+
+    from catboost import CatBoostClassifier
+
+    mdir = OUTPUT_DIR / "V6_cat"
+    mdir.mkdir(exist_ok=True)
+    out = []
+    for half, name in ((0, "A"), (1, "B")):
+        todo = [s for s in seeds if not (mdir / f"{name}_s{s}.cbm").exists()]
+        if name == "A":
+            for s in list(todo):
+                src = OUTPUT_DIR / "V6_local" / f"cat_s{s}.cbm"
+                if src.exists():
+                    shutil.copy(src, mdir / f"A_s{s}.cbm")
+                    todo.remove(s)
+                    log(f"  CatBoost A_s{s}: 로컬 검증 모델 복사")
+        if todo:
+            dtr = _cat_pool([pos[o][half] for o in folds], feats)
+            dva = _cat_pool([pos[folds[0]][1]], feats) if name == "A" else None
+            for s in todo:
+                t = time.time()
+                if name == "A":
+                    m = CatBoostClassifier(**CAT_PARAMS, random_seed=s)
+                    m.fit(dtr, eval_set=dva)
+                else:
+                    a = CatBoostClassifier()
+                    a.load_model(str(mdir / f"A_s{s}.cbm"))
+                    p = {k: v for k, v in CAT_PARAMS.items() if k not in ("od_type", "od_wait", "use_best_model")}
+                    m = CatBoostClassifier(**{**p, "iterations": a.tree_count_}, random_seed=s)
+                    m.fit(dtr)
+                m.save_model(str(mdir / f"{name}_s{s}.cbm"))
+                log(f"  CatBoost {name}_s{s}: 트리 {m.tree_count_}개 ({time.time() - t:.0f}s)")
+            del dtr, dva
+        for s in seeds:
+            m = CatBoostClassifier()
+            m.load_model(str(mdir / f"{name}_s{s}.cbm"))
+            out.append(m)
+    log(f"  CatBoost 모델 {len(out)}개 (A·B 유저 절반 x 시드 {list(seeds)}), 트리 {[m.tree_count_ for m in out]}")
+    return out
+
+
+def _cat_predict(models, F, feats, chunk=2_000_000):
+    out = np.empty(len(F), np.float32)
+    for a in range(0, len(F), chunk):
+        X = F.iloc[a:a + chunk][feats].to_numpy(np.float32)
+        out[a:a + chunk] = np.mean([m.predict(X, prediction_type="Probability", thread_count=12)[:, 1] for m in models], axis=0)
+    return out
+
+
+def _mlp_models(pos, folds, feats, seeds, epochs):
+    """[V7] 신경망 랭커 = 학습 fold 42·1·2의 A·B 유저 절반 모두(약 2,600만 행)로 시드별 학습, 에폭 수 고정(로컬 조기 종료의 중앙값).
+    분위 변환 기준은 학습 파일마다 20만 행 표본으로 정함. 신경망 입력은 float16이라 전체가 GPU 메모리(16GB)에 들어감."""
+    import mlp_ranker as NN
+
+    mdir = OUTPUT_DIR / "V7_mlp"
+    mdir.mkdir(exist_ok=True)
+    paths = [q for o in folds for q in pos[o]]
+    prep_path = mdir / "prep.pkl"
+    if not prep_path.exists():
+        smp = pd.concat([pd.read_pickle(q)[feats].sample(200_000, random_state=0) for q in paths])
+        pd.to_pickle(NN.Prep().fit(smp.to_numpy(np.float32)), prep_path)
+        del smp
+    prep = pd.read_pickle(prep_path)
+    todo = [s for s in seeds if not (mdir / f"s{s}.pt").exists()]
+    if todo:
+        t = time.time()
+        Xs, ys = [], []
+        for q in paths:
+            F = pd.read_pickle(q)
+            Xs.append(prep.transform(F[feats].to_numpy(np.float32)))
+            ys.append(F["y"].to_numpy(np.int8))
+            del F
+        X, y = np.concatenate(Xs), np.concatenate(ys)
+        del Xs, ys
+        log(f"  신경망 학습 행렬 {len(X):,}행 x {X.shape[1]}열 ({time.time() - t:.0f}s)")
+        for s in todo:
+            t = time.time()
+            m, _ = NN.fit(X, y, seed=s, epochs=epochs, log=log)
+            NN.save(m, mdir / f"s{s}.pt")
+            log(f"  신경망 s{s}: 에폭 {epochs} ({time.time() - t:.0f}s)")
+        del X, y
+    log(f"  신경망 모델 {len(seeds)}개 (시드 {list(seeds)})")
+    return [NN.load(mdir / f"s{s}.pt", prep.dim) for s in seeds], prep
+
+
+def _mlp_frame(halves_, models, prep, feats, old_bit, drop_seen, ref=None, cols=None):
+    """절반 파일들에 신경망을 적용해 (pred, old) 프레임. ref가 있으면 먼저 분위 매핑(Q와 같은 보정)."""
+    import mlp_ranker as NN
+
+    parts = []
+    for half in halves_:
+        F = load(half)
+        if drop_seen:
+            F = F[F["y"] == 0]
+        if ref is not None:
+            qmap(F, ref, cols)
+        parts.append(pd.DataFrame({"pred": NN.predict(models, prep.transform(F[feats].to_numpy(np.float32))),
+                                   "old": ((F["src"].to_numpy() & old_bit) != 0).astype(np.int8)}, index=_key(F)))
+        del F
+    return pd.concat(parts)
+
+
+def _avg_subsamples(frames, n):
+    """서브샘플별 (pred, old) 프레임의 평균. 어떤 서브샘플에서 후보가 아니면 그 서브샘플 점수는 0."""
+    acc = None
+    for Ps in frames:
+        acc = Ps if acc is None else pd.concat([acc, Ps]).groupby(level=0).agg(pred=("pred", "sum"), old=("old", "max"))
+    acc["pred"] /= n
+    return acc
+
+
+def _blend(a, b, c):
+    """(1 − c)·a + c·b. 한쪽에만 있는 후보는 다른 쪽 점수 0."""
+    M = a.join(b, how="outer", lsuffix="_a", rsuffix="_b")
+    pred = (1 - c) * M["pred_a"].fillna(0).to_numpy() + c * M["pred_b"].fillna(0).to_numpy()
+    old = np.maximum(M["old_a"].fillna(0).to_numpy(), M["old_b"].fillna(0).to_numpy()).astype(np.int8)
+    return pd.DataFrame({"pred": pred.astype(np.float32), "old": old}, index=M.index)
+
+
 
 def with_pos(F):
     return F[F.groupby("user_id")["y"].transform("max") > 0]
@@ -66,7 +209,7 @@ def halves(outer, inner, A):
     """큰 fold를 A/B 유저 절반씩 따로 저장해 두고(최초 1회), 이후에는 필요한 절반만 읽어 메모리를 아낀다."""
     base = fold_path(outer, inner)
     pa, pb = base.with_name(base.stem + "_A.pkl"), base.with_name(base.stem + "_B.pkl")
-    if not (pa.exists() and pb.exists()):
+    if not (pa.exists() and pb.exists()) and base.exists():  # [V11] 원본이 없으면(학습 fold 반쪽 원본은 11/19 정리) 있는 반쪽만 씀
         F = pd.read_pickle(base)
         m = np.isin(F["user_id"].to_numpy(), A)
         pd.to_pickle(F[m].reset_index(drop=True), pa)
@@ -343,91 +486,7 @@ def _predict_frame(paths, models, feats, rounds, old_bit, drop_seen):
     return pd.concat(out)
 
 
-def final(args):
-    """제출 파일: (1 − w)·Q + w·P,  w ∈ --p-weights
-    Q : 모든 fold 랭커(시드 3개)를 제출용 feature(전체 train, 이력 100%)에 적용. feature는 분위 매핑으로 학습 분포에 맞춤.
-    P : 서브샘플 예측의 평균. 서브샘플 s = '이력 90%'로 만든 feature(학습과 같은 조건). 그 10%는 전체 train에서는 이미 본 아이템이라 제외.
-        - 학습 fold(--folds)의 서브샘플: 그 fold를 빼고 학습한 랭커로 예측 (교차 적합, 학습에 쓴 행을 예측하지 않음)
-        - 새 서브샘플(--extra-subsamples): 학습에 쓰지 않은 분할이므로 모든 fold 랭커(시드 3개)로 예측
-        - 평균: 어떤 서브샘플에서 후보가 아니면 그 서브샘플의 점수는 0 (서브샘플별 추천 시스템 점수의 배깅 평균)
-    V3는 서브샘플 3개, w=0.5였습니다 (리더보드 0.08060)."""
-    import xgboost as xgb  # noqa: F401
-
-    from features import BIT
-
-    old_bit = BIT["rp3_150"] | BIT["ease_150"] | BIT["ord_30"]
-    train = load_train()
-    test_users = load_test_users()
-    A = np.random.default_rng(0).choice(np.sort(test_users), len(test_users) // 2, replace=False)
-    folds, extra = args.folds, args.extra_subsamples
-    pos = {}
-    for o in folds:
-        pos[o] = []
-        for half in halves(o, None, A):
-            load_train_part(half)
-            pos[o].append(half.with_name(half.stem + "pos.pkl"))
-    feats = feats_of(pd.read_pickle(pos[folds[0]][0]).iloc[:5], args.feats)
-    tag = f"V3_{args.feats}_r{args.rounds}"  # V4는 V3와 같은 feature·설정이라 V3에서 학습·저장한 랭커를 그대로 씀
-    models_all = _models(OUTPUT_DIR / f"{tag}_all", [q for o in folds for q in pos[o]], feats, args.rounds,
-                         [42 + k for k in range(args.n_models)])
-
-    # Q (분위 매핑)
-    qpath = OUTPUT_DIR / f"kwonyeonghun_V4_Q_{args.feats}.pkl"
-    if qpath.exists():
-        Q = pd.read_pickle(qpath)
-    else:
-        ref = pd.read_pickle(halves(folds[0], None, A)[1]).sample(1_500_000, random_state=0)
-        cols = [c for c in feats if c in ref.columns and not c.startswith(("r_", "z_"))]
-        ref = ref[cols]
-        parts = []
-        for half in halves(None, None, A):
-            Ft = load(half)
-            qmap(Ft, ref, cols)
-            parts.append(pd.DataFrame({"pred": np.mean([predict(m, Ft, feats, args.rounds) for m in models_all], axis=0)
-                                       .astype(np.float32), "old": ((Ft["src"].to_numpy() & old_bit) != 0).astype(np.int8)},
-                                      index=_key(Ft)))
-            del Ft
-        Q = pd.concat(parts)
-        pd.to_pickle(Q, qpath)
-        del ref, parts
-    log(f"Q (분위 매핑): {len(Q):,}행, test top-20 새 출처 {_share_old(Q.index.to_numpy() // 100000, Q['pred'].to_numpy(), Q['old'].to_numpy()) * 100:.2f}%")
-
-    # P (서브샘플 예측 평균)
-    acc, subs = None, list(folds) + list(extra)
-    for s_ in subs:
-        ppath = OUTPUT_DIR / f"kwonyeonghun_V4_P{s_}_{args.feats}.pkl"
-        t = time.time()
-        if ppath.exists():
-            Ps = pd.read_pickle(ppath)
-        else:
-            if s_ in folds:
-                others = [q for x in folds if x != s_ for q in pos[x]]
-                ms = _models(OUTPUT_DIR / f"{tag}_without{s_}", others, feats, args.rounds, [42])
-            else:
-                ms = models_all
-            Ps = _predict_frame(halves(s_, None, A), ms, feats, args.rounds, old_bit, drop_seen=True)
-            pd.to_pickle(Ps, ppath)
-        sh = _share_old(Ps.index.to_numpy() // 100000, Ps["pred"].to_numpy(), Ps["old"].to_numpy())
-        log(f"P_{s_} ({'교차 적합' if s_ in folds else '전체 랭커'}): test top-20 새 출처 {sh * 100:.2f}%  ({time.time() - t:.0f}s)")
-        acc = Ps if acc is None else pd.concat([acc, Ps]).groupby(level=0).agg(pred=("pred", "sum"), old=("old", "max"))
-        del Ps
-    acc["pred"] /= len(subs)
-    P = acc
-    log(f"P (서브샘플 {len(subs)}개 평균): test top-20 새 출처 "
-        f"{_share_old(P.index.to_numpy() // 100000, P['pred'].to_numpy(), P['old'].to_numpy()) * 100:.2f}%")
-    pd.to_pickle(P, OUTPUT_DIR / f"kwonyeonghun_V4_P_k{len(subs)}_{args.feats}.pkl")
-
-    # 혼합 (한쪽에만 있는 후보는 다른 쪽 점수 0)
-    M = Q.join(P, how="outer", lsuffix="_q", rsuffix="_p")
-    q, pp = M["pred_q"].fillna(0).to_numpy(), M["pred_p"].fillna(0).to_numpy()
-    old = np.maximum(M["old_q"].fillna(0).to_numpy(), M["old_p"].fillna(0).to_numpy()).astype(np.int8)
-    u, i = M.index.to_numpy() // 100000, M.index.to_numpy() % 100000
-    seen = user_item_sets(train)
-    for w in args.p_weights:
-        pred = (1 - w) * q + w * pp
-        nm = f"kwonyeonghun_V4_k{len(subs)}_w{w:g}_{args.feats}"
-        log(f"mix w={w:g} (P 비중): test top-20 새 출처 {_share_old(u, pred, old) * 100:.2f}% → {nm}")
-        save_submission(top_k(u, i, pred), test_users, nm, seen=seen)
+# [V8] 제출(final)은 multifold.final로 옮겼습니다 (학습 fold 16개, 3종 랭커). V4~V7의 캐시 재사용 final은 쓰지 않습니다.
 
 
 def main():
@@ -443,15 +502,30 @@ def main():
     ap.add_argument("--folds", type=int, nargs="+", default=[42, 1, 2])
     ap.add_argument("--rounds", type=int, default=900)
     ap.add_argument("--n-models", type=int, default=3)
-    ap.add_argument("--extra-subsamples", type=int, nargs="*", default=[3, 4, 5, 6, 7],
+    ap.add_argument("--extra-subsamples", type=int, nargs="*", default=list(range(3, 16)),
                     help="학습에 쓰지 않은 추가 서브샘플 분할 시드 (features.py --outer s로 미리 생성)")
-    ap.add_argument("--p-weights", type=float, nargs="+", default=[0.5, 0.7], help="혼합에서 P의 비중 w")
+    ap.add_argument("--p-weights", type=float, nargs="+", default=[0.5], help="혼합에서 P의 비중 w")
+    ap.add_argument("--cat-weights", type=float, nargs="+", default=[0.3], help="Q·P 각각에서 CatBoost의 비중 c")
+    ap.add_argument("--cat-seeds", type=int, nargs="+", default=[42, 43])
+    ap.add_argument("--cat-subsamples", type=int, nargs="*", default=list(range(3, 16)),
+                    help="CatBoost·신경망 P에 쓸 서브샘플 (학습에 쓰지 않은 분할 시드)")
+    ap.add_argument("--mlp-weights", type=float, nargs="+", default=[0.2], help="V6 혼합 위에 섞는 신경망의 비중 m")
+    ap.add_argument("--mlp-seeds", type=int, nargs="+", default=[42, 43, 44, 45, 46])
+    ap.add_argument("--mlp-epochs", type=int, default=9, help="(V7) 로컬 조기 종료 에폭의 중앙값. V8은 V8 로컬 결과에서 자동으로 정함")
+    ap.add_argument("--xgb-seeds", type=int, nargs="+", default=[42, 43, 44])
+    ap.add_argument("--p-subsamples", type=int, nargs="+", default=list(range(16, 24)),
+                    help="[V8] P에 쓸 새 서브샘플 분할 시드 (features.py --outer s로 미리 생성, 학습 fold와 겹치면 안 됨)")
     args = ap.parse_args()
     KIND = args.booster if args.booster != "auto" else ("xgb" if gpu.cuda_ok() else "lgb")
     LGB_PARAMS["learning_rate"] = XGB_PARAMS["eta"] = args.lr
     XGB_PARAMS["device"] = "cuda" if gpu.cuda_ok() else "cpu"
     log(f"랭커: {'XGBoost (' + XGB_PARAMS['device'] + ')' if KIND == 'xgb' else 'LightGBM (cpu)'}, lr {args.lr}")
-    (nested if args.mode == "nested" else final)(args)
+    if args.mode == "nested":
+        nested(args)
+    else:
+        import multifold_training as multifold
+
+        multifold.final(args)
 
 
 if __name__ == "__main__":

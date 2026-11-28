@@ -10,8 +10,8 @@
         W_ij = deg_i^-α · Σ_u X_ui X_uj deg_u^-α  /  deg_j^β      (대각 0)
         score(u, ·) = X_u · W
 
-    python 최종제출/공통모듈/rp3beta.py                          # (α, β) 탐색(random) → 최적값으로 제출 파일 생성
-    python 최종제출/공통모듈/rp3beta.py --modes random temporal --no-submit
+    python "최종제출(해당 파일에 모두 정리함)/공통모듈/rp3beta.py"                          # (α, β) 탐색(random) → 최적값으로 제출 파일 생성
+    python "최종제출(해당 파일에 모두 정리함)/공통모듈/rp3beta.py" --modes random temporal --no-submit
 """
 import argparse
 import sys

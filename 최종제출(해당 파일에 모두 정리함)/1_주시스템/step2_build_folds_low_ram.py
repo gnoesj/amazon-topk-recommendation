@@ -7,7 +7,7 @@ step2_build_folds.py와 같은 파일을 같은 내용으로 만든다. 다른 �
 FREEDOM 임베딩(fr_*)이 V13 emb 폴더에 있으면 그대로 쓴다 (권영훈 PC: V12가 쓴 V10 임베딩을 복사해 둠).
 끊기면 같은 명령으로 다시 실행 → 끝난 묶음·fold는 건너뛴다. 스스로 RAM이 --limit %를 넘으면 멈춘다.
 
-    python 최종제출/1_주시스템/step2_build_folds_low_ram.py --stage rest [--chunk 1024] [--limit 90]
+    python "최종제출(해당 파일에 모두 정리함)/1_주시스템/step2_build_folds_low_ram.py" --stage rest [--chunk 1024] [--limit 90]
 """
 import argparse
 import ctypes
