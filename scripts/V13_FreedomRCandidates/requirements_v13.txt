@@ -1,0 +1,12 @@
+# V13 실행 환경 — 권영훈 PC에서 실제로 쓴 버전 (Python 3.13.12, Windows 11, RTX 5060 Ti 16GB)
+# torch는 GPU에 맞는 CUDA 빌드를 따로 설치한다 (아래 README 2절). 다른 버전도 대체로 되지만, 문제가 생기면 이 버전으로 맞춘다.
+numpy==2.5.4
+pandas==2.3.3          # pandas 3.x는 Windows Smart App Control이 DLL을 막는 경우가 있어 2.x
+scipy==1.18.1
+scikit-learn==1.9.1
+tqdm==4.70.1
+xgboost==3.4.1         # GPU 학습 (device="cuda")
+lightgbm==4.7.0        # ranker.py가 import (V13 학습에는 안 씀)
+sentence-transformers==6.3.0
+transformers==5.23.0   # Qwen3-Embedding은 transformers 4.51 이상 필요
+# torch==2.11.0+cu128  # RTX 50 시리즈: pip install torch --index-url https://download.pytorch.org/whl/cu128
