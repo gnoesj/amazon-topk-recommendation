@@ -11,20 +11,6 @@
 | 리더보드 | **100% public** → 마감 시점 리더보드 점수가 곧 최종 순위. 동점이면 먼저 제출한 팀이 이김 |
 | 기준점 | LightGCN baseline (주최 측) LB **0.04187** |
 
-## 최종 제출 코드 (LB 0.08604, 2026-11-28 기준 26팀 중 3위)
-
-최종 제출은 두 2단계 추천 시스템(후보 생성 → 특징 → 랭커)의 추천 순위를 순위 역수 결합(RRF)으로 합친 것입니다. 최종에 쓴 코드만 아래 위치에 모았고, 실험 과정의 다른 버전과 로그는 각자의 개인 브랜치에 있습니다.
-
-| 순서 | 구성 | 위치 | 실행 | 결과 |
-|---|---|---|---|---|
-| 1 | 주 시스템 (V13: FREEDOM-R 후보 추가판) | `scripts/V13_FreedomRCandidates/` | `python scripts/V13_FreedomRCandidates/run_v13.py` (먼저 `--smoke`로 점검, 자세한 단계는 폴더 README) | `outputs/V13/v13_ranks100.pkl`, 단독 제출 LB 0.08535 |
-| 2 | 리뷰 선호 시스템 (v3) | `scripts/zobbo0408_interacted_ranker_v3.py` + `zobbo0408_v3_features.py`·`zobbo0408_v3_models.py`·`zobbo0408_integrated_ranker_v2.py`·`zobbo0408_v9_base/` | `docs/zobbo0408_interacted_ranker_v3.md`의 실행 명령 | 상위 20 제출 CSV, LB 0.08490 |
-| 3 | 두 시스템 결합 (RRF, 리뷰 선호 비중 0.9) | `scripts/V13_FreedomRCandidates/ens13_pair.py` | `--runs <주 시스템 실행별 v13_ranks100.pkl> --v3 <리뷰 선호 시스템 CSV> --w3 0.9` | 최종 제출 CSV, LB 0.08604 |
-
-- 최종 제출에는 주 시스템을 두 PC에서 따로 실행한 결과 두 개를 넣었습니다. 실행 하나만 넣으면 `ens13.py`(또는 `run_v13.py --v3 <CSV>`)와 같은 결과가 나옵니다.
-- 최종 입력으로 `ens13_pair.py`를 실행하면 실제 제출 파일(`1128_1001_kwonyeonghun_V13pair_ens_v3w0.9_rrf60.csv`)과 바이트까지 같은 파일이 나오는 것을 확인했습니다.
-- 실행 환경은 `scripts/V13_FreedomRCandidates/requirements_v13.txt`를 따르며 GPU가 필요합니다. 주 시스템 전체 실행은 약 13~19시간, 리뷰 선호 시스템은 빈 캐시 기준 약 20~40시간이 걸립니다.
-
 ## ⚠️ 반드시 지킬 것
 
 1. **이 저장소는 마감(12/4)까지 private으로 유지합니다.** 대회 규칙상 대회 중 코드를 공개 공유하려면 Kaggle 토론/노트북에서만 해야 합니다.

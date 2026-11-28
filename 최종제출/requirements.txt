@@ -1,0 +1,12 @@
+# 최종 제출 실행 환경 — 주 시스템을 돌린 PC의 버전 (Python 3.13.12, Windows 11, RTX 5060 Ti 16GB)
+# torch는 GPU에 맞는 CUDA 빌드를 따로 설치한다. RTX 50 시리즈 예:
+#   pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+numpy==2.5.4
+pandas==2.3.3          # 3.x는 Windows Smart App Control이 DLL을 막는 경우가 있어 2.x
+scipy==1.18.1
+scikit-learn==1.9.1
+xgboost==3.4.1         # GPU 학습 (device="cuda")
+catboost==1.2.10       # 리뷰 선호 시스템 랭커 혼합
+lightgbm==4.7.0        # ranker.py가 import
+sentence-transformers==6.3.0
+transformers==5.23.0   # Qwen3-Embedding은 4.51 이상 필요
