@@ -26,6 +26,7 @@ from pathlib import Path
 PINNED_COMMIT = "eabf76e9e4bbd0a55f84c47b53fc19040c3be235"
 DEFAULT_WORKTREE = Path("/home/chan/DataScience/DataMining_TeamProject_v13")
 DEFAULT_DATA = Path("/home/chan/DataScience/ssu-data-science-amazon-top-k-recommendation")
+EXTMEM_PATCH = Path(__file__).resolve().parents[1] / "patches" / "zobbo0408_v13_extmem.patch"
 REQUIRED_DATA = (
     "train.csv",
     "test.csv",
@@ -60,6 +61,32 @@ def build_rest_complete(root: Path) -> bool:
     return all(path.is_file() for path in required)
 
 
+def ensure_extmem_patch(root: Path, package: Path) -> None:
+    """Apply the tracked RTX 3060 external-memory patch when needed."""
+    ranker = package / "ranker.py"
+    final = package / "final13.py"
+    if all("ExtMemQuantileDMatrix" in path.read_text(encoding="utf-8") for path in (ranker, final)):
+        print("[patch] RTX 3060 external-memory patch already applied", flush=True)
+        return
+    if not EXTMEM_PATCH.is_file():
+        raise SystemExit(f"External-memory patch is missing: {EXTMEM_PATCH}")
+    try:
+        subprocess.run(
+            ["git", "-C", str(root), "apply", "--check", str(EXTMEM_PATCH)],
+            check=True,
+        )
+        subprocess.run(
+            ["git", "-C", str(root), "apply", str(EXTMEM_PATCH)],
+            check=True,
+        )
+    except subprocess.CalledProcessError as exc:
+        raise SystemExit(
+            "V13 external-memory patch could not be applied. "
+            "Check that the pinned worktree has no conflicting source edits."
+        ) from exc
+    print(f"[patch] applied {EXTMEM_PATCH}", flush=True)
+
+
 def verify(args: argparse.Namespace) -> tuple[Path, Path, dict[str, str]]:
     root = args.worktree.resolve()
     data = args.data_dir.resolve()
@@ -74,6 +101,8 @@ def verify(args: argparse.Namespace) -> tuple[Path, Path, dict[str, str]]:
         raise SystemExit(
             f"Wrong V13 source commit: {commit}\nExpected: {PINNED_COMMIT}"
         )
+
+    ensure_extmem_patch(root, package)
 
     missing = [name for name in REQUIRED_DATA if not (data / name).is_file()]
     if missing:

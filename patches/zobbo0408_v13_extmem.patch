@@ -1,0 +1,122 @@
+diff --git a/scripts/V13_FreedomRCandidates/final13.py b/scripts/V13_FreedomRCandidates/final13.py
+index 511a068..429be88 100644
+--- a/scripts/V13_FreedomRCandidates/final13.py
++++ b/scripts/V13_FreedomRCandidates/final13.py
+@@ -31,21 +31,33 @@ MD = C.OUT / "models"
+ 
+ 
+ def xgb_stream(paths, feats, keep):
+-    """표본 파일을 하나씩 읽어 오답을 keep 비율만 남기고 넘기는 학습 행렬 (V10 final10.py와 같음)."""
++    """표본 파일을 읽어 host-cache 기반 GPU 외부 메모리 행렬로 만든다.
++
++    원본의 표본 규칙과 데이터는 그대로 유지하고 양자화 페이지의 저장
++    위치만 GPU VRAM에서 host RAM으로 옮긴다.
++    """
+     import xgboost as xgb
+ 
+     class Stream(xgb.DataIter):
+         def __init__(self):
+             self.i = 0
+-            super().__init__()
++            super().__init__(
++                release_data=True,
++                on_host=True,
++                min_cache_page_bytes=256 * 1024 * 1024,
++            )
+ 
+         def next(self, input_data):
+             if self.i == len(paths):
+                 return False
+             F = pd.read_pickle(paths[self.i])
++            import torch
++
+             y = F["y"].to_numpy()
+             m = (y == 1) | (np.random.default_rng(1000 + self.i).random(len(F)) < keep)
+-            input_data(data=F.loc[m, feats].to_numpy(np.float32), label=y[m], feature_names=list(feats))
++            X = torch.as_tensor(F.loc[m, feats].to_numpy(np.float32), device="cuda")
++            yt = torch.as_tensor(y[m].astype(np.float32, copy=False), device="cuda")
++            input_data(data=X, label=yt, feature_names=list(feats))
+             del F
+             self.i += 1
+             return True
+@@ -53,7 +65,11 @@ def xgb_stream(paths, feats, keep):
+         def reset(self):
+             self.i = 0
+ 
+-    return xgb.QuantileDMatrix(Stream(), max_bin=R.XGB_PARAMS["max_bin"])
++    return xgb.ExtMemQuantileDMatrix(
++        Stream(),
++        max_bin=R.XGB_PARAMS["max_bin"],
++        cache_host_ratio=1.0,
++    )
+ 
+ 
+ def load_half(path, arm="v13"):
+diff --git a/scripts/V13_FreedomRCandidates/ranker.py b/scripts/V13_FreedomRCandidates/ranker.py
+index fb07a0f..dea9f35 100644
+--- a/scripts/V13_FreedomRCandidates/ranker.py
++++ b/scripts/V13_FreedomRCandidates/ranker.py
+@@ -403,7 +403,13 @@ def nested(args):
+ 
+ # ───────────────────────── 최종 학습·제출 ─────────────────────────
+ def dmat_stream(paths, feats):
+-    """여러 파일을 하나씩 읽어 학습 행렬을 만든다 (전체를 한 번에 메모리에 올리지 않음)."""
++    """여러 파일을 GPU 외부 메모리 행렬로 만든다.
++
++    RTX 3060 12GB에서는 일반 QuantileDMatrix가 양자화 행렬과 학습용
++    working memory를 동시에 GPU에 올리면서 16GB 이상을 요구했다. 입력
++    페이지는 host RAM에 두고 학습에 필요한 페이지만 GPU로 전송한다.
++    특징, 행, max_bin과 학습 파라미터는 원본 V13과 동일하다.
++    """
+     if KIND != "xgb":
+         return dmat(pd.concat([pd.read_pickle(q) for q in paths], ignore_index=True), feats)
+     import xgboost as xgb
+@@ -411,20 +417,35 @@ def dmat_stream(paths, feats):
+     class Stream(xgb.DataIter):
+         def __init__(self):
+             self.i = 0
+-            super().__init__()
++            super().__init__(
++                release_data=True,
++                on_host=True,
++                min_cache_page_bytes=256 * 1024 * 1024,
++            )
+ 
+         def next(self, input_data):
+             if self.i == len(paths):
+                 return False
+             F = pd.read_pickle(paths[self.i])
+-            input_data(data=F[feats], label=F["y"])
++            import torch
++
++            # GPU ExtMemQuantileDMatrix requires CUDA-backed input batches.
++            # Only the current fold is copied to VRAM; quantized pages are
++            # immediately cached in host RAM by the iterator.
++            X = torch.as_tensor(F[feats].to_numpy(np.float32), device="cuda")
++            y = torch.as_tensor(F["y"].to_numpy(np.float32), device="cuda")
++            input_data(data=X, label=y, feature_names=list(feats))
+             self.i += 1
+             return True
+ 
+         def reset(self):
+             self.i = 0
+ 
+-    return xgb.QuantileDMatrix(Stream(), max_bin=XGB_PARAMS["max_bin"])
++    return xgb.ExtMemQuantileDMatrix(
++        Stream(),
++        max_bin=XGB_PARAMS["max_bin"],
++        cache_host_ratio=1.0,
++    )
+ 
+ 
+ def _share_new(g, old):
+diff --git a/scripts/V13_FreedomRCandidates/requirements_v13.txt b/scripts/V13_FreedomRCandidates/requirements_v13.txt
+index b966720..150e27c 100644
+--- a/scripts/V13_FreedomRCandidates/requirements_v13.txt
++++ b/scripts/V13_FreedomRCandidates/requirements_v13.txt
+@@ -9,4 +9,5 @@ xgboost==3.4.1         # GPU 학습 (device="cuda")
+ lightgbm==4.7.0        # ranker.py가 import (V13 학습에는 안 씀)
+ sentence-transformers==6.3.0
+ transformers==5.23.0   # Qwen3-Embedding은 transformers 4.51 이상 필요
++cupy-cuda12x==14.2.0   # RTX 3060용 XGBoost GPU 외부 메모리 입력
+ # torch==2.11.0+cu128  # RTX 50 시리즈: pip install torch --index-url https://download.pytorch.org/whl/cu128
