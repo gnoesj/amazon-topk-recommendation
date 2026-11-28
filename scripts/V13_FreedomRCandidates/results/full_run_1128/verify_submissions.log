@@ -1,0 +1,10 @@
+sample 36,043 users, items in meta 19,547, train max item 19546
+
+1128_0111_kwonyeonghun_V13_frrcand_mlp0.4_w0.5.csv
+  rows 36,043, len 20 all: True, no dup: True, item range ok: True, seen items: 0, problems: none
+
+1128_0111_kwonyeonghun_V13_ens_v3w0.9_rrf60.csv
+  rows 36,043, len 20 all: True, no dup: True, item range ok: True, seen items: 0, problems: none
+
+overlap /20 per user:  V13 vs V12 17.90 | V13 vs v3 15.61 | V12 vs v3 15.68
+                       ens13 vs team-best(V12+v3 0.9) 18.67 | ens13 vs V13 17.88

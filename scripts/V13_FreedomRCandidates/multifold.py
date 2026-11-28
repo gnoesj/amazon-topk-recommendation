@@ -145,7 +145,14 @@ def train_mlp(mdir, paths, feats, seeds, dva_path=None, epochs=None, keep_neg=1.
         Xs.append(prep.transform(F[feats].to_numpy(np.float32)))
         ys.append(F["y"].to_numpy(np.int8))
         del F
-    X, y = np.concatenate(Xs), np.concatenate(ys)
+    # [V13, 권영훈 PC] np.concatenate는 조각들과 합친 배열을 동시에 들고 있어 RAM이 2배 → 미리 잡은 배열에 옮기며 조각을 바로 버림 (결과 같음)
+    X = np.empty((sum(len(a) for a in Xs), Xs[0].shape[1]), Xs[0].dtype)
+    a0 = 0
+    for k in range(len(Xs)):
+        X[a0:a0 + len(Xs[k])] = Xs[k]
+        a0 += len(Xs[k])
+        Xs[k] = None
+    y = np.concatenate(ys)
     del Xs, ys
     Xv = yv = None
     if dva_path:

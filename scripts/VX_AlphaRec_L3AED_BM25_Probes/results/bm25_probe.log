@@ -1,0 +1,28 @@
+15:12:26 [   1s] split: A 18,021, B 18,022
+15:12:31 [   6s] A Recall@20 0.02444  title+cat+store k1=1.2 b=0.75 q=cnt  (terms 6,864)
+15:12:36 [  11s] A Recall@20 0.02625  title+cat+store k1=1.2 b=0.75 q=log  (terms 6,864)
+15:12:41 [  16s] A Recall@20 0.02219  title+cat+store k1=1.2 b=0.3 q=cnt  (terms 6,864)
+15:12:45 [  20s] A Recall@20 0.02366  title+cat+store k1=1.2 b=0.3 q=log  (terms 6,864)
+15:12:56 [  31s] A Recall@20 0.02137  +features+dept k1=1.2 b=0.75 q=cnt  (terms 17,293)
+15:13:06 [  42s] A Recall@20 0.02103  +features+dept k1=1.2 b=0.75 q=log  (terms 17,293)
+15:13:19 [  54s] A Recall@20 0.01659  +features+dept k1=1.2 b=0.3 q=cnt  (terms 17,293)
+15:13:31 [  66s] A Recall@20 0.01605  +features+dept k1=1.2 b=0.3 q=log  (terms 17,293)
+15:13:32 [  67s] best on A: title+cat+store k1=1.2 b=0.75 q=log
+15:13:41 [  76s] [B] reference LSA (TF-IDF→SVD 256) Recall@20 0.01525
+15:14:01 [  97s] [B] BM25 standalone Recall@20 0.02373  (title+cat+store k1=1.2 b=0.75 q=log)
+15:14:11 [ 106s]   top20: outside V12 pool 5.7/user, GT 44, precision 0.0425% = 0.59x pool (pool 0.0724%); ceiling +0.15%
+15:14:20 [ 115s]   top50: outside V12 pool 19.0/user, GT 156, precision 0.0457% = 0.63x pool (pool 0.0724%); ceiling +0.53%
+15:14:29 [ 124s]   top100: outside V12 pool 47.1/user, GT 338, precision 0.0398% = 0.55x pool (pool 0.0724%); ceiling +1.15%
+15:14:30 [ 125s] [B] V12 local Recall@20 (top-100 re-rank base) 0.08432
+15:14:33 [ 128s]   w=0: 0.08432 (+0.00%)
+15:14:33 [ 128s]   w=0.03: 0.08432 (+0.00%)
+15:14:33 [ 128s]   w=0.05: 0.08391 (-0.48%)
+15:14:33 [ 128s]   w=0.1: 0.08401 (-0.36%)
+15:14:33 [ 128s]   w=0.2: 0.08292 (-1.66%)
+15:14:33 [ 128s]   w=0.3: 0.08211 (-2.62%)
+15:14:33 [ 128s]   w=0.5: 0.07965 (-5.53%)
+15:14:33 [ 128s]   cross-fit: w=0.1 chosen on the other half
+15:14:33 [ 128s]   cross-fit: w=0 chosen on the other half
+15:14:33 [ 129s] cross-fit 0.08347 vs 0.08432: -1.01%, 95% CI hits [-44, -8], P(gain>0) 0.004
+15:14:33 [ 129s] done, RAM now 58.4%
+exit 0

@@ -1,0 +1,19 @@
+12:00:02 ▶ import_gate
+12:00:30 ▶ gate
+gate 재현: v12 0.08023 (확인 실험 0.08023), v13 0.08132 (0.08132), go True → OK
+12:07:34 ▶ build_rest
+19:11:27 ▶ local→final→mix (run_v13.py --from local)
+V13 본 실행 — 결과 폴더 C:\Users\dksdi\dm_work\gnoesj\outputs\V13
+19:11:27 ▶ local 시작 (로그: C:\Users\dksdi\dm_work\gnoesj\outputs\V13\logs\local.log)
+19:51:41 ✖ run_v13 실패 (exit 127)
+19:52:17 ▶ 재시작: local→final→mix (watchdog 98.7%로 local의 v13 XGBoost 행렬 단계에서 멈춤 → 새 프로세스로 이어서)
+V13 본 실행 — 결과 폴더 C:\Users\dksdi\dm_work\gnoesj\outputs\V13
+19:52:18 ▶ local 시작 (로그: C:\Users\dksdi\dm_work\gnoesj\outputs\V13\logs\local.log)
+20:33:14 ✔ local 완료 (40.9분)
+   로컬 교차: v12 0.08268 → v13 0.08466, go=True, 신경망 비중 0.4
+20:33:14 ▶ final 시작 (로그: C:\Users\dksdi\dm_work\gnoesj\outputs\V13\logs\final.log)
+01:08:41 ✔ final 완료 (275.4분)
+01:08:41 ▶ mix 시작 (로그: C:\Users\dksdi\dm_work\gnoesj\outputs\V13\logs\mix.log)
+01:11:21 ✔ mix 완료 (2.7분)
+01:11:21 전체 완료 (5.3시간)
+01:11:21 run_v13 종료 (exit 0)

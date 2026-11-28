@@ -1,0 +1,17 @@
+00:32:45 [   4s] semantic matrix ready
+00:32:52 [  12s] EASE l300: A Recall@20 0.04954
+00:32:57 [  16s] L3AE (V12) l500 g300: A Recall@20 0.06063
+00:33:01 [  20s] EDLAE l50 p0.25: A Recall@20 0.04370
+00:33:09 [  29s] EDLAE l50 p0.5: A Recall@20 0.04407
+00:33:14 [  33s] EDLAE l200 p0.33: A Recall@20 0.04981
+00:33:18 [  37s] L3AE-D l50 p0.25 g300: A Recall@20 0.06166
+00:33:23 [  42s] L3AE-D l50 p0.5 g300: A Recall@20 0.06087
+00:33:27 [  46s] L3AE-D l200 p0.25 g300: A Recall@20 0.06217
+00:33:31 [  51s] L3AE-D l200 p0.5 g300: A Recall@20 0.06183
+00:33:36 [  55s] L3AE-D l50 p0.33 g600: A Recall@20 0.05742
+00:33:40 [  60s] L3AE-D l200 p0.33 g150: A Recall@20 0.05858
+00:33:45 [  64s] L3AE-D l500 p0.25 g300: A Recall@20 0.06111
+00:33:45 [  64s] best L3AE-D on A: L3AE-D l200 p0.25 g300 (+2.53% vs L3AE)
+00:33:52 [  71s] [B] L3AE (V12) l500 g300: Recall@20 0.05545 | rank 1-50 outside pool 0.0/user 0.00x (+0.00%) | rank 1-100 outside pool 0.0/user 0.00x (+0.00%) | rank 101-200 outside pool 41.1/user 0.84x (+1.53%)
+00:34:01 [  80s] [B] L3AE-D l200 p0.25 g300: Recall@20 0.05647 | rank 1-50 outside pool 0.0/user 5.50x (+0.01%) | rank 1-100 outside pool 5.6/user 1.05x (+0.26%) | rank 101-200 outside pool 43.4/user 0.76x (+1.47%)
+00:34:01 [  80s] done

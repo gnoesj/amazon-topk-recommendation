@@ -1,0 +1,29 @@
+00:14:58 [    1s] split: tr 557,216, va 58,726, A 18,021, B 18,022
+C:\Users\dksdi\AppData\Local\Temp\claude\6dd2af83362e96b7\fc5cdc9e-6f31-426d-86f9-cf5b2f9ddd97\scratchpad\alpharec_probe.py:87: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\Context.cpp:767.)
+  return torch.sparse_coo_tensor(np.vstack([m.row, m.col]), m.data.astype(np.float32), m.shape).coalesce().to(dev)
+00:14:59 [    2s] inputs ready: Z (19547, 2560)
+00:15:55 [   58s] epoch 5: loss 5.0921, A Recall@20 0.03711
+00:16:52 [  115s] epoch 10: loss 4.9781, A Recall@20 0.04015
+00:17:47 [  170s] epoch 15: loss 4.9302, A Recall@20 0.04250
+00:18:45 [  228s] epoch 20: loss 4.8834, A Recall@20 0.04459
+00:19:41 [  284s] epoch 25: loss 4.8565, A Recall@20 0.04582
+00:20:37 [  340s] epoch 30: loss 4.8309, A Recall@20 0.04448
+00:21:32 [  395s] epoch 35: loss 4.8152, A Recall@20 0.04749
+00:22:30 [  453s] epoch 40: loss 4.7997, A Recall@20 0.04749
+00:23:24 [  507s] epoch 45: loss 4.7856, A Recall@20 0.04725
+00:24:18 [  561s] epoch 50: loss 4.7715, A Recall@20 0.04687
+00:24:19 [  562s] best epoch 35: A 0.04749, B Recall@20 0.04599  (refs on B: EASE l300 ~0.0478, FREEDOM 0.04650, L3AE-Qwen ~+15% over FREEDOM)
+00:24:23 [  566s] V12 top-100: 18,022 users, GT inside 5,294 / 29,377
+00:24:23 [  566s] baseline V12 local Recall@20 (B, 0.6xgb+0.4mlp): 0.08432
+00:24:26 [  569s]   w=0: Recall 0.08432 (+0.00%)
+00:24:26 [  569s]   w=0.05: Recall 0.08469 (+0.44%)
+00:24:26 [  569s]   w=0.1: Recall 0.08459 (+0.32%)
+00:24:26 [  569s]   w=0.2: Recall 0.08364 (-0.81%)
+00:24:26 [  569s]   w=0.3: Recall 0.08268 (-1.94%)
+00:24:26 [  569s]   w=0.5: Recall 0.08071 (-4.28%)
+00:24:26 [  569s]   w=0.75: Recall 0.07856 (-6.82%)
+00:24:26 [  569s]   w=1.0: Recall 0.07652 (-9.25%)
+00:24:26 [  569s]   w=1.5: Recall 0.07155 (-15.14%)
+00:24:26 [  569s]   cross-fit: chosen w=0.1 on the other half
+00:24:26 [  569s]   cross-fit: chosen w=0 on the other half
+00:24:26 [  569s] cross-fit Recall 0.08408 vs 0.08432: -0.28%, 95% CI hits [-25, +11], P(gain>0) 0.212
