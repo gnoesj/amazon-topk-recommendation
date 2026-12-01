@@ -3,7 +3,7 @@
   혼합 = (1 − w)·XGBoost + w·신경망 (w = decision.json의 w_mlp), Q·서브샘플마다
   P = 서브샘플 8개 평균 (후보가 아니면 0점), 최종 = 0.5·Q + 0.5·P  (V8~V12와 같음)
 제출 파일: <저장소>/submissions/MMDD_HHMM_kwonyeonghun_V13_frrcand_mlp{w}_w0.5.csv
-팀 앙상블용으로 유저별 상위 100 순위도 저장: outputs/V13/v13_ranks100.pkl (3_두시스템결합/combine_two_systems.py가 씀)
+팀 앙상블용으로 유저별 상위 100 순위도 저장: outputs/V13/v13_ranks100.pkl (4_15core보정과결합/rescore_and_combine.py가 재현 확인에 씀)
 스모크 테스트에서는 일부 유저뿐이라 제출 형식 검사를 건너뛰고 outputs/V13_smoke/smoke_submission.csv로 저장.
 """
 import json

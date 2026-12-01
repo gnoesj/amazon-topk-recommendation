@@ -8,10 +8,10 @@ V1(features.py)에서 바뀐 점
   (후보 출처와 UserKNN은 V1 그대로. 출처 3개와 UserKNN을 빼 봤더니 새 feature의 이득이 사라져 되돌림: 0.0771 → 0.0762)
   + fold를 (outer, inner) 두 단계로 지정 → 리더보드와 같은 '학습 90% / 적용 100%' 상황을 로컬에서 재현
 
-    python "최종제출(해당 파일에 모두 정리함)/1_주시스템/features.py" --outer 42                 # tr(90%)로 feature, va로 라벨 (검증 fold)
-    python "최종제출(해당 파일에 모두 정리함)/1_주시스템/features.py" --outer 42 --inner 1       # tr의 90%(=81%)로 feature, tr에서 떼어낸 10%로 라벨
-    python "최종제출(해당 파일에 모두 정리함)/1_주시스템/features.py" --outer 1 --only-pos       # 추가 학습 fold
-    python "최종제출(해당 파일에 모두 정리함)/1_주시스템/features.py" --test                     # 전체 train → test 유저
+    python "최종제출(해당 파일에 모두 정리함)/1_주시스템A/features.py" --outer 42                 # tr(90%)로 feature, va로 라벨 (검증 fold)
+    python "최종제출(해당 파일에 모두 정리함)/1_주시스템A/features.py" --outer 42 --inner 1       # tr의 90%(=81%)로 feature, tr에서 떼어낸 10%로 라벨
+    python "최종제출(해당 파일에 모두 정리함)/1_주시스템A/features.py" --outer 1 --only-pos       # 추가 학습 fold
+    python "최종제출(해당 파일에 모두 정리함)/1_주시스템A/features.py" --test                     # 전체 train → test 유저
 """
 import argparse
 import json

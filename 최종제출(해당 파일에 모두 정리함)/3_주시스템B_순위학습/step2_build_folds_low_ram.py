@@ -1,4 +1,4 @@
-"""[V13 2단계, RAM 절약판] fold 파일을 유저 묶음(1,024명) 단위로 만들기 — 담당: kwonyeonghun (권영훈)
+"""[주 시스템 B = A(V13) 코드 + [V14] 변경, 2단계, RAM 절약판] fold 파일을 유저 묶음(1,024명) 단위로 만들기 — 담당: kwonyeonghun (권영훈)
 
 step2_build_folds.py와 같은 파일을 같은 내용으로 만든다. 다른 점은 RAM뿐이다:
   step2_build_folds.py는 fold 하나(유저 36,043명, 약 2,500만 행)를 한 번에 만들어 RAM 32GB PC에서 최고 약 90%까지 쓴다.
@@ -7,7 +7,7 @@ step2_build_folds.py와 같은 파일을 같은 내용으로 만든다. 다른 �
 FREEDOM 임베딩(fr_*)이 V13 emb 폴더에 있으면 그대로 쓴다 (권영훈 PC: V12가 쓴 V10 임베딩을 복사해 둠).
 끊기면 같은 명령으로 다시 실행 → 끝난 묶음·fold는 건너뛴다. 스스로 RAM이 --limit %를 넘으면 멈춘다.
 
-    python "최종제출(해당 파일에 모두 정리함)/1_주시스템/step2_build_folds_low_ram.py" --stage rest [--chunk 1024] [--limit 90]
+    python "최종제출(해당 파일에 모두 정리함)/3_주시스템B_순위학습/step2_build_folds_low_ram.py" --stage rest [--chunk 1024] [--limit 90]
 """
 import argparse
 import ctypes
@@ -138,9 +138,11 @@ def main():
                 S_q = semantic_matrix(C.LF_L3, E=l3_embeddings())
             hist, va = (train, None) if kind == "test" else split_per_user(train, seed=o)
             p_fr, p_frr = V.ensure_freedom(name, hist)
+            p_s = V.ensure_frr_seeds(name, hist)  # [V14]
             l3 = L3AE(hist, S=S_q)
             fU, fI = V.load_emb(p_frr)
             b = V.BuilderV13(hist, M, l3.B, fU, fI, vae_epochs=C.VAE_EPOCHS)
+            b.fra = V.FraScore([p_frr, *p_s], b.X)  # [V14]
             fn_frr, fn_fr = V.emb_fn(p_frr, b.X), V.emb_fn(p_fr, b.X)
             log(f"{name}: 준비 완료 ({time.time() - t:.0f}s), 남은 묶음 {len(todo)}/{len(chunks)}, RAM {ram_pct():.1f}% (최고 {PEAK[0]:.1f}%)")
             rows = frr_n = gt_n = frr_gt = 0
@@ -151,6 +153,7 @@ def main():
                 u, i = F["user_id"].to_numpy(), F["item_id"].to_numpy()
                 F["l3q_rank"] = V.score_rank(l3.scores, u, i)[1]
                 F["frr_rank"] = V.score_rank(fn_frr, u, i)[1]
+                F["fra_rank"] = V.score_rank(b.fra, u, i)[1]  # [V14]
                 F["fr_s"], F["fr_rank"] = V.score_rank(fn_fr, u, i)
                 torch.cuda.empty_cache()
                 src = F["src"].to_numpy().astype(np.uint32)
@@ -176,8 +179,8 @@ def main():
                 del F, src, frr_only
                 gc.collect()
             nu = sum(len(chunks[k]) for k in todo)
-            log(f"{name}: 묶음 {len(todo)}개 끝 — 유저당 {rows / nu:.0f}개 (FREEDOM-R 출처로만 {frr_n / nu:.1f}개"
-                + (f"; 정답: 후보 안 {gt_n:,}, FREEDOM-R 출처로만 {frr_gt:,}" if va is not None else "")
+            log(f"{name}: 묶음 {len(todo)}개 끝 — 유저당 {rows / nu:.0f}개 (FREEDOM-R 3회 평균 출처로만 {frr_n / nu:.1f}개"
+                + (f"; 정답: 후보 안 {gt_n:,}, FREEDOM-R 3회 평균 출처로만 {frr_gt:,}" if va is not None else "")
                 + f") — {time.time() - t:.0f}s, RAM 최고 {PEAK[0]:.1f}%")
             del b, l3, fU, fI, fn_frr, fn_fr, hist, va
             gc.collect()

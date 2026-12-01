@@ -20,8 +20,8 @@ V8은 V7과 같은 3종 랭커(XGBoost·CatBoost·신경망)를 학습 fold 16�
 
 [final] 고른 방법으로 제출 파일 생성.
 
-    python "최종제출(해당 파일에 모두 정리함)/1_주시스템/ranker.py" nested
-    python "최종제출(해당 파일에 모두 정리함)/1_주시스템/ranker.py" final --method tta --feats raw
+    python "최종제출(해당 파일에 모두 정리함)/3_주시스템B_순위학습/ranker.py" nested
+    python "최종제출(해당 파일에 모두 정리함)/3_주시스템B_순위학습/ranker.py" final --method tta --feats raw
 """
 import argparse
 import sys
